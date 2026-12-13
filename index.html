@@ -26,7 +26,7 @@ Works on mobile, fast, and easy to use.
 <!-- PWA / Open Graph -->
 <meta property="og:title" content="ZikrMate – Soul Progress. Synchronized."/>
 <meta property="og:description" content="The most elegant community-driven tasbeeh. Track your spiritual journey alongside a global Muslim community in real-time."/>
-<meta property="og:image" content="https://zikrmate.com/og-image.png"/>
+<meta property="og:image" content="https://zikrmate.com/ZikrMate_Logo.jpeg"/>
 <meta property="og:url" content="https://zikrmate.com"/>
 <meta property="og:type" content="website"/>
 <meta name="twitter:card" content="summary_large_image"/>
@@ -34,9 +34,9 @@ Works on mobile, fast, and easy to use.
 <meta name="twitter:description" content="Track your dhikr with the global Muslim ummah in real-time."/>
 <meta name="theme-color" content="#070D1A"/>
 <link rel="manifest" href="#" id="pwaManifest"/>
-<link rel="apple-touch-icon" href="https://via.placeholder.com/192x192/00C8F0/070D1A?text=ZM"/>
+<link rel="apple-touch-icon" href="ZikrMate_Logo.jpeg"/>
 <meta name="apple-itunes-app" content="app-id=com.ahteshamtech.zikrmate"/>
-<link rel="canonical" href="https://www.zikrmate.com"/>
+<link rel="canonical" href="https://zikrmate.com/"/>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MobileApplication","name":"ZikrMate","description":"Community-driven real-time tasbeeh counter for the global Muslim ummah.","operatingSystem":"Android","applicationCategory":"LifestyleApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Syed Ahtesham Ullah Quadri","address":{"@type":"PostalAddress","addressLocality":"Karimnagar","addressRegion":"Telangana","addressCountry":"IN"}},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","ratingCount":"128","bestRating":"5"},"downloadUrl":"https://play.google.com/store/apps/details?id=com.ahteshamtech.zikrmate"}
 </script>
@@ -849,9 +849,17 @@ footer{position:relative;z-index:10;border-top:1px solid var(--rim);padding:70px
 @media(max-width:500px){
   #pwa-banner{right:12px;left:12px;max-width:none;bottom:16px;}
 }
+
+/* ─── Layered Polish: Scroll Progress, 3D Tilt & Audio Glow ─── */
+#zmScrollBar{position:fixed;top:0;left:0;height:3px;width:0%;z-index:9999;background:linear-gradient(90deg,#f0b930,#00c8f0,#10b981);box-shadow:0 0 12px rgba(0,200,240,.6);pointer-events:none;transition:width .08s linear;}
+.phone-scene{transition:transform .35s cubic-bezier(.22,1,.36,1),filter .35s ease;will-change:transform;}
+.zikr-card-big,.team-card,.why-card{transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,border-color .28s ease;}
+.zikr-audio-btn.playing{background:rgba(0,200,240,.22)!important;border-color:#00c8f0!important;box-shadow:0 0 18px rgba(0,200,240,.45);animation:zmPulse 1.2s ease-in-out infinite;}
+@keyframes zmPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.04);}}
 </style>
 </head>
 <body>
+<div id="zmScrollBar"></div>
 
 <div id="cursor"></div>
 <div id="cursor-ring"></div>
@@ -974,7 +982,7 @@ footer{position:relative;z-index:10;border-top:1px solid var(--rim);padding:70px
   <div class="founder-hero reveal reveal-delay-2">
     <div class="founder-glow"></div>
     <div class="founder-avatar">
-      <img src="images/ahtesham.jpg" alt="Founder Syed Ahtesham Ullah Quadri">
+      <img src="images/ahtesham.jpg" loading="lazy" alt="Founder Syed Ahtesham Ullah Quadri">
     </div>
     <h3 class="founder-name">Syed Ahtesham Ullah Quadri</h3>
     <span class="founder-role">Founder · Developer of ZikrMate</span>
@@ -986,7 +994,7 @@ footer{position:relative;z-index:10;border-top:1px solid var(--rim);padding:70px
   <div class="team-grid">
   <div class="team-card reveal reveal-delay-1">
     <div class="team-avatar">
-      <img src="images/syedahmed.jpg" alt="Syed Ahmed Ullah Quadri">
+      <img src="images/syedahmed.jpg" loading="lazy" alt="Syed Ahmed Ullah Quadri">
     </div>
     <div class="team-card-text">
       <h3 class="team-name">Syed Ahmed Ullah Quadri</h3>
@@ -997,7 +1005,7 @@ footer{position:relative;z-index:10;border-top:1px solid var(--rim);padding:70px
 
   <div class="team-card reveal reveal-delay-2">
     <div class="team-avatar">
-      <img src="images/akram.jpg" alt="Syed Akram Ullah Quadri">
+      <img src="images/akram.jpg" loading="lazy" alt="Syed Akram Ullah Quadri">
     </div>
     <div class="team-card-text">
       <h3 class="team-name">Syed Akram Ullah Quadri</h3>
@@ -1008,7 +1016,7 @@ footer{position:relative;z-index:10;border-top:1px solid var(--rim);padding:70px
 
   <div class="team-card reveal reveal-delay-3">
     <div class="team-avatar">
-      <img src="images/Syed_Shah_Muhammed_Qadri.png" alt="Syed Shah Muhammed Quadri">
+      <img src="images/Syed_Shah_Muhammed_Qadri.png" loading="lazy" alt="Syed Shah Muhammed Quadri">
     </div>
     <div class="team-card-text">
       <h3 class="team-name">Syed Shah Muhammed Quadri</h3>
@@ -1019,7 +1027,7 @@ footer{position:relative;z-index:10;border-top:1px solid var(--rim);padding:70px
 
   <div class="team-card reveal reveal-delay-4">
     <div class="team-avatar">
-      <img src="images/karim.jpg" alt="Syed Karim Ullah Quadri">
+      <img src="images/karim.jpg" loading="lazy" alt="Syed Karim Ullah Quadri">
     </div>
     <div class="team-card-text">
       <h3 class="team-name">Syed Karim Ullah Quadri</h3>
@@ -1030,7 +1038,7 @@ footer{position:relative;z-index:10;border-top:1px solid var(--rim);padding:70px
 
   <div class="team-card reveal reveal-delay-5">
     <div class="team-avatar">
-      <img src="images/adnan.jpg" alt="Syed Adnan Hussaini">
+      <img src="images/adnan.jpg" loading="lazy" alt="Syed Adnan Hussaini">
     </div>
     <div class="team-card-text">
       <h3 class="team-name">Syed Adnan Hussaini</h3>
@@ -1556,7 +1564,7 @@ footer{position:relative;z-index:10;border-top:1px solid var(--rim);padding:70px
     </div>
   </div>
    <div style="margin-top:10px;">
-  <a href="//www.dmca.com/Protection/Status.aspx?ID=6626f2e6-ac88-430f-bf12-d4194e7d56af" target="_blank">
+  <a href="https://www.dmca.com/Protection/Status.aspx?ID=6626f2e6-ac88-430f-bf12-d4194e7d56af" target="_blank">
     <img src="https://images.dmca.com/Badges/dmca_protected_sml_120m.png" style="height:28px;">
   </a>
 </div>
@@ -1798,13 +1806,13 @@ setInterval(updateActivity,4000);
 function getNextIslamicEvent(){
   const now=new Date();
   const events=[
-    {name:'🌙 Ramadan 2026',date:new Date('2026-02-18')},
-    {name:'⭐ Laylatul Qadr',date:new Date('2026-03-16')},
-    {name:'🎉 Eid al-Fitr 2026',date:new Date('2026-03-20')},
-    {name:'🕋 Dhul Hijjah 2026',date:new Date('2026-05-27')},
-    {name:'🎊 Eid al-Adha 2026',date:new Date('2026-06-06')},
-    {name:'🌟 Islamic New Year',date:new Date('2026-07-17')},
-    {name:'🌺 Mawlid al-Nabi',date:new Date('2026-09-26')},
+    {name:'🌙 Ramadan 2027',date:new Date('2027-02-08')},
+    {name:'⭐ Laylatul Qadr',date:new Date('2027-03-06')},
+    {name:'🎉 Eid al-Fitr 2027',date:new Date('2027-03-10')},
+    {name:'🕋 Dhul Hijjah 2027',date:new Date('2027-05-08')},
+    {name:'🎊 Eid al-Adha 2027',date:new Date('2027-05-17')},
+    {name:'🌟 Islamic New Year',date:new Date('2027-06-07')},
+    {name:'🌺 Mawlid al-Nabi',date:new Date('2027-08-15')},
   ];
   for(const e of events){if(e.date>now)return e;}
   return events[0];
@@ -1872,13 +1880,12 @@ document.getElementById('pwaInstallBtn').addEventListener('click',async()=>{
 });
 
 const zikrAudioMap={
-  'SubhanAllah':'https://zikrmate.com/assets/audio/subhanallah.mp3',
-  'Alhamdulillah':'https://zikrmate.com/assets/audio/alhamdulillah.mp3',
-  'Allahu Akbar':'https://zikrmate.com/assets/audio/allahu-akbar.mp3',
-  'Astaghfirullah':'https://zikrmate.com/assets/audio/astaghfirullah.mp3',
-  'La ilaha illallah':'https://zikrmate.com/assets/audio/la-ilaha-illallah.mp3',
-  'SubhanAllahi wa bihamdihi':'https://zikrmate.com/assets/audio/subhanallahi-wa-bihamdihi.mp3',
-  'Durood Ibrahim':'https://zikrmate.com/assets/audio/durood-ibrahim.mp3',
+  'SubhanAllah':'assets/audio/subhanallah.mp3',
+  'Alhamdulillah':'assets/audio/alhamdulillah.mp3',
+  'Allahu Akbar':'assets/audio/allahu-akbar.mp3',
+  'Astaghfirullah':'assets/audio/astaghfirullah.mp3',
+  'La ilaha illallah':'assets/audio/la-ilaha-illallah.mp3',
+  'SubhanAllahi wa bihamdihi':'assets/audio/subhanallahi-wa-bihamdihi.mp3',
 };
 let currentAudio=null,currentZikrName=null;
 window.playZikr=function(name){
@@ -1965,7 +1972,7 @@ window.addEventListener('scroll',()=>{
 });
 
 /* ─── Generate PWA Manifest inline ─── */
-const manifest={name:"ZikrMate",short_name:"ZikrMate",description:"Community-driven real-time tasbeeh counter",start_url:"/",display:"standalone",background_color:"#070D1A",theme_color:"#00C8F0",icons:[{src:"https://via.placeholder.com/192x192/00C8F0/070D1A?text=ZM",sizes:"192x192",type:"image/png"},{src:"https://via.placeholder.com/512x512/00C8F0/070D1A?text=ZM",sizes:"512x512",type:"image/png"}]};
+const manifest={name:"ZikrMate",short_name:"ZikrMate",description:"Community-driven real-time tasbeeh counter",start_url:"/",display:"standalone",background_color:"#070D1A",theme_color:"#00C8F0",icons:[{src:"ZikrMate_Logo.jpeg",sizes:"192x192",type:"image/png"},{src:"ZikrMate_Logo.jpeg",sizes:"512x512",type:"image/png"}]};
 const blob=new Blob([JSON.stringify(manifest)],{type:'application/json'});
 document.getElementById('pwaManifest').href=URL.createObjectURL(blob);
 
@@ -2010,6 +2017,27 @@ document.querySelectorAll('.why-card').forEach(c=>whyObserver.observe(c));
    "priceCurrency": "USD"
  }
 }
+</script>
+
+<script>
+(function(){
+  const bar=document.getElementById('zmScrollBar');
+  if(bar){
+    window.addEventListener('scroll',()=>{
+      const h=document.documentElement.scrollHeight-window.innerHeight;
+      bar.style.width=(h>0?(window.scrollY/h)*100:0)+'%';
+    },{passive:true});
+  }
+  document.querySelectorAll('.phone-scene,.zikr-card-big').forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+      const r=card.getBoundingClientRect();
+      const rx=((e.clientY-r.top)/r.height-0.5)*-8;
+      const ry=((e.clientX-r.left)/r.width-0.5)*8;
+      card.style.transform=`perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave',()=>{card.style.transform='';});
+  });
+})();
 </script>
 </body>
 </html>
