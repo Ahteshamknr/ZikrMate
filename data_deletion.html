@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Data Deletion Request — ZikrMate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f5; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
@@ -36,13 +37,51 @@
   .alt-section a:hover { text-decoration: underline; }
   .timeline { background: #f8f9fa; border-radius: 8px; padding: 14px 16px; margin-top: 12px; font-size: 13px; color: #555; line-height: 1.7; }
   .timeline strong { color: #333; }
+  body { background: #08140f; color: #e8efe8; }
+  .card { background: #102219; border: 1px solid rgba(207,176,111,.2); box-shadow: 0 20px 60px rgba(0,0,0,.28); }
+  .logo-icon { background: #183a2b; color: #d0b274; }
+  .logo-text, h1, .section h2, .timeline strong { color: #f2f5ef; }
+  .logo-sub, .subtitle, .data-list li, label, .alt-section p, .note { color: #bfccbf; }
+  .data-list li { border-color: rgba(255,255,255,.08); }
+  input, select, textarea { color:#e8efe8; background:#0b1911; border-color:#395343; }
+  input:focus, select:focus, textarea:focus { border-color:#d0b274; background:#0b1911; }
+  .btn { background:#cdb071; color:#132017; }
+  .btn:hover { background:#dfc489; }
+  .alt-section { border-color:rgba(255,255,255,.1); }
+  .alt-section a { color:#d0b274; }
+  .timeline { background:#0b1911; color:#bfccbf; }
+  .home-link { display:inline-flex; margin-bottom:22px; color:#d0b274; text-decoration:none; font-size:14px; }
+
+  :root { color-scheme:dark; --bg:#071321; --panel:#0d2034; --panel2:#122b44; --text:#eef6ff; --muted:#b9cadd; --teal:#40d5ce; --line:rgba(143,200,229,.16); }
+  body { font-family:Inter,'Segoe UI',sans-serif; color:var(--text); background:radial-gradient(ellipse at 78% -8%,rgba(44,133,187,.24),transparent 44%),var(--bg); }
+  .card { padding:38px 36px; background:linear-gradient(145deg,rgba(16,42,66,.95),rgba(9,25,42,.97)); border:1px solid var(--line); border-radius:18px; box-shadow:0 24px 75px rgba(0,0,0,.28); }
+  .logo { margin-bottom:26px; }.logo-image { width:48px; height:48px; object-fit:cover; border-radius:12px; box-shadow:0 0 26px rgba(64,213,206,.13); }
+  .logo-text,h1,.section h2,.timeline strong { color:var(--text); }.logo-text { letter-spacing:-.4px; }.logo-sub,.subtitle,.data-list li,label,.alt-section p,.note { color:var(--muted); }
+  .subtitle { line-height:1.75; }.data-list li { border-color:rgba(143,200,229,.12); }.dot { background:var(--teal); }.dot.red { background:#f28b82; }
+  input,select,textarea { color:var(--text); background:#081a2b; border-color:rgba(143,200,229,.2); }
+  input::placeholder,textarea::placeholder { color:#8196aa; } input:focus,select:focus,textarea:focus { border-color:var(--teal); background:#081a2b; }
+  .btn { background:var(--teal); color:#061a28; }.btn:hover { background:#91e8e1; }
+  .alt-section { border-color:var(--line); }.alt-section a,.home-link { color:var(--teal); }
+  .timeline { background:rgba(5,18,31,.7); color:var(--muted); border:1px solid rgba(143,200,229,.12); }
+  .success { background:rgba(39,174,96,.13); border-color:rgba(110,231,183,.25); color:#a7f3d0; }
+  @media(max-width:600px){body{padding:16px}.card{padding:28px 21px;border-radius:15px}.logo-text{font-size:20px}h1{font-size:21px}}
+
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="site-fonts.css"><link rel="stylesheet" href="site-navigation.css?v=mobile2"><script defer src="site-navigation.js?v=mobile2"></script><link rel="stylesheet" href="site-polish.css?v=mobile2"><link rel="stylesheet" href="site-mobile.css?v=2"></head>
+<body><header class="sn-header"><div class="sn-inner">
+<a class="sn-brand" href="index.html" aria-label="ZikrMate home"><img src="assets/zikrmate-logo-192.jpg" alt=""><span>Zikr<b>Mate</b><small>Islamic Companion</small></span></a>
+<nav class="sn-links" aria-label="Main navigation"><a href="index.html">Home</a><a href="quran.html">Qur’an</a><a href="masjid-timings.html">Masjid finder</a><a href="tasbih.html">Tasbih</a>
+<div class="sn-dropdown"><button class="sn-toggle" type="button" aria-expanded="false" aria-controls="snExplore">Explore <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="sn-menu" id="snExplore" hidden><a href="deeniyat.html">Deeniyat</a><a href="qibla.html">Qibla</a><a href="rakats.html">Rakats</a><a href="naats.html">Naats</a><a href="duas.html">Dua</a><a href="hadith.html">Hadith</a><a href="guides.html">Guides</a><a href="names.html">Names</a><a href="zakat.html">Zakat</a><a href="hijri-calendar.html">Hijri calendar</a><a href="live.html">Live</a><a href="settings.html">Settings</a><a href="settings.html?section=announcements">Announcements</a></div></div></nav>
+<a class="sn-icon" href="settings.html?section=announcements" aria-label="Announcements" title="Announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 20a2 2 0 0 0 4 0"/></svg></a>
+<a class="sn-icon sn-settings" href="settings.html" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.91 5.21 L10.45 3.13 L13.55 3.13 L14.09 5.21 L15.32 5.73 L17.18 4.64 L19.36 6.82 L18.27 8.68 L18.79 9.91 L20.87 10.45 L20.87 13.55 L18.79 14.09 L18.27 15.32 L19.36 17.18 L17.18 19.36 L15.32 18.27 L14.09 18.79 L13.55 20.87 L10.45 20.87 L9.91 18.79 L8.68 18.27 L6.82 19.36 L4.64 17.18 L5.73 15.32 L5.21 14.09 L3.13 13.55 L3.13 10.45 L5.21 9.91 L5.73 8.68 L4.64 6.82 L6.82 4.64 L8.68 5.73 Z"/><circle cx="12" cy="12" r="3.2"/></svg></a>
+<button class="sn-toggle sn-mobile" type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="snMobile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+<nav class="sn-mobile-menu" id="snMobile" aria-label="Mobile navigation" hidden><a href="index.html">Home</a><a href="quran.html">Qur’an</a><a href="masjid-timings.html">Masjid finder</a><a href="tasbih.html">Tasbih</a><a href="deeniyat.html">Deeniyat</a><a href="qibla.html">Qibla</a><a href="rakats.html">Rakats</a><a href="naats.html">Naats</a><a href="duas.html">Dua</a><a href="hadith.html">Hadith</a><a href="guides.html">Guides</a><a href="names.html">Names</a><a href="zakat.html">Zakat</a><a href="hijri-calendar.html">Hijri calendar</a><a href="live.html">Live</a><a href="settings.html">Settings</a><a href="settings.html?section=announcements">Announcements</a></nav></header>
 <div class="card">
+  <a class="home-link" href="index.html">← Back to ZikrMate</a>
 
   <div class="logo">
-    <div class="logo-icon">Z</div>
+    <img class="logo-image" src="assets/zikrmate-logo-192.jpg" alt="ZikrMate logo">
     <div>
       <div class="logo-text">ZikrMate</div>
       <div class="logo-sub">Your Masjid. Your Time.</div>
@@ -60,6 +99,7 @@
       <li><span class="dot"></span> Leaderboard entry and score</li>
       <li><span class="dot"></span> Community goal contributions</li>
       <li><span class="dot"></span> Firebase Cloud Messaging device token</li>
+      <li><span class="dot"></span> Website background prayer alert schedule and browser messaging token (you can remove these in website Settings)</li>
     </ul>
   </div>
 

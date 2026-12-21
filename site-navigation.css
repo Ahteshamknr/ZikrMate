@@ -1,0 +1,36 @@
+/* Shared navigation for the ZikrMate tools. */
+.legacy-site-nav,.legacy-site-menu{display:none!important}
+.sn-header{position:sticky;top:0;z-index:950;background:rgba(7,19,33,.94);border-bottom:1px solid #274255;backdrop-filter:blur(18px);color:#edf7ff;font-family:Inter,system-ui,"Segoe UI",sans-serif}
+.sn-inner{width:min(1240px,calc(100% - 40px));min-height:70px;margin:auto;display:flex;align-items:center;gap:20px}
+.sn-brand{display:flex;align-items:center;gap:10px;flex:none;color:inherit;text-decoration:none;font-size:21px;font-weight:750;letter-spacing:-.055em;line-height:1.1}
+.sn-brand img{width:40px;height:40px;border-radius:13px}.sn-brand b{color:#40dcc3}.sn-brand small{display:block;font-size:10px;color:#9bb1c2;font-weight:500;letter-spacing:.025em;margin-top:3px}
+.sn-links{display:flex;align-items:center;gap:4px;margin-left:auto}.sn-links a,.sn-toggle,.sn-icon{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 12px;border:1px solid transparent;border-radius:11px;color:#b7cbd9;text-decoration:none;background:transparent;font:600 14px/1.2 Inter,system-ui,"Segoe UI",sans-serif;cursor:pointer;white-space:nowrap}
+.sn-links a:hover,.sn-toggle:hover,.sn-icon:hover,.sn-links a[aria-current=page],.sn-links button[aria-expanded=true]{background:#40dcc319;color:#62e4d3;border-color:#40dcc344}
+.sn-icon{width:40px;padding:0}.sn-icon svg,.sn-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.sn-toggle{gap:6px}.sn-dropdown{position:relative}.sn-menu{position:absolute;right:0;top:calc(100% + 10px);width:330px;padding:12px;border:1px solid #315269;border-radius:17px;background:#0c2032;box-shadow:0 18px 45px #0006;display:grid;grid-template-columns:1fr 1fr;gap:3px;z-index:2}
+.sn-menu a{justify-content:flex-start;white-space:normal;min-height:38px;font-size:13px;padding:8px 10px}.sn-menu[hidden],.sn-mobile[hidden]{display:none!important}.sn-mobile{display:none}
+.sn-page-tools{width:min(1160px,calc(100% - 40px));margin:10px auto 0;display:flex;justify-content:flex-end}.sn-page-tools .header-tools{display:flex;gap:8px}
+html[data-theme=light] .sn-header{background:#f8fbfdf2;color:#142b40;border-color:#c8d9e4}html[data-theme=light] .sn-brand small,html[data-theme=light] .sn-links a,html[data-theme=light] .sn-toggle,html[data-theme=light] .sn-icon{color:#52697c}html[data-theme=light] .sn-menu{background:#fff;border-color:#c8d9e4}html[data-theme=light] .sn-links a[aria-current=page]{color:#087e78}
+@media(max-width:760px){.sn-inner{width:calc(100% - 28px);min-height:62px;gap:8px}.sn-brand{margin-right:auto}.sn-brand img{width:36px;height:36px}.sn-links{display:none}.sn-mobile{display:inline-flex}.sn-mobile-menu{position:absolute;left:0;right:0;top:100%;padding:10px 14px 16px;background:#0c2032;border-bottom:1px solid #315269;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-height:70vh;overflow:auto}.sn-mobile-menu a{display:flex;align-items:center;min-height:42px;padding:8px 12px;border-radius:10px;color:#c5d8e7;text-decoration:none;font-size:14px}.sn-mobile-menu a[aria-current=page]{background:#40dcc319;color:#62e4d3}html[data-theme=light] .sn-mobile-menu{background:#fff}html[data-theme=light] .sn-mobile-menu a{color:#142b40}}
+/* Keep the collapsed menu out of layout on every page, including pages without learning.css. */
+html body{min-width:0}
+.sn-mobile-menu{display:none}
+.sn-mobile-menu[hidden],.sn-menu[hidden]{display:none!important}
+@media(max-width:760px){
+  .sn-header{z-index:100;backdrop-filter:none;background:#071521}
+  .sn-inner{width:100%;padding:0 max(12px,env(safe-area-inset-left)) 0 max(12px,env(safe-area-inset-right));min-height:60px;gap:4px}
+  .sn-brand{gap:7px;min-width:0;margin-right:auto;font-size:19px;letter-spacing:-.045em}
+  .sn-brand img{width:34px;height:34px;border-radius:11px;flex:none}
+  .sn-brand small{font-size:9px}
+  .sn-icon,.sn-toggle.sn-mobile{width:42px;height:44px;min-height:44px;padding:0;flex:none}
+  .sn-links{display:none!important}
+  .sn-mobile-menu:not([hidden]){position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:8px 12px max(12px,env(safe-area-inset-bottom));width:100%;max-height:min(60vh,480px);max-height:min(60dvh,480px);overflow-y:auto;overscroll-behavior:contain;background:#0c2032;border-top:1px solid #274255;border-bottom:1px solid #315269;box-shadow:0 8px 16px #0002}
+  .sn-mobile-menu a{min-width:0;min-height:44px;line-height:1.3;overflow-wrap:anywhere}
+  html[data-theme=light] .sn-header,html[data-theme=light] .sn-mobile-menu:not([hidden]){background:#f8fbfd;border-color:#c8d9e4}
+  html{scroll-padding-top:70px}
+}
+@media(max-width:360px){.sn-brand small{display:none}.sn-brand{font-size:18px}.sn-icon,.sn-toggle.sn-mobile{width:40px}}
+@media(prefers-reduced-motion:reduce){.sn-header *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+.home-calendar-link{display:grid;color:inherit;text-decoration:none;border-radius:10px}.home-calendar-link:hover{color:#40dcc3}
+.download-section .download-inner{max-width:1120px;padding:clamp(20px,4vw,42px);border:1px solid #59cdd947;border-radius:24px;background:radial-gradient(ellipse at 95% 0%,#2a7b8855,transparent 45%),linear-gradient(120deg,#102b43,#104352);box-shadow:0 18px 46px #04121d55;flex-wrap:wrap}
+.download-section .download-inner h2{font-family:Inter,system-ui,"Segoe UI",sans-serif;font-size:clamp(27px,4vw,46px);font-weight:700;line-height:1.12;letter-spacing:-.045em}.download-section .download-inner p{font-size:15px;line-height:1.6;color:#bad2e0}.download-section .download-actions{align-items:center;gap:10px}
+.download-section .download-store{min-height:54px;border-radius:13px;padding:8px 18px;gap:12px;background:#40dcc3;color:#092332}.download-store>span:first-child{font-size:22px}.download-store>span:last-child{display:grid;text-align:left;line-height:1.1}.download-store small{font-size:9px;letter-spacing:.1em}.download-store b{font-size:17px}.download-section .button-secondary{min-height:48px;border:1px solid #7fb6c466;border-radius:12px;color:#e2f1fa;font-size:14px}

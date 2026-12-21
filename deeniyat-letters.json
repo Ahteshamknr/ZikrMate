@@ -1,0 +1,310 @@
+[
+  {
+    "letter": "ا",
+    "name": "Alif",
+    "sound": "aa",
+    "forms": [
+      "ا",
+      "ا",
+      "ـا",
+      "ـا"
+    ]
+  },
+  {
+    "letter": "ب",
+    "name": "Ba",
+    "sound": "b",
+    "forms": [
+      "ب",
+      "بـ",
+      "ـبـ",
+      "ـب"
+    ]
+  },
+  {
+    "letter": "ت",
+    "name": "Ta",
+    "sound": "t",
+    "forms": [
+      "ت",
+      "تـ",
+      "ـتـ",
+      "ـت"
+    ]
+  },
+  {
+    "letter": "ث",
+    "name": "Tha",
+    "sound": "th",
+    "forms": [
+      "ث",
+      "ثـ",
+      "ـثـ",
+      "ـث"
+    ]
+  },
+  {
+    "letter": "ج",
+    "name": "Jeem",
+    "sound": "j",
+    "forms": [
+      "ج",
+      "جـ",
+      "ـجـ",
+      "ـج"
+    ]
+  },
+  {
+    "letter": "ح",
+    "name": "Ha",
+    "sound": "deep h",
+    "forms": [
+      "ح",
+      "حـ",
+      "ـحـ",
+      "ـح"
+    ]
+  },
+  {
+    "letter": "خ",
+    "name": "Kha",
+    "sound": "kh",
+    "forms": [
+      "خ",
+      "خـ",
+      "ـخـ",
+      "ـخ"
+    ]
+  },
+  {
+    "letter": "د",
+    "name": "Dal",
+    "sound": "d",
+    "forms": [
+      "د",
+      "د",
+      "ـد",
+      "ـد"
+    ]
+  },
+  {
+    "letter": "ذ",
+    "name": "Dhal",
+    "sound": "dh",
+    "forms": [
+      "ذ",
+      "ذ",
+      "ـذ",
+      "ـذ"
+    ]
+  },
+  {
+    "letter": "ر",
+    "name": "Ra",
+    "sound": "r",
+    "forms": [
+      "ر",
+      "ر",
+      "ـر",
+      "ـر"
+    ]
+  },
+  {
+    "letter": "ز",
+    "name": "Zay",
+    "sound": "z",
+    "forms": [
+      "ز",
+      "ز",
+      "ـز",
+      "ـز"
+    ]
+  },
+  {
+    "letter": "س",
+    "name": "Seen",
+    "sound": "s",
+    "forms": [
+      "س",
+      "سـ",
+      "ـسـ",
+      "ـس"
+    ]
+  },
+  {
+    "letter": "ش",
+    "name": "Sheen",
+    "sound": "sh",
+    "forms": [
+      "ش",
+      "شـ",
+      "ـشـ",
+      "ـش"
+    ]
+  },
+  {
+    "letter": "ص",
+    "name": "Sad",
+    "sound": "heavy s",
+    "forms": [
+      "ص",
+      "صـ",
+      "ـصـ",
+      "ـص"
+    ]
+  },
+  {
+    "letter": "ض",
+    "name": "Dad",
+    "sound": "heavy d",
+    "forms": [
+      "ض",
+      "ضـ",
+      "ـضـ",
+      "ـض"
+    ]
+  },
+  {
+    "letter": "ط",
+    "name": "Ta",
+    "sound": "heavy t",
+    "forms": [
+      "ط",
+      "طـ",
+      "ـطـ",
+      "ـط"
+    ]
+  },
+  {
+    "letter": "ظ",
+    "name": "Za",
+    "sound": "heavy z",
+    "forms": [
+      "ظ",
+      "ظـ",
+      "ـظـ",
+      "ـظ"
+    ]
+  },
+  {
+    "letter": "ع",
+    "name": "Ayn",
+    "sound": "throat a",
+    "forms": [
+      "ع",
+      "عـ",
+      "ـعـ",
+      "ـع"
+    ]
+  },
+  {
+    "letter": "غ",
+    "name": "Ghayn",
+    "sound": "gh",
+    "forms": [
+      "غ",
+      "غـ",
+      "ـغـ",
+      "ـغ"
+    ]
+  },
+  {
+    "letter": "ف",
+    "name": "Fa",
+    "sound": "f",
+    "forms": [
+      "ف",
+      "فـ",
+      "ـفـ",
+      "ـف"
+    ]
+  },
+  {
+    "letter": "ق",
+    "name": "Qaf",
+    "sound": "q",
+    "forms": [
+      "ق",
+      "قـ",
+      "ـقـ",
+      "ـق"
+    ]
+  },
+  {
+    "letter": "ك",
+    "name": "Kaf",
+    "sound": "k",
+    "forms": [
+      "ك",
+      "كـ",
+      "ـكـ",
+      "ـك"
+    ]
+  },
+  {
+    "letter": "ل",
+    "name": "Lam",
+    "sound": "l",
+    "forms": [
+      "ل",
+      "لـ",
+      "ـلـ",
+      "ـل"
+    ]
+  },
+  {
+    "letter": "م",
+    "name": "Meem",
+    "sound": "m",
+    "forms": [
+      "م",
+      "مـ",
+      "ـمـ",
+      "ـم"
+    ]
+  },
+  {
+    "letter": "ن",
+    "name": "Noon",
+    "sound": "n",
+    "forms": [
+      "ن",
+      "نـ",
+      "ـنـ",
+      "ـن"
+    ]
+  },
+  {
+    "letter": "ه",
+    "name": "Ha",
+    "sound": "h",
+    "forms": [
+      "ه",
+      "هـ",
+      "ـهـ",
+      "ـه"
+    ]
+  },
+  {
+    "letter": "و",
+    "name": "Waw",
+    "sound": "w / oo",
+    "forms": [
+      "و",
+      "و",
+      "ـو",
+      "ـو"
+    ]
+  },
+  {
+    "letter": "ي",
+    "name": "Ya",
+    "sound": "y / ee",
+    "forms": [
+      "ي",
+      "يـ",
+      "ـيـ",
+      "ـي"
+    ]
+  }
+]

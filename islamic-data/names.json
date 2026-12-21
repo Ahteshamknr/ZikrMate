@@ -1,0 +1,452 @@
+[
+  {
+    "id": "b_1",
+    "name": "Muhammad",
+    "arabic": "مُحَمَّد",
+    "meaning": "Praiseworthy, noble",
+    "gender": "BOY",
+    "origin": "Quranic",
+    "description": "Name of the final Messenger of Allah (PBUH)"
+  },
+  {
+    "id": "b_2",
+    "name": "Ahmad",
+    "arabic": "أَحْمَد",
+    "meaning": "Highly praised",
+    "gender": "BOY",
+    "origin": "Quranic",
+    "description": "Another blessed name of Prophet Muhammad (PBUH)"
+  },
+  {
+    "id": "b_3",
+    "name": "Ali",
+    "arabic": "عَلِيّ",
+    "meaning": "High, exalted, elevated",
+    "gender": "BOY",
+    "origin": "Arabic",
+    "description": "Fourth Caliph of Islam & cousin of the Prophet (PBUH)"
+  },
+  {
+    "id": "b_4",
+    "name": "Umar",
+    "arabic": "عُمَر",
+    "meaning": "Flourishing, long-lived",
+    "gender": "BOY",
+    "origin": "Arabic",
+    "description": "Second Caliph of Islam known for justice"
+  },
+  {
+    "id": "b_5",
+    "name": "Uthman",
+    "arabic": "عُثْمَان",
+    "meaning": "Wise, intuitive, noble",
+    "gender": "BOY",
+    "origin": "Arabic",
+    "description": "Third Caliph of Islam (Dhul-Nurayn)"
+  },
+  {
+    "id": "b_6",
+    "name": "Abu Bakr",
+    "arabic": "أَبُو بَكْر",
+    "meaning": "Noble companion",
+    "gender": "BOY",
+    "origin": "Arabic",
+    "description": "First Caliph of Islam & closest companion"
+  },
+  {
+    "id": "b_7",
+    "name": "Ibrahim",
+    "arabic": "إِبْرَاهِيم",
+    "meaning": "Father of nations",
+    "gender": "BOY",
+    "origin": "Quranic",
+    "description": "Friend of Allah (Khalilullah)"
+  },
+  {
+    "id": "b_8",
+    "name": "Yusuf",
+    "arabic": "يُوسُف",
+    "meaning": "God increases, handsome",
+    "gender": "BOY",
+    "origin": "Quranic",
+    "description": "Prophet known for remarkable beauty & patience"
+  },
+  {
+    "id": "b_9",
+    "name": "Zayd",
+    "arabic": "زَيْد",
+    "meaning": "Growth, abundance",
+    "gender": "BOY",
+    "origin": "Arabic",
+    "description": "Beloved companion of Prophet Muhammad (PBUH)"
+  },
+  {
+    "id": "b_10",
+    "name": "Hamza",
+    "arabic": "حَمْزَة",
+    "meaning": "Lion, steadfast, strong",
+    "gender": "BOY",
+    "origin": "Arabic",
+    "description": "Leader of Martyrs & uncle of the Prophet (PBUH)"
+  },
+  {
+    "id": "b_11",
+    "name": "Bilal",
+    "arabic": "بِلَال",
+    "meaning": "Moisture, freshness, water",
+    "gender": "BOY",
+    "origin": "Arabic",
+    "description": "First Muadhin of Islam"
+  },
+  {
+    "id": "b_12",
+    "name": "Hasan",
+    "arabic": "حَسَن",
+    "meaning": "Handsome, good, beautifier",
+    "gender": "BOY",
+    "origin": "Arabic",
+    "description": "Grandson of Prophet Muhammad (PBUH)"
+  },
+  {
+    "id": "b_13",
+    "name": "Husayn",
+    "arabic": "حُسَيْن",
+    "meaning": "Little beauty, noble",
+    "gender": "BOY",
+    "origin": "Arabic",
+    "description": "Beloved grandson of the Prophet (PBUH)"
+  },
+  {
+    "id": "b_14",
+    "name": "Tariq",
+    "arabic": "طَارِق",
+    "meaning": "Morning star, night visitor",
+    "gender": "BOY",
+    "origin": "Quranic",
+    "description": "Mentioned in Surah At-Tariq"
+  },
+  {
+    "id": "b_15",
+    "name": "Zubayr",
+    "arabic": "زُبَيْر",
+    "meaning": "Strong, brave, warrior",
+    "gender": "BOY",
+    "origin": "Arabic",
+    "description": "Hawari (disciple) of the Prophet (PBUH)"
+  },
+  {
+    "id": "b_16",
+    "name": "Khalid",
+    "arabic": "خَالِد",
+    "meaning": "Eternal, immortal",
+    "gender": "BOY",
+    "origin": "Arabic",
+    "description": "The Sword of Allah (Sayfullah)"
+  },
+  {
+    "id": "b_17",
+    "name": "Rayyan",
+    "arabic": "رَيَّان",
+    "meaning": "Lush, gate of Paradise",
+    "gender": "BOY",
+    "origin": "Arabic",
+    "description": "The gate of Jannah for those who fast"
+  },
+  {
+    "id": "b_18",
+    "name": "Zayn",
+    "arabic": "زَيْن",
+    "meaning": "Grace, beauty, ornament",
+    "gender": "BOY",
+    "origin": "Arabic",
+    "description": "Handsome and graceful character"
+  },
+  {
+    "id": "b_19",
+    "name": "Ayaan",
+    "arabic": "أَيَان",
+    "meaning": "Gift of God, time, era",
+    "gender": "BOY",
+    "origin": "Quranic",
+    "description": "Blessed and timely reward"
+  },
+  {
+    "id": "b_20",
+    "name": "Imran",
+    "arabic": "عِمْرَان",
+    "meaning": "Prosperity, nation builder",
+    "gender": "BOY",
+    "origin": "Quranic",
+    "description": "Father of Maryam (AS)"
+  },
+  {
+    "id": "b_21",
+    "name": "Idris",
+    "arabic": "إِدْرِيس",
+    "meaning": "Scholarly, studious",
+    "gender": "BOY",
+    "origin": "Quranic",
+    "description": "Prophet known for wisdom & writing"
+  },
+  {
+    "id": "b_22",
+    "name": "Ismail",
+    "arabic": "إِسْمَاعِيل",
+    "meaning": "God hears",
+    "gender": "BOY",
+    "origin": "Quranic",
+    "description": "Prophet known for ultimate submission"
+  },
+  {
+    "id": "b_23",
+    "name": "Sulayman",
+    "arabic": "سُلَيْمَان",
+    "meaning": "Man of peace",
+    "gender": "BOY",
+    "origin": "Quranic",
+    "description": "Prophet endowed with great kingdom"
+  },
+  {
+    "id": "b_24",
+    "name": "Dawud",
+    "arabic": "دَاوُد",
+    "meaning": "Beloved one",
+    "gender": "BOY",
+    "origin": "Quranic",
+    "description": "Prophet gifted with Zabur & beautiful voice"
+  },
+  {
+    "id": "b_25",
+    "name": "Yahya",
+    "arabic": "يَحْيَى",
+    "meaning": "Alive, living",
+    "gender": "BOY",
+    "origin": "Quranic",
+    "description": "Prophet given wisdom from childhood"
+  },
+  {
+    "id": "g_1",
+    "name": "Fatima",
+    "arabic": "فَاطِمَة",
+    "meaning": "Captivating, one who abstains",
+    "gender": "GIRL",
+    "origin": "Arabic",
+    "description": "Leader of the women in Jannah, daughter of Prophet (PBUH)"
+  },
+  {
+    "id": "g_2",
+    "name": "Aisha",
+    "arabic": "عَائِشَة",
+    "meaning": "Living, prosperous, full of life",
+    "gender": "GIRL",
+    "origin": "Arabic",
+    "description": "Beloved wife of the Prophet (PBUH) & scholar of Islam"
+  },
+  {
+    "id": "g_3",
+    "name": "Khadija",
+    "arabic": "خَدِيجَة",
+    "meaning": "Trustworthy, early born",
+    "gender": "GIRL",
+    "origin": "Arabic",
+    "description": "First wife of the Prophet (PBUH) & first believer"
+  },
+  {
+    "id": "g_4",
+    "name": "Maryam",
+    "arabic": "مَرْيَم",
+    "meaning": "Devout worshipper of God",
+    "gender": "GIRL",
+    "origin": "Quranic",
+    "description": "Mother of Prophet Isa (AS), only woman named in Quran"
+  },
+  {
+    "id": "g_5",
+    "name": "Zaynab",
+    "arabic": "زَيْنَب",
+    "meaning": "Fragrant flower, jewel",
+    "gender": "GIRL",
+    "origin": "Arabic",
+    "description": "Daughter and wife of the Prophet (PBUH)"
+  },
+  {
+    "id": "g_6",
+    "name": "Hafsa",
+    "arabic": "حَفْصَة",
+    "meaning": "Young lioness, protector",
+    "gender": "GIRL",
+    "origin": "Arabic",
+    "description": "Wife of the Prophet (PBUH) & keeper of the Quran mushaf"
+  },
+  {
+    "id": "g_7",
+    "name": "Asiya",
+    "arabic": "آسِيَة",
+    "meaning": "Comforting, pillar, healer",
+    "gender": "GIRL",
+    "origin": "Quranic",
+    "description": "Righteous Queen of Pharaoh, one of the 4 greatest women"
+  },
+  {
+    "id": "g_8",
+    "name": "Ruqayyah",
+    "arabic": "رُقَيَّة",
+    "meaning": "Gentle, ascending, delicate",
+    "gender": "GIRL",
+    "origin": "Arabic",
+    "description": "Beloved daughter of Prophet Muhammad (PBUH)"
+  },
+  {
+    "id": "g_9",
+    "name": "Umm Kulthum",
+    "arabic": "أُمّ كُلْثُوم",
+    "meaning": "One with a pleasant face",
+    "gender": "GIRL",
+    "origin": "Arabic",
+    "description": "Daughter of Prophet Muhammad (PBUH)"
+  },
+  {
+    "id": "g_10",
+    "name": "Safiyyah",
+    "arabic": "صَفِيَّة",
+    "meaning": "Pure, chosen, sincere friend",
+    "gender": "GIRL",
+    "origin": "Arabic",
+    "description": "Wife of Prophet Muhammad (PBUH)"
+  },
+  {
+    "id": "g_11",
+    "name": "Noor",
+    "arabic": "نُور",
+    "meaning": "Divine light, radiance",
+    "gender": "GIRL",
+    "origin": "Quranic",
+    "description": "Attribute of spiritual illumination"
+  },
+  {
+    "id": "g_12",
+    "name": "Hoorain",
+    "arabic": "حُور عِين",
+    "meaning": "Beautiful eyes of Paradise",
+    "gender": "GIRL",
+    "origin": "Quranic",
+    "description": "Maidens of Jannah described in Quran"
+  },
+  {
+    "id": "g_13",
+    "name": "Ayah",
+    "arabic": "آيَة",
+    "meaning": "Sign of God, miracle, verse",
+    "gender": "GIRL",
+    "origin": "Quranic",
+    "description": "Divine revelation & wonder"
+  },
+  {
+    "id": "g_14",
+    "name": "Zoya",
+    "arabic": "زُويَا",
+    "meaning": "Loving, caring, alive",
+    "gender": "GIRL",
+    "origin": "Persian",
+    "description": "Affectionate, bright nature"
+  },
+  {
+    "id": "g_15",
+    "name": "Anam",
+    "arabic": "أَنَام",
+    "meaning": "Blessing of God, creatures",
+    "gender": "GIRL",
+    "origin": "Quranic",
+    "description": "Mentioned in Surah Ar-Rahman"
+  },
+  {
+    "id": "g_16",
+    "name": "Inaya",
+    "arabic": "عِنَايَة",
+    "meaning": "Divine care, concern, grace",
+    "gender": "GIRL",
+    "origin": "Arabic",
+    "description": "Under Allah's loving protection"
+  },
+  {
+    "id": "g_17",
+    "name": "Sumayyah",
+    "arabic": "سُمَيَّة",
+    "meaning": "High above, exalted",
+    "gender": "GIRL",
+    "origin": "Arabic",
+    "description": "First martyr of Islam (Mother of Ammar)"
+  },
+  {
+    "id": "g_18",
+    "name": "Layla",
+    "arabic": "لَيْلَى",
+    "meaning": "Night, beauty of the dark sky",
+    "gender": "GIRL",
+    "origin": "Arabic",
+    "description": "Poetic elegance and calm"
+  },
+  {
+    "id": "g_19",
+    "name": "Hiba",
+    "arabic": "هِبَة",
+    "meaning": "Gift from Allah",
+    "gender": "GIRL",
+    "origin": "Arabic",
+    "description": "Precious blessing & favor"
+  },
+  {
+    "id": "g_20",
+    "name": "Sara",
+    "arabic": "سَارَة",
+    "meaning": "Pure, joyful, princess",
+    "gender": "GIRL",
+    "origin": "Arabic",
+    "description": "Righteous wife of Prophet Ibrahim (AS)"
+  },
+  {
+    "id": "g_21",
+    "name": "Rimsha",
+    "arabic": "رِمْشَا",
+    "meaning": "Bouquet of flowers, delicate",
+    "gender": "GIRL",
+    "origin": "Arabic",
+    "description": "Gentle beauty"
+  },
+  {
+    "id": "g_22",
+    "name": "Jannat",
+    "arabic": "جَنَّات",
+    "meaning": "Gardens of Paradise",
+    "gender": "GIRL",
+    "origin": "Quranic",
+    "description": "Eternal bliss in the presence of Allah"
+  },
+  {
+    "id": "g_23",
+    "name": "Tasneem",
+    "arabic": "تَسْنِيم",
+    "meaning": "Fountain of Paradise",
+    "gender": "GIRL",
+    "origin": "Quranic",
+    "description": "Fountain of Jannah mentioned in Surah Al-Mutaffifin"
+  },
+  {
+    "id": "g_24",
+    "name": "Sana",
+    "arabic": "سَنَاء",
+    "meaning": "Brilliance, radiant glow, splendor",
+    "gender": "GIRL",
+    "origin": "Quranic",
+    "description": "Mentioned in Surah An-Nur"
+  },
+  {
+    "id": "g_25",
+    "name": "Yusra",
+    "arabic": "يُسْرَى",
+    "meaning": "Ease, prosperity, success",
+    "gender": "GIRL",
+    "origin": "Quranic",
+    "description": "Mentioned in Surah Ash-Sharh"
+  }
+]

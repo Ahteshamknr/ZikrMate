@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head><script src="site-preferences.js"></script><script defer src="web-prayer-push.js?v=2"></script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071321"><title>Zakat Calculator | ZikrMate</title>
+  <link rel="icon" href="assets/zikrmate-logo-192.jpg"><link rel="stylesheet" href="learning.css"><link rel="stylesheet" href="islamic-library.css">
+<link rel="stylesheet" href="site-settings.css"><script defer src="prayer-reminders.js"></script><link rel="stylesheet" href="site-fonts.css"><link rel="stylesheet" href="site-navigation.css?v=mobile2"><script defer src="site-navigation.js?v=mobile2"></script><link rel="stylesheet" href="site-polish.css?v=mobile2"><link rel="stylesheet" href="site-mobile.css?v=2"></head>
+<body>
+  <header class="sn-header"><div class="sn-inner">
+<a class="sn-brand" href="index.html" aria-label="ZikrMate home"><img src="assets/zikrmate-logo-192.jpg" alt=""><span>Zikr<b>Mate</b><small>Islamic Companion</small></span></a>
+<nav class="sn-links" aria-label="Main navigation"><a href="index.html">Home</a><a href="quran.html">Qur’an</a><a href="masjid-timings.html">Masjid finder</a><a href="tasbih.html">Tasbih</a>
+<div class="sn-dropdown"><button class="sn-toggle" type="button" aria-expanded="false" aria-controls="snExplore">Explore <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="sn-menu" id="snExplore" hidden><a href="deeniyat.html">Deeniyat</a><a href="qibla.html">Qibla</a><a href="rakats.html">Rakats</a><a href="naats.html">Naats</a><a href="duas.html">Dua</a><a href="hadith.html">Hadith</a><a href="guides.html">Guides</a><a href="names.html">Names</a><a href="zakat.html">Zakat</a><a href="hijri-calendar.html">Hijri calendar</a><a href="live.html">Live</a><a href="settings.html">Settings</a><a href="settings.html?section=announcements">Announcements</a></div></div></nav>
+<a class="sn-icon" href="settings.html?section=announcements" aria-label="Announcements" title="Announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 20a2 2 0 0 0 4 0"/></svg></a>
+<a class="sn-icon sn-settings" href="settings.html" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.91 5.21 L10.45 3.13 L13.55 3.13 L14.09 5.21 L15.32 5.73 L17.18 4.64 L19.36 6.82 L18.27 8.68 L18.79 9.91 L20.87 10.45 L20.87 13.55 L18.79 14.09 L18.27 15.32 L19.36 17.18 L17.18 19.36 L15.32 18.27 L14.09 18.79 L13.55 20.87 L10.45 20.87 L9.91 18.79 L8.68 18.27 L6.82 19.36 L4.64 17.18 L5.73 15.32 L5.21 14.09 L3.13 13.55 L3.13 10.45 L5.21 9.91 L5.73 8.68 L4.64 6.82 L6.82 4.64 L8.68 5.73 Z"/><circle cx="12" cy="12" r="3.2"/></svg></a>
+<button class="sn-toggle sn-mobile" type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="snMobile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+<nav class="sn-mobile-menu" id="snMobile" aria-label="Mobile navigation" hidden><a href="index.html">Home</a><a href="quran.html">Qur’an</a><a href="masjid-timings.html">Masjid finder</a><a href="tasbih.html">Tasbih</a><a href="deeniyat.html">Deeniyat</a><a href="qibla.html">Qibla</a><a href="rakats.html">Rakats</a><a href="naats.html">Naats</a><a href="duas.html">Dua</a><a href="hadith.html">Hadith</a><a href="guides.html">Guides</a><a href="names.html">Names</a><a href="zakat.html">Zakat</a><a href="hijri-calendar.html">Hijri calendar</a><a href="live.html">Live</a><a href="settings.html">Settings</a><a href="settings.html?section=announcements">Announcements</a></nav></header>
+
+  <main class="learn-main library-main">
+
+    <section class="resource-hero"><div><span class="eyebrow">Giving calculator</span><h1>Zakat calculator</h1>
+      <p>Estimate Zakat on eligible wealth using your own asset values and selected Nisab standard.</p></div>
+      <div class="resource-art" lang="ar" aria-hidden="true">زكاة</div></section>
+    <div class="zakat-layout">
+      <form id="zakatForm" class="zakat-form">
+        <fieldset><legend>Settings</legend><div class="zakat-fields">
+          <label>Currency <select id="currency"><option value="INR">INR · ₹</option><option value="USD">USD · $</option><option value="GBP">GBP · £</option><option value="EUR">EUR · €</option><option value="SAR">SAR · ﷼</option><option value="AED">AED · د.إ</option><option value="PKR">PKR</option></select></label>
+          <label>Nisab standard <select id="nisab"><option value="silver">Silver · 612.36 g</option><option value="gold">Gold · 87.48 g</option></select></label>
+        </div><p class="zakat-note">Enter all values in the selected currency. Changing currency does not convert amounts.</p></fieldset>
+        <fieldset><legend>Cash &amp; bank balances</legend><div class="zakat-fields">
+          <label>Cash in hand <input name="cash" type="number" min="0" step="any" placeholder="0"></label>
+          <label>Bank balances <input name="bank" type="number" min="0" step="any" placeholder="0"></label>
+        </div></fieldset>
+        <fieldset><legend>Gold &amp; silver</legend><div class="zakat-fields">
+          <label>Gold weight (g) <input name="goldGrams" type="number" min="0" step="any" placeholder="0"></label>
+          <label>Gold price per gram <input name="goldPrice" type="number" min="0" step="any" placeholder="Enter current price"></label>
+          <label>Silver weight (g) <input name="silverGrams" type="number" min="0" step="any" placeholder="0"></label>
+          <label>Silver price per gram <input name="silverPrice" type="number" min="0" step="any" placeholder="Enter current price"></label>
+        </div><p class="zakat-note">Use prices in your chosen currency and the equivalent weight of pure metal.</p></fieldset>
+        <fieldset><legend>Business &amp; investments</legend><div class="zakat-fields">
+          <label>Business stock <input name="stock" type="number" min="0" step="any" placeholder="0"></label>
+          <label>Eligible investments <input name="investments" type="number" min="0" step="any" placeholder="0"></label>
+          <label>Money owed to you <input name="owed" type="number" min="0" step="any" placeholder="0"></label>
+        </div></fieldset>
+        <fieldset><legend>Deductions</legend><div class="zakat-fields">
+          <label>Immediate debts <input name="debts" type="number" min="0" step="any" placeholder="0"></label>
+          <label>Immediate expenses <input name="expenses" type="number" min="0" step="any" placeholder="0"></label>
+        </div></fieldset>
+        <button class="secondary" type="reset">Clear inputs</button>
+      </form>
+      <aside class="zakat-summary" aria-live="polite">
+        <span class="eyebrow">Live estimate</span><h2>Calculated Zakat</h2>
+        <div class="zakat-amount" id="zakatAmount">—</div><p id="zakatStatus" class="subtle"></p>
+        <div class="track"><i id="nisabProgress" style="width:0%"></i></div>
+        <dl><div><dt>Gross assets</dt><dd id="gross">—</dd></div><div><dt>Deductions</dt><dd id="deductions">—</dd></div>
+          <div><dt>Net wealth</dt><dd id="net">—</dd></div><div><dt>Nisab threshold</dt><dd id="threshold">—</dd></div>
+          <div><dt>Rate</dt><dd>2.5%</dd></div></dl>
+        <p class="zakat-note">This estimate assumes a lunar year has passed where required. Rules for eligible assets and deductions vary. Consult a qualified scholar for your circumstances.</p>
+      </aside>
+    </div>
+  </main>
+  <script src="zakat.js"></script>
+</body>
+</html>
