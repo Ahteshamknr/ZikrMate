@@ -15,4 +15,12 @@
   window.matchMedia('(min-width:761px)').addEventListener('change',()=>close());
   const tools=document.querySelector('.legacy-site-nav .header-tools');
   if(tools){const bar=document.createElement('div');bar.className='sn-page-tools';bar.setAttribute('aria-label','Tasbih tools');bar.append(tools);header.after(bar);}
+  let deferredPrompt=null;const inner=header.querySelector('.sn-inner');
+  if(inner&&!window.matchMedia('(display-mode: standalone)').matches){
+    const btn=document.createElement('button');btn.type='button';btn.className='sn-install';btn.hidden=true;btn.textContent='Install App';
+    const settingsBtn=inner.querySelector('.sn-settings');if(settingsBtn)inner.insertBefore(btn,settingsBtn);else inner.append(btn);
+    window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;btn.hidden=false;});
+    btn.addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice.catch(()=>{});deferredPrompt=null;btn.hidden=true;});
+    window.addEventListener('appinstalled',()=>{deferredPrompt=null;btn.hidden=true;});
+  }
 })();
