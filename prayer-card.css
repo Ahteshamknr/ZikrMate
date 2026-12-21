@@ -125,23 +125,15 @@
 :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .scene-dhuhr .scene-stars,
 :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .scene-asr .scene-stars,
 :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .scene-maghrib .scene-stars { opacity: 0; }
-:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .scene-constellation {
-  position: absolute; inset: 0; width: 100%; height: 55%; opacity: 0; pointer-events: none;
-}
-:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .scene-constellation.is-glowing {
-  animation: zm-constellation-fade 2.4s ease-out forwards;
-}
 :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .shooting-stars { position: absolute; inset: 0; overflow: hidden; display: none; }
 :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .scene-fajr .shooting-stars,
 :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .scene-isha .shooting-stars { display: block; }
-:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .shooting-star,
-:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .demand-meteor {
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .shooting-star {
   position: absolute; top: 12%; left: -12%; width: 92px; height: 1.6px;
   background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,248,220,.96));
   border-radius: 99px; transform: rotate(22deg); opacity: 0; pointer-events: none;
+  animation: zm-shooting-star 9s ease-in var(--sd, 2s) infinite;
 }
-:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .shooting-star { animation: zm-shooting-star 9s ease-in var(--sd, 2s) infinite; }
-:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .demand-meteor { animation: zm-meteor-once 1s ease-out forwards; }
 
 /* Volumetric Clouds & Water Reflection Shimmer */
 :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .scene-clouds {
@@ -504,8 +496,6 @@
 @keyframes zm-mist-drift { from { transform: translateX(-14px); } to { transform: translateX(18px); } }
 @keyframes zm-water-ripple { from { background-position: 0 0; } to { background-position: 144px 0; } }
 @keyframes zm-palm-sway { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
-@keyframes zm-constellation-fade { 0% { opacity: 0; } 18% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes zm-meteor-once { 0% { opacity: 0; transform: translate3d(0,0,0) rotate(22deg); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate3d(380px,155px,0) rotate(22deg); } }
 @keyframes zm-walker-bob { from { transform: translateY(0px); } to { transform: translateY(-2px); } }
 @keyframes zm-leg-swing-a { from { transform: rotate(-18deg); } to { transform: rotate(22deg); } }
 @keyframes zm-leg-swing-b { from { transform: rotate(20deg); } to { transform: rotate(-18deg); } }

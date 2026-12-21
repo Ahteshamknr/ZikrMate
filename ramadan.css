@@ -355,21 +355,36 @@ html[data-theme="light"] .rm-time-box input { background: #f4f8fb; color-scheme:
   cursor: pointer; transition: .2s;
 }
 .rm-chip.active, .rm-chip:hover { border-color: var(--rm-gold); background: rgba(240, 207, 123, .14); color: var(--rm-gold); }
-/* 3D Flip-Card Animated Duas */
-.rm-dua-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-.rm-dua-flip { perspective: 1100px; min-height: 232px; }
+/* 3D Flip-Card Animated Duas (strict backface + opacity isolation so faces never overlap) */
+.rm-dua-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; align-items: stretch; }
+.rm-dua-flip { perspective: 1100px; display: flex; }
 .rm-dua-flip-inner {
-  position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
+  position: relative; width: 100%; display: grid;
+  transform-style: preserve-3d; -webkit-transform-style: preserve-3d;
   transition: transform .62s cubic-bezier(.22, 1, .36, 1);
 }
 .rm-dua-flip.is-flipped .rm-dua-flip-inner { transform: rotateY(180deg); }
-.rm-dua-face {
-  position: relative; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+.rm-dua-flip .rm-dua-face {
+  grid-area: 1 / 1;
+  position: relative;
+  overflow: visible;
+  min-height: 256px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: opacity .28s ease, visibility .28s ease;
 }
-.rm-dua-back {
-  position: absolute; inset: 0; transform: rotateY(180deg); justify-content: center;
-  background: linear-gradient(155deg, rgba(16, 40, 62, .96), rgba(32, 22, 58, .92));
+.rm-dua-flip .rm-dua-front { opacity: 1; visibility: visible; pointer-events: auto; }
+.rm-dua-flip .rm-dua-back {
+  transform: rotateY(180deg);
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: linear-gradient(155deg, rgba(16, 40, 62, .98), rgba(32, 22, 58, .96));
 }
+.rm-dua-flip.is-flipped .rm-dua-front { opacity: 0; visibility: hidden; pointer-events: none; }
+.rm-dua-flip.is-flipped .rm-dua-back { opacity: 1; visibility: visible; pointer-events: auto; }
+html[data-theme="light"] .rm-dua-flip .rm-dua-back { background: linear-gradient(155deg, #f8fcff, #eef5fb); }
 .rm-dua-virtue { margin: 8px 0 12px; font-size: 13.5px; line-height: 1.7; color: var(--rm-text); }
 .rm-dua-card {
   padding: 18px; border-radius: 16px; border: 1px solid var(--rm-line);

@@ -62,9 +62,9 @@ html[data-theme=light] .zm-geo-bg{color:#0b8a83;opacity:.045}
 .zm-toast i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#40dcc3;color:#051c28;font-style:normal;font-size:11px;font-weight:800}
 
 .zm-scroll-bar{position:fixed;top:0;left:0;right:0;height:2.5px;z-index:1200;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,#40dcc3,#38bdf8,#f0cf7b);box-shadow:0 0 10px rgba(64,220,195,.6);pointer-events:none}
-.feature-card,.home-tile,.home-stat,.resource-card,.team-card,.chart-row,.rm-card,.rm-dua-card,.card,.nearby-card,.surah-row,.juz-row{position:relative;overflow:hidden;transition:transform .24s cubic-bezier(.22,1,.36,1),border-color .24s ease,box-shadow .24s ease}
-.feature-card::after,.home-tile::after,.resource-card::after,.team-card::after,.rm-dua-card::after,.nearby-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(240px circle at var(--gx,50%) var(--gy,50%),rgba(64,220,195,.14),transparent 64%);transition:opacity .28s ease}
-.feature-card:hover::after,.home-tile:hover::after,.resource-card:hover::after,.team-card:hover::after,.rm-dua-card:hover::after,.nearby-card:hover::after{opacity:1}
+.feature-card,.home-tile,.home-stat,.resource-card,.team-card,.chart-row,.rm-card,.card,.nearby-card,.surah-row,.juz-row{position:relative;overflow:hidden;transition:transform .24s cubic-bezier(.22,1,.36,1),border-color .24s ease,box-shadow .24s ease}
+.feature-card::after,.home-tile::after,.resource-card::after,.team-card::after,.nearby-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(240px circle at var(--gx,50%) var(--gy,50%),rgba(64,220,195,.14),transparent 64%);transition:opacity .28s ease}
+.feature-card:hover::after,.home-tile:hover::after,.resource-card:hover::after,.team-card:hover::after,.nearby-card:hover::after{opacity:1}
 .home-tile:hover,.home-stat:hover,.resource-card:hover,.chart-row:hover,.nearby-card:hover{transform:translateY(-3px);border-color:rgba(64,220,195,.42)}
 button:active,.rm-btn:active,.button-primary:active,.button-secondary:active{transform:scale(.97)}
 .event-banner{cursor:pointer;transition:background .25s ease,border-color .25s ease}

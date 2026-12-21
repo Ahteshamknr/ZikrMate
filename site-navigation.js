@@ -157,7 +157,7 @@
     updateScrollBar();
 
     // 2. Pointer glow across interactive cards + gentle magnetic pull on primary CTAs
-    const CARD_SEL = '.feature-card,.home-tile,.home-stat,.resource-card,.team-card,.chart-row,.rm-card,.rm-dua-card,.card,.nearby-card,.surah-row,.juz-row';
+    const CARD_SEL = '.feature-card,.home-tile,.home-stat,.resource-card,.team-card,.chart-row,.rm-card,.card,.nearby-card,.surah-row,.juz-row';
     const MAG_SEL = '.rm-btn.primary,.button-primary,.directions-primary';
     let lastMag = null;
     document.addEventListener('pointermove', e => {
@@ -196,7 +196,7 @@
       }, { threshold: 0.01, rootMargin: '0px 0px -10px 0px' });
 
       requestAnimationFrame(() => {
-        document.querySelectorAll('.feature-card,.resource-card,.team-card,.chart-row,.rm-card,.rm-dua-card,.home-block').forEach((el, i) => {
+        document.querySelectorAll('.feature-card,.resource-card,.team-card,.chart-row,.rm-card,.rm-dua-flip,.home-block').forEach((el, i) => {
           if (!el.classList.contains('zm-revealed')) {
             el.style.setProperty('--zm-delay', `${Math.min(i % 6, 5) * 45}ms`);
             el.classList.add('zm-reveal-target');

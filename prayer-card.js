@@ -382,7 +382,6 @@
       </div>
       <div class="scene-sunbeams" style="--ray-deg:${rayDeg}deg"></div>
       <div class="scene-stars">${stars}</div>
-      <svg class="scene-constellation" viewBox="0 0 100 50" preserveAspectRatio="none"></svg>
       <div class="shooting-stars">${shooting}</div>
       <div class="scene-birds">${birds}</div>
       ${buildWeatherLayer()}
@@ -425,32 +424,6 @@
     </g>`;
     host.append(svg);
     setTimeout(() => svg.remove(), 900);
-  }
-
-  // Draw brief golden constellation + trigger shooting star on night sky tap
-  function triggerConstellationAndMeteor(hero, rxPct, ryPct) {
-    if (reduceMotion()) return;
-    const svg = hero.querySelector('.scene-constellation');
-    if (svg) {
-      const pts = [
-        [rxPct, ryPct],
-        [Math.max(6, rxPct - 8), Math.max(5, ryPct - 7)],
-        [Math.min(94, rxPct + 9), Math.max(6, ryPct - 4)],
-        [Math.min(94, rxPct + 14), Math.min(44, ryPct + 7)],
-        [Math.max(6, rxPct - 12), Math.min(44, ryPct + 5)]
-      ];
-      svg.innerHTML = `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="rgba(240,207,123,.65)" stroke-width="0.28"/>` +
-        pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="0.65" fill="#fff6d4"/>`).join('');
-      svg.classList.remove('is-glowing');
-      void svg.offsetWidth;
-      svg.classList.add('is-glowing');
-    }
-    const meteor = document.createElement('span');
-    meteor.className = 'demand-meteor';
-    meteor.style.left = `${Math.max(5, rxPct - 15)}%`;
-    meteor.style.top = `${Math.max(4, ryPct - 4)}%`;
-    hero.querySelector('.scene-art')?.append(meteor);
-    setTimeout(() => meteor.remove(), 1100);
   }
 
   // Spring-damped pendulum physics for interactive brass lanterns
@@ -773,16 +746,11 @@
       });
     }
 
-    // Empty-space click: geometric Islamic rosette ripple + constellation meteor on upper sky
+    // Empty-space click: geometric Islamic rosette ripple
     hero.addEventListener('click', e => {
       if (e.target.closest('button, a, .progress-journey, .milestone-popover')) return;
       const rect = hero.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      spawnRosetteRipple(hero, x, y);
-      if (y / rect.height < 0.52) {
-        triggerConstellationAndMeteor(hero, (x / rect.width) * 100, (y / rect.height) * 50);
-      }
+      spawnRosetteRipple(hero, e.clientX - rect.left, e.clientY - rect.top);
     });
 
     if (reduceMotion()) return;
