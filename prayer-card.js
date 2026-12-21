@@ -99,19 +99,24 @@
     return `${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
   }
 
-  function buildLanternSvg() {
-    return `<svg viewBox="0 0 44 92" width="44" height="92" aria-hidden="true">
-      <line x1="22" y1="0" x2="22" y2="24" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2" opacity=".75"/>
-      <circle cx="22" cy="26" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
-      <path d="M12 36 Q22 25 32 36 Z" fill="currentColor" opacity=".88"/>
-      <rect x="11" y="36" width="22" height="3" rx="1.5" fill="currentColor"/>
-      <path class="lantern-glass" d="M13 39 L10 62 L34 62 L31 39 Z" fill="#f0cf7b" opacity=".85"/>
-      <path d="M13 39 L10 62 L34 62 L31 39 Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
-      <path d="M22 39 V62 M17 39 L15.5 62 M27 39 L28.5 62" stroke="currentColor" stroke-width="1" opacity=".55"/>
-      <ellipse class="lantern-flame" cx="22" cy="52" rx="4.5" ry="7" fill="#fff7d6"/>
-      <rect x="9" y="62" width="26" height="3.5" rx="1.5" fill="currentColor"/>
-      <path d="M13 65.5 L22 76 L31 65.5 Z" fill="currentColor" opacity=".86"/>
-      <circle cx="22" cy="79" r="2.2" fill="currentColor"/>
+  function buildLanternSvg(short = false) {
+    const h = short ? 68 : 84;
+    const cord = short ? 12 : 20;
+    const ringY = cord + 2;
+    const domeY = ringY + 10;
+    const bodyBot = domeY + 23;
+    return `<svg viewBox="0 0 44 ${h}" width="38" height="${h - 10}" aria-hidden="true">
+      <line x1="22" y1="0" x2="22" y2="${cord}" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2" opacity=".75"/>
+      <circle cx="22" cy="${ringY}" r="2.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M12 ${domeY} Q22 ${domeY - 11} 32 ${domeY} Z" fill="currentColor" opacity=".88"/>
+      <rect x="11" y="${domeY}" width="22" height="3" rx="1.5" fill="currentColor"/>
+      <path class="lantern-glass" d="M13 ${domeY + 3} L10 ${bodyBot} L34 ${bodyBot} L31 ${domeY + 3} Z" fill="#f0cf7b" opacity=".88"/>
+      <path d="M13 ${domeY + 3} L10 ${bodyBot} L34 ${bodyBot} L31 ${domeY + 3} Z" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M22 ${domeY + 3} V${bodyBot} M17 ${domeY + 3} L15.5 ${bodyBot} M27 ${domeY + 3} L28.5 ${bodyBot}" stroke="currentColor" stroke-width="1" opacity=".52"/>
+      <ellipse class="lantern-flame" cx="22" cy="${domeY + 14}" rx="4.2" ry="6.2" fill="#fff7d6"/>
+      <rect x="9" y="${bodyBot}" width="26" height="3.2" rx="1.5" fill="currentColor"/>
+      <path d="M13 ${bodyBot + 3.2} L22 ${bodyBot + 12} L31 ${bodyBot + 3.2} Z" fill="currentColor" opacity=".86"/>
+      <circle cx="22" cy="${bodyBot + 14.5}" r="2" fill="currentColor"/>
     </svg>`;
   }
 
@@ -179,9 +184,37 @@
     };
   }
 
+  function buildRealisticBirdSvg(i) {
+    // Articulated left & right wing silhouettes + curved body for realistic 3D perspective wingbeats
+    const configs = [
+      { by: 16, scale: 1.00, dur: 22, delay: -2.0, op: 0.72, flapDur: 0.78 },
+      { by: 20, scale: 0.82, dur: 25, delay: -6.4, op: 0.62, flapDur: 0.88 },
+      { by: 13, scale: 0.64, dur: 30, delay: -11.2, op: 0.48, flapDur: 1.02 },
+      { by: 24, scale: 0.76, dur: 27, delay: -15.8, op: 0.56, flapDur: 0.92 },
+      { by: 18, scale: 0.54, dur: 34, delay: -20.5, op: 0.40, flapDur: 1.15 },
+      { by: 28, scale: 0.68, dur: 29, delay: -9.1, op: 0.48, flapDur: 0.96 },
+      { by: 11, scale: 0.46, dur: 38, delay: -26.0, op: 0.34, flapDur: 1.24 }
+    ];
+    const c = configs[i % configs.length];
+    return `<div class="sky-bird-track" style="--by:${c.by}%;--bscale:${c.scale};--bdur:${c.dur}s;--bdelay:${c.delay}s;--bop:${c.op};--flap:${c.flapDur}s">
+      <div class="sky-bird-bob">
+        <svg class="sky-bird-svg" viewBox="0 0 40 18" width="32" height="15" aria-hidden="true">
+          <g class="bird-wing wing-l">
+            <path d="M20 9.6 Q13 3.2 2 6.8 Q11.5 7.4 18.8 10.6 Z" fill="currentColor"/>
+          </g>
+          <g class="bird-wing wing-r">
+            <path d="M20 9.6 Q27 3.2 38 6.8 Q28.5 7.4 21.2 10.6 Z" fill="currentColor"/>
+          </g>
+          <ellipse cx="20" cy="10.4" rx="2.7" ry="1.15" fill="currentColor"/>
+          <path d="M17.8 10.6 L15.3 12.2 L16.2 10.1 Z" fill="currentColor" opacity=".82"/>
+        </svg>
+      </div>
+    </div>`;
+  }
+
   function buildSceneArt(moon, sceneName, progress) {
     const bgUrl = PRAYER_BG_IMAGE[sceneName] || PRAYER_BG_IMAGE.isha;
-    const stars = Array.from({ length: 28 }, (_, i) =>
+    const stars = Array.from({ length: 30 }, (_, i) =>
       `<i style="--x:${(i * 31 + 7) % 97}%;--y:${(i * 19 + 4) % 52}%;--delay:${((i * 13) % 70) / 10}s;--sz:${i % 4 === 0 ? 3 : 2}px"></i>`
     ).join('');
     const shooting = Array.from({ length: 3 }, (_, i) =>
@@ -190,14 +223,17 @@
     const fireflies = Array.from({ length: 12 }, (_, i) =>
       `<span class="firefly" style="--fx:${8 + (i * 8.1) % 86}%;--fd:${(i * 0.72).toFixed(2)}s;--dur:${(5.5 + (i % 4) * 1.4).toFixed(1)}s"></span>`
     ).join('');
-    const birds = Array.from({ length: 5 }, (_, i) =>
-      `<svg class="sky-bird b${i + 1}" viewBox="0 0 28 12" width="24" height="10" style="--bd:${(i * 1.6).toFixed(1)}s;--by:${14 + (i * 9) % 24}%"><path d="M1 7 Q7 1 14 6 Q21 1 27 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`
-    ).join('');
+    const birds = Array.from({ length: 7 }, (_, i) => buildRealisticBirdSvg(i)).join('');
 
     return `<div class="scene-art" aria-hidden="true">
       <img class="scene-masjid-bg" src="${bgUrl}" alt="">
       <div class="scene-bg-scrim"></div>
       <div class="scene-aurora"></div>
+      <div class="scene-clouds">
+        <span class="scene-cloud cloud-a"></span>
+        <span class="scene-cloud cloud-b"></span>
+        <span class="scene-cloud cloud-c"></span>
+      </div>
       <div class="scene-sunbeams"></div>
       <div class="scene-stars">${stars}</div>
       <div class="shooting-stars">${shooting}</div>
@@ -522,8 +558,8 @@
 
     panel.innerHTML = `<div class="prayer-hero scene-${sceneName} card-enter-anim" style="--accent:${scene[1]};--secondary:${scene[2]};--celestial:${scene[3]};--sky1:${scene[4]};--sky2:${scene[5]};--sky3:${scene[6]}">
       ${buildSceneArt(moon, sceneName, progress)}
-      <button type="button" class="hanging-lantern left-lantern is-lit" aria-label="Tap lantern to swing and glow">${buildLanternSvg()}</button>
-      <button type="button" class="hanging-lantern right-lantern" aria-label="Tap lantern to light up">${buildLanternSvg()}</button>
+      <button type="button" class="hanging-lantern left-lantern is-lit" aria-label="Tap lantern to swing and glow">${buildLanternSvg(true)}</button>
+      <button type="button" class="hanging-lantern right-lantern" aria-label="Tap lantern to light up">${buildLanternSvg(false)}</button>
       <div class="hero-spotlight" aria-hidden="true"></div>
       <div class="hero-shimmer" aria-hidden="true"></div>
       <div class="selected-heading">
@@ -563,8 +599,12 @@
       </div>
       <div class="progress-journey" aria-label="Journey toward next prayer at the masjid">
         <div class="progress-walker ${progress >= 0.94 ? 'is-arrived' : ''}" style="left:${clampJourneyPct(progress).walkerPct}%" aria-hidden="true">${buildProgressWalkerSvg()}</div>
-        <div class="progress-masjid-goal ${progress >= 0.80 ? 'is-near' : ''} ${progress >= 0.94 ? 'is-arrived' : ''}" aria-hidden="true">${buildMasjidGoalSvg()}</div>
+        <div class="progress-masjid-goal ${progress >= 0.80 ? 'is-near' : ''} ${progress >= 0.94 ? 'is-arrived' : ''}" title="Destination: Masjid" aria-hidden="true">
+          <span class="masjid-motes" aria-hidden="true"><i></i><i></i><i></i></span>
+          ${buildMasjidGoalSvg()}
+        </div>
         <div class="progress-track">
+          <div class="progress-footsteps" aria-hidden="true"></div>
           <i style="width:${(progress * 100).toFixed(2)}%"><span class="progress-beacon"></span></i>
         </div>
       </div>

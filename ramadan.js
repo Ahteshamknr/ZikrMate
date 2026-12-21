@@ -725,14 +725,24 @@
     });
   }
 
-  // Shareable Daily Ramzan Story Card (1080x1920 PNG Canvas)
-  let storyBgImg = null;
+  // Shareable Daily Ramzan Story Card (1080x1920 PNG Canvas) — matches current time-of-day masjid scene!
+  const storyBgCache = {};
+  function getActiveStoryBgSrc() {
+    const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
+    const sMin = toMinutes(times.sehri);
+    const iMin = toMinutes(times.iftar);
+    if (nowMin < sMin + 45) return 'images/prayer-bg-fajr.jpg';
+    if (nowMin < iMin - 60) return 'images/prayer-bg-day.jpg';
+    if (nowMin < iMin + 60) return 'images/prayer-bg-maghrib.jpg';
+    return 'images/prayer-bg-isha.jpg';
+  }
   function loadStoryBg(cb) {
-    if (storyBgImg && storyBgImg.complete) return cb(storyBgImg);
+    const src = getActiveStoryBgSrc();
+    if (storyBgCache[src] && storyBgCache[src].complete) return cb(storyBgCache[src]);
     const img = new Image();
-    img.onload = () => { storyBgImg = img; cb(img); };
+    img.onload = () => { storyBgCache[src] = img; cb(img); };
     img.onerror = () => cb(null);
-    img.src = 'images/prayer-bg-maghrib.jpg';
+    img.src = src;
   }
   function wrapCanvasText(ctx, text, x, y, maxW, lineH) {
     const words = String(text || '').split(/\s+/);
