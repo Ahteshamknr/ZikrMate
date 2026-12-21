@@ -188,28 +188,86 @@
   opacity: 0; animation: zm-firefly-rise var(--dur, 6s) ease-in-out var(--fd, 0s) infinite;
 }
 
-/* Dignified Courtyard Worshipper Character Silhouette */
-:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .scene-character-wrap {
-  position: absolute; right: 26%; bottom: 10%; z-index: 2; width: 88px; height: 88px;
-  color: color-mix(in srgb, var(--sky1), #000 42%);
-  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--celestial), transparent 58%));
-  transform: translate3d(calc(var(--px) * 0.45), 0, 0);
-  transition: transform .22s ease-out;
-  animation: zm-char-breathe 4.4s ease-in-out infinite alternate;
-  opacity: .84;
+/* Foreground Progress Journey: Worshipper walking toward the Masjid */
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-journey {
+  position: relative;
+  z-index: 3;
+  padding-top: 34px;
+  margin-top: 2px;
 }
-:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .scene-char { width: 100%; height: 100%; }
-:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .char-dua .char-arm-left {
-  transform-origin: 47px 50px; animation: zm-dua-hands-l 3.6s ease-in-out infinite alternate;
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-walker {
+  position: absolute;
+  bottom: 4px;
+  left: 2%;
+  z-index: 4;
+  transform: translateX(-50%);
+  color: #f4f8ff;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .55)) drop-shadow(0 0 10px color-mix(in srgb, var(--secondary), transparent 45%));
+  transition: left 1s cubic-bezier(.22, 1, .36, 1);
+  pointer-events: none;
 }
-:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .char-dua .char-arm-right {
-  transform-origin: 63px 50px; animation: zm-dua-hands-r 3.6s ease-in-out infinite alternate;
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-walker .walker-svg {
+  display: block;
+  overflow: visible;
 }
-:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .char-lantern {
-  transform-origin: 72px 58px; animation: zm-char-lantern-sway 2.8s ease-in-out infinite alternate;
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-walker .walker-body {
+  animation: zm-walker-bob .55s ease-in-out infinite alternate;
+  transform-origin: 16px 26px;
 }
-:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .char-lantern-halo {
-  animation: zm-flame-pulse 1.5s ease-in-out infinite alternate;
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-walker .leg-front {
+  transform-origin: 16.5px 22.5px;
+  animation: zm-leg-swing-a 1.1s ease-in-out infinite alternate;
+}
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-walker .leg-back {
+  transform-origin: 15.5px 22.5px;
+  animation: zm-leg-swing-b 1.1s ease-in-out infinite alternate;
+}
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-walker .walker-arm-lantern {
+  transform-origin: 18.6px 15.2px;
+  animation: zm-arm-lantern 1.1s ease-in-out infinite alternate;
+}
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-walker .walker-halo {
+  animation: zm-flame-pulse 1.3s ease-in-out infinite alternate;
+}
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-walker.is-arrived .leg-front,
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-walker.is-arrived .leg-back {
+  animation: none;
+}
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-walker.is-arrived .walker-body {
+  animation: zm-char-breathe 2.6s ease-in-out infinite alternate;
+}
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-masjid-goal {
+  position: absolute;
+  right: -4px;
+  bottom: 3px;
+  z-index: 3;
+  color: rgba(240, 248, 255, .86);
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .55));
+  transition: color .4s ease, filter .4s ease, transform .4s ease;
+  pointer-events: none;
+}
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-masjid-goal .masjid-goal-svg {
+  display: block;
+}
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-masjid-goal .masjid-aura {
+  opacity: .35;
+  transition: opacity .45s ease;
+}
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-masjid-goal.is-near {
+  color: #fff6dc;
+  filter: drop-shadow(0 0 16px rgba(240, 207, 123, .65));
+}
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-masjid-goal.is-near .masjid-aura {
+  opacity: .8;
+  animation: zm-beacon-glow 1.9s ease-in-out infinite alternate;
+}
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-masjid-goal.is-arrived {
+  color: #ffe8a3;
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 22px rgba(240, 207, 123, .9));
+}
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-masjid-goal.is-arrived .masjid-aura {
+  opacity: 1;
 }
 
 :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .scene-celestial {
@@ -280,6 +338,7 @@
 :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .hero-live,
 :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .hero-prayer,
 :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .hero-times,
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-journey,
 :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-track,
 :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-labels,
 :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .hero-footer { position: relative; z-index: 3; }
@@ -405,7 +464,9 @@
   :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .hanging-lantern { transform: scale(.74); }
   :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .hanging-lantern.left-lantern { left: 4%; }
   :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .hanging-lantern.right-lantern { right: 4%; }
-  :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .scene-character-wrap { width: 64px; height: 64px; right: 8%; bottom: 15%; opacity: .55; }
+  :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-journey { padding-top: 30px; }
+  :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-walker .walker-svg { width: 27px; height: 31px; }
+  :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .progress-masjid-goal .masjid-goal-svg { width: 38px; height: 31px; }
   :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .hero-arc-badge svg { width: 102px; height: 28px; }
   :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .card-dhikr-pill { font-size: 10px; padding: 5px 10px; }
   :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .card-dhikr-pill .dhikr-ar { font-size: 12.5px; }
@@ -455,10 +516,11 @@
   80% { opacity: .6; }
   100% { opacity: 0; transform: translate3d(18px, -180px, 0) scale(1.2); }
 }
-@keyframes zm-char-breathe { from { transform: translate3d(calc(var(--px) * 0.45), 0, 0); } to { transform: translate3d(calc(var(--px) * 0.45), -3px, 0); } }
-@keyframes zm-dua-hands-l { from { transform: rotate(-3deg); } to { transform: rotate(5deg); } }
-@keyframes zm-dua-hands-r { from { transform: rotate(3deg); } to { transform: rotate(-5deg); } }
-@keyframes zm-char-lantern-sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes zm-walker-bob { from { transform: translateY(0px); } to { transform: translateY(-2px); } }
+@keyframes zm-leg-swing-a { from { transform: rotate(-18deg); } to { transform: rotate(22deg); } }
+@keyframes zm-leg-swing-b { from { transform: rotate(20deg); } to { transform: rotate(-18deg); } }
+@keyframes zm-arm-lantern { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
+@keyframes zm-char-breathe { from { transform: translateY(0); } to { transform: translateY(-2px); } }
 @keyframes zm-shooting-star {
   0%, 72% { opacity: 0; transform: translate3d(0, 0, 0) rotate(22deg); }
   78% { opacity: 1; }

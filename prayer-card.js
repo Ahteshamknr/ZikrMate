@@ -115,48 +115,59 @@
     </svg>`;
   }
 
-  function buildCharacterSvg(mode) {
-    if (mode === 'dua') {
-      return `<svg class="scene-char char-dua" viewBox="0 0 110 110" aria-hidden="true">
-        <path class="char-aura" d="M18 98 Q55 32 92 98 Z" fill="url(#zmCharGlow)" opacity=".45"/>
-        <ellipse cx="55" cy="96" rx="28" ry="5" fill="#000" opacity=".32"/>
-        <circle cx="55" cy="36" r="8.2" fill="currentColor"/>
-        <path d="M47 32 Q55 24 63 32 Z" fill="currentColor"/>
-        <path class="char-arm-left" d="M47 50 Q34 52 38 40" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" fill="none"/>
-        <path class="char-arm-right" d="M63 50 Q76 52 72 40" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" fill="none"/>
-        <path d="M42 94 L46 52 Q55 46 64 52 L68 94 Z" fill="currentColor"/>
-        <path d="M32 95 H78 L75 100 H35 Z" fill="currentColor" opacity=".68"/>
-      </svg>`;
-    }
-    if (mode === 'walker') {
-      return `<svg class="scene-char char-walker" viewBox="0 0 110 110" aria-hidden="true">
-        <ellipse cx="50" cy="97" rx="24" ry="4.5" fill="#000" opacity=".3"/>
-        <circle cx="46" cy="32" r="8" fill="currentColor"/>
-        <path d="M38 28 Q46 20 54 28 Z" fill="currentColor"/>
-        <path d="M36 92 L40 46 Q46 41 53 46 L58 92 Z" fill="currentColor"/>
-        <path d="M52 49 Q66 53 72 58" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" fill="none"/>
-        <g class="char-lantern">
-          <line x1="72" y1="58" x2="72" y2="66" stroke="#f0cf7b" stroke-width="1.6"/>
-          <circle cx="72" cy="72" r="14" fill="#f0cf7b" opacity=".25" class="char-lantern-halo"/>
-          <rect x="67.5" y="66" width="9" height="11" rx="2" fill="#f0cf7b"/>
-          <ellipse cx="72" cy="71.5" rx="2.5" ry="3.8" fill="#fff9dd"/>
+  function buildProgressWalkerSvg() {
+    return `<svg class="walker-svg" viewBox="0 0 36 40" width="32" height="36" aria-hidden="true">
+      <ellipse class="walker-shadow" cx="17" cy="37.5" rx="7.5" ry="2" fill="rgba(0,0,0,.42)"/>
+      <g class="walker-body">
+        <line class="walker-leg leg-back" x1="15.5" y1="22.5" x2="11" y2="36" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <line class="walker-leg leg-front" x1="16.5" y1="22.5" x2="21.5" y2="36" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M12.5 13.5 Q16.5 10.5 20 13.8 L22 25.5 Q16.5 27.5 11.2 25.5 Z" fill="currentColor"/>
+        <circle cx="16.6" cy="7.5" r="3.6" fill="currentColor"/>
+        <path d="M13.2 6.3 Q16.6 2.8 20.1 6.3 Z" fill="currentColor"/>
+        <g class="walker-arm-lantern">
+          <path d="M18.6 15.2 L24.5 19.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+          <line x1="25" y1="19.5" x2="25" y2="23" stroke="#f0cf7b" stroke-width="1"/>
+          <circle cx="25" cy="25.5" r="6" fill="#f0cf7b" opacity=".28" class="walker-halo"/>
+          <rect x="23" y="23" width="4" height="4.8" rx="1" fill="#f0cf7b"/>
+          <circle cx="25" cy="25.2" r="1.15" fill="#fffbe0"/>
         </g>
-      </svg>`;
-    }
-    return `<svg class="scene-char char-serene" viewBox="0 0 110 110" aria-hidden="true">
-      <ellipse cx="55" cy="97" rx="24" ry="4.5" fill="#000" opacity=".28"/>
-      <circle cx="55" cy="30" r="8" fill="currentColor"/>
-      <path d="M47 26 Q55 18 63 26 Z" fill="currentColor"/>
-      <path d="M43 93 L47 45 Q55 39 63 45 L67 93 Z" fill="currentColor"/>
-      <path d="M45 48 Q41 64 47 72" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" fill="none"/>
-      <path d="M65 48 Q69 64 63 72" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+      </g>
     </svg>`;
   }
 
-  function characterModeForScene(sceneName) {
-    if (sceneName === 'fajr' || sceneName === 'isha') return 'walker';
-    if (sceneName === 'maghrib' || sceneName === 'asr') return 'dua';
-    return 'serene';
+  function buildMasjidGoalSvg() {
+    return `<svg class="masjid-goal-svg" viewBox="0 0 46 38" width="44" height="36" aria-hidden="true">
+      <defs>
+        <radialGradient id="zmMasjidGoalGlow" cx="50%" cy="62%" r="55%">
+          <stop offset="0%" stop-color="#f0cf7b" stop-opacity=".55"/>
+          <stop offset="100%" stop-color="#f0cf7b" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle class="masjid-aura" cx="23" cy="24" r="18" fill="url(#zmMasjidGoalGlow)"/>
+      <g fill="currentColor">
+        <!-- Side Minarets -->
+        <rect x="5" y="13" width="3.6" height="22" rx="1"/>
+        <path d="M4.2 13 L6.8 6.8 L9.4 13 Z"/>
+        <rect x="37.4" y="13" width="3.6" height="22" rx="1"/>
+        <path d="M36.6 13 L39.2 6.8 L41.8 13 Z"/>
+        <!-- Main Courtyard & Side Domes -->
+        <path d="M10 22 Q13.5 17 17 22 Z"/>
+        <path d="M29 22 Q32.5 17 36 22 Z"/>
+        <!-- Central Dome -->
+        <path d="M14.5 22 Q23 7.5 31.5 22 Z"/>
+        <rect x="22.4" y="6.8" width="1.2" height="3.2"/>
+        <circle cx="23" cy="5.8" r="1.4" fill="#f0cf7b"/>
+        <!-- Facade -->
+        <rect x="9" y="22" width="28" height="13" rx="1.5"/>
+        <!-- Glowing Doorway Arch -->
+        <path d="M19.8 35 V28.5 Q23 24.5 26.2 28.5 V35 Z" fill="#f0cf7b"/>
+        <!-- Tiny Lit Windows -->
+        <rect x="12.3" y="26.2" width="2.4" height="3.8" rx="1" fill="#fff0b3" opacity=".88"/>
+        <rect x="31.3" y="26.2" width="2.4" height="3.8" rx="1" fill="#fff0b3" opacity=".88"/>
+        <!-- Ground Step -->
+        <rect x="3" y="34.6" width="40" height="2.4" rx="1.2" opacity=".9"/>
+      </g>
+    </svg>`;
   }
 
   function skyArcOrbPos(progress) {
@@ -182,7 +193,6 @@
     const birds = Array.from({ length: 5 }, (_, i) =>
       `<svg class="sky-bird b${i + 1}" viewBox="0 0 28 12" width="24" height="10" style="--bd:${(i * 1.6).toFixed(1)}s;--by:${14 + (i * 9) % 24}%"><path d="M1 7 Q7 1 14 6 Q21 1 27 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`
     ).join('');
-    const charMode = characterModeForScene(sceneName);
 
     return `<div class="scene-art" aria-hidden="true">
       <img class="scene-masjid-bg" src="${bgUrl}" alt="">
@@ -193,8 +203,6 @@
       <div class="shooting-stars">${shooting}</div>
       <div class="scene-birds">${birds}</div>
       <div class="scene-fireflies">${fireflies}</div>
-      <div class="scene-character-wrap">${buildCharacterSvg(charMode)}</div>
-      <svg width="0" height="0" style="position:absolute"><defs><radialGradient id="zmCharGlow" cx="50%" cy="60%" r="60%"><stop offset="0%" stop-color="#f0cf7b" stop-opacity=".7"/><stop offset="100%" stop-color="#f0cf7b" stop-opacity="0"/></radialGradient></defs></svg>
     </div>`;
   }
 
@@ -343,12 +351,14 @@
     hero.style.setProperty('--sky2', sc[5]);
     hero.style.setProperty('--sky3', sc[6]);
 
-    // Update sky path arc orb to reflect previewed prayer or live progress
-    const arcOrb = skyArcOrbPos(isPreview ? (PREVIEW_ARC_PROGRESS[scName] ?? model.progress) : model.progress);
+    // Sync sky arc orb + walking journey track progress smoothly
+    const targetProgress = isPreview ? (PREVIEW_ARC_PROGRESS[scName] ?? model.progress) : model.progress;
+    const arcOrb = skyArcOrbPos(targetProgress);
     hero.querySelectorAll('.hero-arc-badge svg circle').forEach(c => {
       c.setAttribute('cx', arcOrb.cx);
       c.setAttribute('cy', arcOrb.cy);
     });
+    updateProgressJourney(hero, targetProgress);
 
     // Smoothly swap real masjid sky background illustration
     const bgImg = hero.querySelector('.scene-masjid-bg');
@@ -361,9 +371,6 @@
         setTimeout(() => { bgImg.style.opacity = '1'; }, 180);
       }, 140);
     }
-
-    const charWrap = hero.querySelector('.scene-character-wrap');
-    if (charWrap) charWrap.innerHTML = buildCharacterSvg(characterModeForScene(scName));
 
     const live = hero.querySelector('.hero-live');
     if (live) {
@@ -419,6 +426,44 @@
     setTimeout(() => hero.classList.remove('scene-morph'), 520);
   }
 
+  function clampJourneyPct(progress) {
+    const p = Math.max(0, Math.min(1, Number(progress) || 0));
+    return {
+      raw: p,
+      fillPct: (p * 100).toFixed(2),
+      walkerPct: Math.min(91, Math.max(2, p * 91)).toFixed(2)
+    };
+  }
+
+  function updateProgressJourney(hero, progress) {
+    if (!hero) return;
+    const j = clampJourneyPct(progress);
+    const bar = hero.querySelector('.progress-track > i');
+    const walker = hero.querySelector('.progress-walker');
+    const goal = hero.querySelector('.progress-masjid-goal');
+    if (bar) bar.style.width = `${j.fillPct}%`;
+    if (walker) {
+      walker.style.left = `${j.walkerPct}%`;
+      walker.classList.toggle('is-arrived', j.raw >= 0.94);
+    }
+    if (goal) {
+      goal.classList.toggle('is-near', j.raw >= 0.80);
+      goal.classList.toggle('is-arrived', j.raw >= 0.94);
+    }
+  }
+
+  function computeLiveProgress(model) {
+    const now = new Date();
+    const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+    const nextMin = parseMinutes(model.next?.azan || model.next?.value);
+    const prevMin = parseMinutes(model.prev?.azan || model.prev?.value) ?? (nextMin !== null ? nextMin - 300 : null);
+    if (nextMin === null || prevMin === null) return model.progress || 0;
+    const spanSec = (nextMin > prevMin ? nextMin - prevMin : nextMin + 1440 - prevMin) * 60;
+    const prevSec = prevMin * 60;
+    const elapsedSec = nowSec >= prevSec ? nowSec - prevSec : nowSec + 86400 - prevSec;
+    return Math.max(0, Math.min(1, elapsedSec / Math.max(1, spanSec)));
+  }
+
   function startGlobalTicker() {
     if (window.__zmPrayerLiveTimerStarted) return;
     window.__zmPrayerLiveTimerStarted = true;
@@ -437,6 +482,10 @@
           const leftSec = targetMin !== null ? ((targetMin * 60 - nowSec + 86400) % 86400) : 9999;
           cdEl.classList.toggle('is-imminent', leftSec <= 900);
         }
+        const liveProg = computeLiveProgress(st.model);
+        updateProgressJourney(hero, liveProg);
+        const pctEl = hero?.querySelector('.progress-percent');
+        if (pctEl) pctEl.textContent = `${Math.round(liveProg * 100)}% elapsed`;
       });
     }, 1000);
   }
@@ -450,12 +499,12 @@
     zikrPrayerCardState.set(panel, { model, previewName: null });
 
     if (zikrPrayerCardVersions.get(panel) === version && panel.querySelector('.prayer-hero')) {
-      const cd = panel.querySelector('.hero-countdown');
+      const heroEl = panel.querySelector('.prayer-hero');
+      const cd = heroEl?.querySelector('.hero-countdown');
       if (cd && !panel.dataset.previewing) cd.textContent = '◷  ' + liveCd;
-      const bar = panel.querySelector('.progress-track i');
-      if (bar) bar.style.width = (progress * 100).toFixed(1) + '%';
-      const pct = panel.querySelector('.progress-percent');
-      if (pct) pct.textContent = Math.round(progress * 100) + '% elapsed';
+      if (!panel.dataset.previewing) updateProgressJourney(heroEl, progress);
+      const pct = heroEl?.querySelector('.progress-percent');
+      if (pct && !panel.dataset.previewing) pct.textContent = Math.round(progress * 100) + '% elapsed';
       startGlobalTicker();
       return;
     }
@@ -512,8 +561,12 @@
         ${next?.azan ? `<span class="azan-pill">Azan ${display(next.azan)}</span>` : ''}
         <span class="hero-countdown">◷ &nbsp;${esc(liveCd)}</span>
       </div>
-      <div class="progress-track">
-        <i style="width:${(progress * 100).toFixed(1)}%"><span class="progress-beacon"></span></i>
+      <div class="progress-journey" aria-label="Journey toward next prayer at the masjid">
+        <div class="progress-walker ${progress >= 0.94 ? 'is-arrived' : ''}" style="left:${clampJourneyPct(progress).walkerPct}%" aria-hidden="true">${buildProgressWalkerSvg()}</div>
+        <div class="progress-masjid-goal ${progress >= 0.80 ? 'is-near' : ''} ${progress >= 0.94 ? 'is-arrived' : ''}" aria-hidden="true">${buildMasjidGoalSvg()}</div>
+        <div class="progress-track">
+          <i style="width:${(progress * 100).toFixed(2)}%"><span class="progress-beacon"></span></i>
+        </div>
       </div>
       <div class="progress-labels">
         <span>${prev ? `${esc(prev.name)} ${display(prev.azan || prev.value)}` : 'Start'}</span>
