@@ -9,7 +9,7 @@
   }
   if(typeof module!=='undefined' && module.exports){module.exports={direction,norm};return;}
   const $=id=>document.getElementById(id);
-  let target=null,heading=null,lastRotation=null,rotation=0,active=false,stream=null,orientationTimer;
+  let target=null,heading=null,lastRotation=null,rotation=0,active=false,stream=null,orientationTimer,wasAligned=false;
   const status=t=>$('compassStatus').textContent=t;
   function draw() {
     const relative=target===null?0:norm(target-(heading??0));
@@ -18,7 +18,10 @@
     rotation+=delta;lastRotation=relative;
     $('qiblaNeedle').style.transform=`rotate(${rotation}deg)`;
     $('compassDial').style.transform=`rotate(${-(heading??0)}deg)`;
-    $('compassStage').classList.toggle('aligned',heading!==null&&target!==null&&Math.min(relative,360-relative)<3);
+    const aligned=heading!==null&&target!==null&&Math.min(relative,360-relative)<3;
+    $('compassStage').classList.toggle('aligned',aligned);
+    if(aligned&&!wasAligned){navigator.vibrate?.([28,45,28]);window.zmToast?.('Aligned with Qibla');}
+    wasAligned=aligned;
   }
   function setLocation(lat,lng) {
     if(!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180)return;

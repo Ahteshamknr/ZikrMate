@@ -107,6 +107,21 @@
     }
   }
 
+  // Celebration Sky Lantern Release (drifts upward on milestones!)
+  function launchSkyLanterns(count = 5) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('span');
+      el.className = 'rm-sky-lantern';
+      el.style.left = `${14 + Math.random() * 72}vw`;
+      el.style.setProperty('--lx', `${(Math.random() - 0.5) * 140}px`);
+      el.style.setProperty('--ldur', `${(5.2 + Math.random() * 2.8).toFixed(2)}s`);
+      el.style.animationDelay = `${(i * 0.24).toFixed(2)}s`;
+      document.body.append(el);
+      setTimeout(() => el.remove(), 8600);
+    }
+  }
+
   // Interactive Garland of 5 Fanous Lanterns
   function buildLanternGarland() {
     const wrap = $('rmGarland');
@@ -219,6 +234,8 @@
         if (deeds[key]) {
           const r = btn.getBoundingClientRect();
           burstStars(r.left + r.width / 2, r.top + r.height / 2, 16);
+          const doneNow = DAILY_DEEDS.filter(([k]) => deeds[k]).length;
+          if (doneNow === DAILY_DEEDS.length) launchSkyLanterns(7);
         }
         renderDailyDeeds();
         drawStoryCard($('rmStoryPreview'), 0.5);
@@ -472,6 +489,7 @@
         if (input.checked) {
           const r = label.getBoundingClientRect();
           burstStars(r.left + 20, r.top + r.height / 2, 12);
+          if (key === 'roza') launchSkyLanterns(3);
         }
         renderDaysGrid();
         updateRings();
@@ -612,8 +630,20 @@
 
   $('rmPrintBtn')?.addEventListener('click', () => window.print());
 
-  // Quick Tasbih-e-Fatimi Widget
-  const TASBIH_CIRC = 2 * Math.PI * 60;
+  // Quick Tasbih-e-Fatimi Widget with 33/34 Physical Bead Ring
+  const TASBIH_CIRC = 2 * Math.PI * 56;
+  function buildBeadRing(total) {
+    const ring = $('rmBeadRing');
+    if (!ring) return;
+    if (ring.childElementCount === total) return;
+    ring.innerHTML = '';
+    for (let i = 0; i < total; i++) {
+      const b = document.createElement('span');
+      b.className = 'rm-bead';
+      b.style.setProperty('--ba', `${(i * (360 / total)).toFixed(2)}deg`);
+      ring.append(b);
+    }
+  }
   function getTasbihTotal() {
     let total = 0;
     for (let i = 0; i < tasbihState.stage; i++) total += TASBIH_STAGES[i].target;
@@ -621,6 +651,7 @@
   }
   function renderTasbih() {
     const st = TASBIH_STAGES[tasbihState.stage] || TASBIH_STAGES[0];
+    buildBeadRing(st.target);
     document.querySelectorAll('[data-tstage]').forEach(btn => {
       btn.classList.toggle('active', Number(btn.dataset.tstage) === tasbihState.stage);
     });
@@ -632,6 +663,13 @@
     if ($('rmTasbihRing')) {
       const ratio = Math.min(1, tasbihState.count / st.target);
       $('rmTasbihRing').style.strokeDashoffset = String(TASBIH_CIRC * (1 - ratio));
+    }
+    const beads = $('rmBeadRing')?.children;
+    if (beads) {
+      for (let i = 0; i < beads.length; i++) {
+        beads[i].classList.toggle('is-lit', i < tasbihState.count);
+        beads[i].classList.toggle('is-last', i === tasbihState.count - 1);
+      }
     }
   }
   document.querySelectorAll('[data-tstage]').forEach(btn => {
@@ -659,10 +697,12 @@
       if (tasbihState.stage < 2) {
         tasbihState.stage++;
         tasbihState.count = 0;
+        launchSkyLanterns(3);
       } else {
         tasbihState.cycles++;
         tasbihState.stage = 0;
         tasbihState.count = 0;
+        launchSkyLanterns(8);
       }
     }
     saveJson(TASBIH_KEY, tasbihState);
@@ -725,9 +765,32 @@
     });
   }
 
-  // Shareable Daily Ramzan Story Card (1080x1920 PNG Canvas) — matches current time-of-day masjid scene!
+  // 3D Flip-Card Duas toggle
+  document.querySelectorAll('[data-dua-flip] [data-flip-btn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.closest('[data-dua-flip]')?.classList.toggle('is-flipped');
+      navigator.vibrate?.(10);
+    });
+  });
+
+  // Animated Eid Moon-Sighting Preview toggle
+  $('rmEidPreviewBtn')?.addEventListener('click', () => {
+    const sec = $('ramadanEidSection');
+    if (!sec) return;
+    const on = sec.classList.toggle('is-moon-preview');
+    $('rmEidPreviewBtn').textContent = on ? '✦ Hide Crescent Preview' : '☾ Preview Eid Crescent';
+    if (on) launchSkyLanterns(6);
+  });
+
+  // Shareable Daily Ramzan Story Card (1080x1920 PNG Canvas) — customizable theme & widgets!
   const storyBgCache = {};
+  let storyTheme = 'auto';
   function getActiveStoryBgSrc() {
+    if (storyTheme === 'fajr') return 'images/prayer-bg-fajr.jpg';
+    if (storyTheme === 'day') return 'images/prayer-bg-day.jpg';
+    if (storyTheme === 'maghrib') return 'images/prayer-bg-maghrib.jpg';
+    if (storyTheme === 'isha') return 'images/prayer-bg-isha.jpg';
+    if (storyTheme === 'gold') return null;
     const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
     const sMin = toMinutes(times.sehri);
     const iMin = toMinutes(times.iftar);
@@ -738,12 +801,23 @@
   }
   function loadStoryBg(cb) {
     const src = getActiveStoryBgSrc();
+    if (!src) return cb(null);
     if (storyBgCache[src] && storyBgCache[src].complete) return cb(storyBgCache[src]);
     const img = new Image();
     img.onload = () => { storyBgCache[src] = img; cb(img); };
     img.onerror = () => cb(null);
     img.src = src;
   }
+  document.querySelectorAll('[data-stheme]').forEach(btn => {
+    btn.onclick = () => {
+      storyTheme = btn.dataset.stheme || 'auto';
+      document.querySelectorAll('[data-stheme]').forEach(b => b.classList.toggle('active', b === btn));
+      drawStoryCard($('rmStoryPreview'), 0.5);
+    };
+  });
+  ['rmStoryShowStats', 'rmStoryShowDeeds'].forEach(id => {
+    $(id)?.addEventListener('change', () => drawStoryCard($('rmStoryPreview'), 0.5));
+  });
   function wrapCanvasText(ctx, text, x, y, maxW, lineH) {
     const words = String(text || '').split(/\s+/);
     let line = '';
@@ -850,63 +924,69 @@
       drawTimeBox(102, 'SEHRI ENDS', format12h(times.sehri), '#40d5ce');
       drawTimeBox(W - 102 - boxW, 'IFTAR TIME', format12h(times.iftar), '#f0cf7b');
 
-      // Tracker progress stats row
-      let rozaCnt = 0, juzCnt = 0, tarCnt = 0;
-      for (let d = 1; d <= 30; d++) {
-        const rec = tracker[d] || {};
-        if (rec.roza) rozaCnt++;
-        if (rec.juz) juzCnt++;
-        if (rec.taraweeh) tarCnt++;
+      // Tracker progress stats row (toggleable)
+      const showStats = $('rmStoryShowStats') ? $('rmStoryShowStats').checked : true;
+      if (showStats) {
+        let rozaCnt = 0, juzCnt = 0, tarCnt = 0;
+        for (let d = 1; d <= 30; d++) {
+          const rec = tracker[d] || {};
+          if (rec.roza) rozaCnt++;
+          if (rec.juz) juzCnt++;
+          if (rec.taraweeh) tarCnt++;
+        }
+        const statY = 855;
+        const stats = [
+          ['ROZAS', `${rozaCnt}/30`, '#40d5ce'],
+          ['JUZ READ', `${juzCnt}/30`, '#f0cf7b'],
+          ['TARAWEEH', `${tarCnt}/30`, '#a78bfa']
+        ];
+        stats.forEach(([lbl, val, col], idx) => {
+          const sx = 102 + idx * 302;
+          ctx.fillStyle = 'rgba(255,255,255,.06)';
+          ctx.strokeStyle = 'rgba(143,200,229,.22)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(sx, statY, 272, 180, 26);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = col;
+          ctx.font = '800 58px Inter, "Segoe UI", sans-serif';
+          ctx.fillText(val, sx + 136, statY + 94);
+          ctx.fillStyle = 'rgba(235,245,255,.78)';
+          ctx.font = '700 24px Inter, "Segoe UI", sans-serif';
+          ctx.fillText(lbl, sx + 136, statY + 142);
+        });
       }
-      const statY = 855;
-      const stats = [
-        ['ROZAS', `${rozaCnt}/30`, '#40d5ce'],
-        ['JUZ READ', `${juzCnt}/30`, '#f0cf7b'],
-        ['TARAWEEH', `${tarCnt}/30`, '#a78bfa']
-      ];
-      stats.forEach(([lbl, val, col], idx) => {
-        const sx = 102 + idx * 302;
-        ctx.fillStyle = 'rgba(255,255,255,.06)';
-        ctx.strokeStyle = 'rgba(143,200,229,.22)';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.roundRect(sx, statY, 272, 180, 26);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = col;
-        ctx.font = '800 58px Inter, "Segoe UI", sans-serif';
-        ctx.fillText(val, sx + 136, statY + 94);
-        ctx.fillStyle = 'rgba(235,245,255,.78)';
-        ctx.font = '700 24px Inter, "Segoe UI", sans-serif';
-        ctx.fillText(lbl, sx + 136, statY + 142);
-      });
 
       // Active Ashra Dua section
+      const duaY = showStats ? 1110 : 940;
       ctx.fillStyle = 'rgba(240,207,123,.09)';
       ctx.strokeStyle = 'rgba(240,207,123,.4)';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
-      ctx.roundRect(102, 1110, W - 204, 410, 34);
+      ctx.roundRect(102, duaY, W - 204, 410, 34);
       ctx.fill();
       ctx.stroke();
 
       ctx.fillStyle = '#f0cf7b';
       ctx.font = '700 26px Inter, "Segoe UI", sans-serif';
-      ctx.fillText(`✦  ${ashraObj.tag.toUpperCase()}`, W / 2, 1178);
+      ctx.fillText(`✦  ${ashraObj.tag.toUpperCase()}`, W / 2, duaY + 68);
 
       ctx.fillStyle = '#ffffff';
       ctx.font = '600 54px "Noto Naskh Arabic", "Noto Sans Arabic", serif';
-      wrapCanvasText(ctx, ashraObj.arabic, W / 2, 1272, W - 290, 82);
+      wrapCanvasText(ctx, ashraObj.arabic, W / 2, duaY + 162, W - 290, 82);
 
       ctx.fillStyle = '#c8e4f4';
       ctx.font = 'italic 30px Inter, "Segoe UI", sans-serif';
-      wrapCanvasText(ctx, ashraObj.meaning, W / 2, 1412, W - 280, 44);
+      wrapCanvasText(ctx, ashraObj.meaning, W / 2, duaY + 302, W - 280, 44);
 
-      // Sunnah deeds summary
-      const doneDeeds = DAILY_DEEDS.filter(([k]) => deeds[k]).length;
-      ctx.fillStyle = '#40d5ce';
-      ctx.font = '700 32px Inter, "Segoe UI", sans-serif';
-      ctx.fillText(`Daily Sunnah Noor: ${doneDeeds}/${DAILY_DEEDS.length} completed`, W / 2, 1620);
+      // Sunnah deeds summary (toggleable)
+      if (!$('rmStoryShowDeeds') || $('rmStoryShowDeeds').checked) {
+        const doneDeeds = DAILY_DEEDS.filter(([k]) => deeds[k]).length;
+        ctx.fillStyle = '#40d5ce';
+        ctx.font = '700 32px Inter, "Segoe UI", sans-serif';
+        ctx.fillText(`Daily Sunnah Noor: ${doneDeeds}/${DAILY_DEEDS.length} completed`, W / 2, 1620);
+      }
 
       // Subtle footer branding
       ctx.fillStyle = 'rgba(255,255,255,.58)';

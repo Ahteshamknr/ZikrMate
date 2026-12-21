@@ -19,12 +19,12 @@
   <link rel="icon" type="image/jpeg" href="assets/zikrmate-logo-192.jpg">
   <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="site-fonts.css">
-  <link rel="stylesheet" href="prayer-card.css?v=6">
+  <link rel="stylesheet" href="prayer-card.css?v=7">
   <link rel="stylesheet" href="site-navigation.css?v=mobile2">
-  <link rel="stylesheet" href="site-polish.css?v=3">
+  <link rel="stylesheet" href="site-polish.css?v=4">
   <link rel="stylesheet" href="site-mobile.css?v=2">
-  <link rel="stylesheet" href="ramadan.css?v=3">
-  <script defer src="site-navigation.js?v=3"></script>
+  <link rel="stylesheet" href="ramadan.css?v=5">
+  <script defer src="site-navigation.js?v=4"></script>
 </head>
 <body>
 <header class="sn-header"><div class="sn-inner">
@@ -157,37 +157,74 @@
       <button type="button" class="rm-chip" data-ashra="2">3rd Ashra · Nijat</button>
     </div>
     <div class="rm-dua-grid">
-      <article class="rm-dua-card">
-        <span class="rm-dua-tag">Sehri (Suhoor) Intention</span>
-        <div class="rm-dua-ar" id="duaSehri">وَبِصَوْمِ غَدٍ نَّوَيْتُ مِنْ شَهْرِ رَمَضَانَ</div>
-        <div class="rm-dua-tr">Wa bisawmi ghadin nawaitu min shahri Ramadan</div>
-        <div class="rm-dua-en">I intend to keep the fast for tomorrow in the month of Ramadan.</div>
-        <div class="rm-dua-actions"><button type="button" class="rm-btn" data-copy-dua="duaSehri">Copy Arabic</button></div>
-      </article>
-      <article class="rm-dua-card">
-        <span class="rm-dua-tag">Iftar Dua</span>
-        <div class="rm-dua-ar" id="duaIftar">ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ</div>
-        <div class="rm-dua-tr">Dhahaba az-zama’u wabtallatil-‘urooqu wa thabatal-ajru in sha’ Allah</div>
-        <div class="rm-dua-en">The thirst is gone, the veins are moistened, and the reward is assured, if Allah wills.</div>
-        <div class="rm-dua-actions"><button type="button" class="rm-btn" data-copy-dua="duaIftar">Copy Arabic</button></div>
-      </article>
-      <article class="rm-dua-card">
-        <span class="rm-dua-tag" id="rmAshraTag">Days 1–10 · Mercy</span>
-        <div class="rm-dua-ar" id="rmAshraAr"></div>
-        <div class="rm-dua-tr" id="rmAshraTr"></div>
-        <div class="rm-dua-en" id="rmAshraEn"></div>
-        <div class="rm-dua-actions"><button type="button" class="rm-btn" data-copy-dua="rmAshraAr">Copy Arabic</button></div>
-      </article>
-      <article class="rm-dua-card highlight">
-        <span class="rm-dua-tag">✦ Laylatul Qadr · Last 10 Nights</span>
-        <div class="rm-dua-ar" id="duaQadr">اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي</div>
-        <div class="rm-dua-tr">Allahumma innaka ‘afuwwun tuhibbul-‘afwa fa‘fu ‘anni</div>
-        <div class="rm-dua-en">O Allah, You are Forgiving and love forgiveness, so forgive me.</div>
-        <div class="rm-dua-actions">
-          <button type="button" class="rm-btn gold" id="rmQadrTap">Recite +1 (<span id="rmQadrCount">0</span>)</button>
-          <button type="button" class="rm-btn" id="rmQadrReset">Reset</button>
+      <div class="rm-dua-flip" data-dua-flip>
+        <div class="rm-dua-flip-inner">
+          <article class="rm-dua-card rm-dua-face rm-dua-front">
+            <span class="rm-dua-tag">Sehri (Suhoor) Intention</span>
+            <div class="rm-dua-ar" id="duaSehri">وَبِصَوْمِ غَدٍ نَّوَيْتُ مِنْ شَهْرِ رَمَضَانَ</div>
+            <div class="rm-dua-tr">Wa bisawmi ghadin nawaitu min shahri Ramadan</div>
+            <div class="rm-dua-en">I intend to keep the fast for tomorrow in the month of Ramadan.</div>
+            <div class="rm-dua-actions"><button type="button" class="rm-btn" data-copy-dua="duaSehri">Copy Arabic</button><button type="button" class="rm-btn" data-flip-btn>↺ Virtue</button></div>
+          </article>
+          <article class="rm-dua-card rm-dua-face rm-dua-back">
+            <span class="rm-dua-tag">Reflection &amp; Virtue</span>
+            <p class="rm-dua-virtue">“Take Suhoor, for in Suhoor there is blessing (Barakah).” — Sahih al-Bukhari &amp; Muslim. Setting your intention quietly before Fajr anchors the entire fast in sincerity.</p>
+            <div class="rm-dua-actions"><button type="button" class="rm-btn gold" data-flip-btn>↺ Back to Arabic</button></div>
+          </article>
         </div>
-      </article>
+      </div>
+      <div class="rm-dua-flip" data-dua-flip>
+        <div class="rm-dua-flip-inner">
+          <article class="rm-dua-card rm-dua-face rm-dua-front">
+            <span class="rm-dua-tag">Iftar Dua</span>
+            <div class="rm-dua-ar" id="duaIftar">ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ</div>
+            <div class="rm-dua-tr">Dhahaba az-zama’u wabtallatil-‘urooqu wa thabatal-ajru in sha’ Allah</div>
+            <div class="rm-dua-en">The thirst is gone, the veins are moistened, and the reward is assured, if Allah wills.</div>
+            <div class="rm-dua-actions"><button type="button" class="rm-btn" data-copy-dua="duaIftar">Copy Arabic</button><button type="button" class="rm-btn" data-flip-btn>↺ Virtue</button></div>
+          </article>
+          <article class="rm-dua-card rm-dua-face rm-dua-back">
+            <span class="rm-dua-tag">Reflection &amp; Virtue</span>
+            <p class="rm-dua-virtue">The supplication of the fasting person at the moment of breaking the fast is not turned away. Pause for 60 quiet seconds before taking your first date and water.</p>
+            <div class="rm-dua-actions"><button type="button" class="rm-btn gold" data-flip-btn>↺ Back to Arabic</button></div>
+          </article>
+        </div>
+      </div>
+      <div class="rm-dua-flip" data-dua-flip>
+        <div class="rm-dua-flip-inner">
+          <article class="rm-dua-card rm-dua-face rm-dua-front">
+            <span class="rm-dua-tag" id="rmAshraTag">Days 1–10 · Mercy</span>
+            <div class="rm-dua-ar" id="rmAshraAr"></div>
+            <div class="rm-dua-tr" id="rmAshraTr"></div>
+            <div class="rm-dua-en" id="rmAshraEn"></div>
+            <div class="rm-dua-actions"><button type="button" class="rm-btn" data-copy-dua="rmAshraAr">Copy Arabic</button><button type="button" class="rm-btn" data-flip-btn>↺ Virtue</button></div>
+          </article>
+          <article class="rm-dua-card rm-dua-face rm-dua-back">
+            <span class="rm-dua-tag">Ashra Reflection</span>
+            <p class="rm-dua-virtue" id="rmAshraVirtue">Ramadan moves gracefully through three stages: seeking Allah’s boundless Mercy, turning back in sincere Forgiveness, and asking for eternal Refuge and peace.</p>
+            <div class="rm-dua-actions"><button type="button" class="rm-btn gold" data-flip-btn>↺ Back to Arabic</button></div>
+          </article>
+        </div>
+      </div>
+      <div class="rm-dua-flip" data-dua-flip>
+        <div class="rm-dua-flip-inner">
+          <article class="rm-dua-card highlight rm-dua-face rm-dua-front">
+            <span class="rm-dua-tag">✦ Laylatul Qadr · Last 10 Nights</span>
+            <div class="rm-dua-ar" id="duaQadr">اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي</div>
+            <div class="rm-dua-tr">Allahumma innaka ‘afuwwun tuhibbul-‘afwa fa‘fu ‘anni</div>
+            <div class="rm-dua-en">O Allah, You are Forgiving and love forgiveness, so forgive me.</div>
+            <div class="rm-dua-actions">
+              <button type="button" class="rm-btn gold" id="rmQadrTap">Recite +1 (<span id="rmQadrCount">0</span>)</button>
+              <button type="button" class="rm-btn" id="rmQadrReset">Reset</button>
+              <button type="button" class="rm-btn" data-flip-btn>↺ Virtue</button>
+            </div>
+          </article>
+          <article class="rm-dua-card highlight rm-dua-face rm-dua-back">
+            <span class="rm-dua-tag">✦ The Night Better Than 1,000 Months</span>
+            <p class="rm-dua-virtue">Taught directly to Aisha (RA) by the Prophet (PBUH) when she asked what to say if she encountered Laylatul Qadr. Repeat softly through every odd night (21, 23, 25, 27, 29).</p>
+            <div class="rm-dua-actions"><button type="button" class="rm-btn gold" data-flip-btn>↺ Back to Dua</button></div>
+          </article>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -261,9 +298,10 @@
       </div>
       <div class="rm-tasbih-stage">
         <button type="button" class="rm-tasbih-orb" id="rmTasbihTap" aria-label="Tap to count Tasbih-e-Fatimi">
+          <div class="rm-bead-ring" id="rmBeadRing" aria-hidden="true"></div>
           <svg viewBox="0 0 140 140" aria-hidden="true">
-            <circle class="rm-ring-bg" cx="70" cy="70" r="60"/>
-            <circle class="rm-ring-fg gold" id="rmTasbihRing" cx="70" cy="70" r="60" stroke-dasharray="376.99" stroke-dashoffset="376.99"/>
+            <circle class="rm-ring-bg" cx="70" cy="70" r="56"/>
+            <circle class="rm-ring-fg gold" id="rmTasbihRing" cx="70" cy="70" r="56" stroke-dasharray="351.86" stroke-dashoffset="351.86"/>
           </svg>
           <div class="rm-tasbih-center">
             <span class="rm-tasbih-ar" id="rmTasbihAr">سُبْحَانَ اللَّهِ</span>
@@ -281,6 +319,20 @@
     <div class="rm-card rm-story-card">
       <h2 class="rm-card-title">Daily Ramzan Story Card</h2>
       <p class="rm-card-sub">Export a vertical <b>1080×1920</b> WhatsApp / Instagram Story card with your Sehri &amp; Iftar times, Roza progress, and active Ashra Dua.</p>
+      <div class="rm-story-customizer">
+        <div class="rm-story-themes" role="group" aria-label="Story card theme">
+          <button type="button" class="rm-chip active" data-stheme="auto">Auto</button>
+          <button type="button" class="rm-chip" data-stheme="fajr">Fajr</button>
+          <button type="button" class="rm-chip" data-stheme="day">Day</button>
+          <button type="button" class="rm-chip" data-stheme="maghrib">Maghrib</button>
+          <button type="button" class="rm-chip" data-stheme="isha">Isha</button>
+          <button type="button" class="rm-chip" data-stheme="gold">Gold</button>
+        </div>
+        <div class="rm-story-toggles">
+          <label><input type="checkbox" id="rmStoryShowStats" checked> Progress</label>
+          <label><input type="checkbox" id="rmStoryShowDeeds" checked> Sunnah Noor</label>
+        </div>
+      </div>
       <div class="rm-story-preview-wrap">
         <canvas id="rmStoryPreview" width="540" height="960" aria-label="Live preview of your daily Ramzan Story card"></canvas>
       </div>
@@ -293,13 +345,21 @@
 
   <!-- Eid-ul-Fitr Countdown & Last-10 Charity Prep -->
   <section class="rm-card rm-eid-strip" id="ramadanEidSection">
+    <div class="rm-eid-sky" id="rmEidSky" aria-hidden="true">
+      <div class="rm-eid-moon"></div>
+      <div class="rm-eid-cloud c1"></div>
+      <div class="rm-eid-cloud c2"></div>
+    </div>
     <div class="rm-eid-head">
       <div>
         <span class="rm-mood-badge" id="rmEidBadge">Eid-ul-Fitr · 1 Shawwal</span>
         <h2 class="rm-eid-title" id="rmEidTitle">Counting down to Eid-ul-Fitr</h2>
         <p class="rm-card-sub" style="margin:0">Keep your charity &amp; gratitude checklist ready before Eid prayer.</p>
       </div>
-      <div class="rm-eid-pill" id="rmEidCountdown">-- days left</div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <button type="button" class="rm-btn gold" id="rmEidPreviewBtn" style="min-height:38px;font-size:12px">☾ Preview Eid Crescent</button>
+        <div class="rm-eid-pill" id="rmEidCountdown">-- days left</div>
+      </div>
     </div>
     <div class="rm-deeds-row" id="rmEidChecklist"></div>
   </section>
@@ -318,7 +378,7 @@
 </main>
 
 <script src="hijri-date.js"></script>
-<script src="prayer-card.js?v=6"></script>
-<script src="ramadan.js?v=4"></script>
+<script src="prayer-card.js?v=7"></script>
+<script src="ramadan.js?v=5"></script>
 </body>
 </html>

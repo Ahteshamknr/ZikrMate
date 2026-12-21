@@ -355,7 +355,22 @@ html[data-theme="light"] .rm-time-box input { background: #f4f8fb; color-scheme:
   cursor: pointer; transition: .2s;
 }
 .rm-chip.active, .rm-chip:hover { border-color: var(--rm-gold); background: rgba(240, 207, 123, .14); color: var(--rm-gold); }
+/* 3D Flip-Card Animated Duas */
 .rm-dua-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.rm-dua-flip { perspective: 1100px; min-height: 232px; }
+.rm-dua-flip-inner {
+  position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
+  transition: transform .62s cubic-bezier(.22, 1, .36, 1);
+}
+.rm-dua-flip.is-flipped .rm-dua-flip-inner { transform: rotateY(180deg); }
+.rm-dua-face {
+  position: relative; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.rm-dua-back {
+  position: absolute; inset: 0; transform: rotateY(180deg); justify-content: center;
+  background: linear-gradient(155deg, rgba(16, 40, 62, .96), rgba(32, 22, 58, .92));
+}
+.rm-dua-virtue { margin: 8px 0 12px; font-size: 13.5px; line-height: 1.7; color: var(--rm-text); }
 .rm-dua-card {
   padding: 18px; border-radius: 16px; border: 1px solid var(--rm-line);
   background: rgba(255, 255, 255, .025); display: flex; flex-direction: column; gap: 10px;
@@ -373,12 +388,12 @@ html[data-theme="light"] .rm-time-box input { background: #f4f8fb; color-scheme:
 
 /* 30-Day Tracker */
 .rm-day-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
-.rm-day-btn {
-  position: relative; min-height: 52px; border-radius: 12px; border: 1px solid var(--rm-line);
+.rm-day-btn { position: relative; min-height: 52px; border-radius: 12px; border: 1px solid var(--rm-line);
   background: rgba(255, 255, 255, .03); color: var(--rm-text); font: 700 13px var(--rm-ui);
   cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  transition: transform .18s ease, border-color .18s, background .18s;
+  transition: transform .18s ease, border-color .18s, background .18s, box-shadow .22s;
 }
+.rm-day-btn.odd-night { box-shadow: inset 0 0 12px rgba(240, 207, 123, .14); }
 .rm-day-btn:hover { transform: translateY(-2px); border-color: var(--rm-teal); }
 .rm-day-btn.active { border-color: var(--rm-teal); box-shadow: 0 0 0 2px rgba(64, 213, 206, .35); }
 .rm-day-btn.done { background: rgba(64, 213, 206, .16); border-color: rgba(64, 213, 206, .55); }
@@ -454,8 +469,8 @@ html[data-theme="light"] .rm-field input, html[data-theme="light"] .rm-field sel
 }
 .rm-tasbih-orb {
   position: relative;
-  width: 196px;
-  height: 196px;
+  width: 218px;
+  height: 218px;
   padding: 0;
   border-radius: 50%;
   border: 1px solid rgba(240, 207, 123, .34);
@@ -467,13 +482,31 @@ html[data-theme="light"] .rm-field input, html[data-theme="light"] .rm-field sel
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
+.rm-bead-ring {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+}
+.rm-bead {
+  position: absolute; left: 50%; top: 50%; width: 7.5px; height: 7.5px; border-radius: 50%;
+  background: rgba(143, 200, 229, .24);
+  transform: translate(-50%, -50%) rotate(var(--ba, 0deg)) translateY(-98px);
+  transition: background .25s ease, box-shadow .25s ease, transform .22s cubic-bezier(.22,1,.36,1);
+}
+.rm-bead.is-lit {
+  background: linear-gradient(135deg, #fff5cc, #f0cf7b);
+  box-shadow: 0 0 10px rgba(240, 207, 123, .85);
+}
+.rm-bead.is-last {
+  background: #40d5ce;
+  box-shadow: 0 0 14px rgba(64, 213, 206, .95);
+  transform: translate(-50%, -50%) rotate(var(--ba, 0deg)) translateY(-98px) scale(1.45);
+}
 .rm-tasbih-orb:hover { border-color: var(--rm-gold); box-shadow: 0 18px 50px rgba(0, 0, 0, .44), 0 0 28px rgba(240, 207, 123, .24); }
 .rm-tasbih-orb:active, .rm-tasbih-orb.is-tap { transform: scale(.94); }
 .rm-tasbih-orb svg {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: 14px;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
   transform: rotate(-90deg);
 }
 .rm-tasbih-center {
@@ -563,6 +596,57 @@ html[data-theme="light"] .rm-eid-strip { background: linear-gradient(125deg, #ff
   font: 800 14px var(--rm-ui);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.rm-story-customizer {
+  display: grid; gap: 8px; margin-bottom: 8px;
+}
+.rm-story-themes { display: flex; flex-wrap: wrap; gap: 6px; }
+.rm-story-themes .rm-chip { padding: 6px 10px; font-size: 11px; }
+.rm-story-toggles { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--rm-muted); }
+.rm-story-toggles label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.rm-story-toggles input { accent-color: var(--rm-teal); cursor: pointer; }
+
+/* Eid Moon-Sighting Sky Overlay + Floating Sky Lantern Celebrations */
+.rm-eid-strip { position: relative; overflow: hidden; }
+.rm-eid-sky {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: 0; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 45%, rgba(240,207,123,.18), transparent 65%);
+  transition: opacity .8s ease;
+}
+.rm-eid-strip.is-moon-preview .rm-eid-sky { opacity: 1; }
+.rm-eid-strip > *:not(.rm-eid-sky) { position: relative; z-index: 1; }
+.rm-eid-moon {
+  position: absolute; left: 50%; top: 100%; width: 72px; height: 72px; border-radius: 50%;
+  margin-left: -36px; box-shadow: inset -18px -6px 0 #f7e8bd, 0 0 42px rgba(240,207,123,.85);
+  transform: rotate(-20deg); transition: top 1.4s cubic-bezier(.22,1,.36,1);
+}
+.rm-eid-strip.is-moon-preview .rm-eid-moon { top: 16%; }
+.rm-eid-cloud {
+  position: absolute; top: 36%; width: 170px; height: 42px; border-radius: 50%;
+  background: rgba(205,220,245,.28); filter: blur(12px); transition: transform 1.6s cubic-bezier(.22,1,.36,1);
+}
+.rm-eid-cloud.c1 { left: 32%; }
+.rm-eid-cloud.c2 { right: 32%; }
+.rm-eid-strip.is-moon-preview .rm-eid-cloud.c1 { transform: translateX(-180px); opacity: .2; }
+.rm-eid-strip.is-moon-preview .rm-eid-cloud.c2 { transform: translateX(180px); opacity: .2; }
+
+.rm-sky-lantern {
+  position: fixed; bottom: -64px; width: 26px; height: 36px; z-index: 1800; pointer-events: none;
+  border-radius: 8px 8px 12px 12px;
+  background: radial-gradient(circle at 50% 65%, #fff9dd 0%, #f5c85b 52%, #b5651d 100%);
+  box-shadow: 0 0 22px 6px rgba(245, 200, 91, .52);
+  animation: rm-sky-lantern-rise var(--ldur, 6.5s) ease-out forwards;
+}
+.rm-sky-lantern::after {
+  content: ""; position: absolute; left: 50%; bottom: -4px; width: 12px; height: 3px;
+  transform: translateX(-50%); border-radius: 2px; background: rgba(90,45,10,.7);
+}
+@keyframes rm-sky-lantern-rise {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(.65) rotate(-4deg); }
+  12% { opacity: .96; }
+  85% { opacity: .82; }
+  100% { opacity: 0; transform: translate3d(var(--lx, 40px), -118vh, 0) scale(1.05) rotate(6deg); }
 }
 
 /* Confetti Star Burst */
