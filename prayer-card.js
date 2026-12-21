@@ -56,21 +56,92 @@
     return `${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
   }
 
-  function buildSceneArt(moon) {
-    const stars = Array.from({ length: 32 }, (_, i) =>
+  function buildLanternSvg() {
+    return `<svg viewBox="0 0 44 92" width="44" height="92" aria-hidden="true">
+      <line x1="22" y1="0" x2="22" y2="24" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2" opacity=".75"/>
+      <circle cx="22" cy="26" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M12 36 Q22 25 32 36 Z" fill="currentColor" opacity=".88"/>
+      <rect x="11" y="36" width="22" height="3" rx="1.5" fill="currentColor"/>
+      <path class="lantern-glass" d="M13 39 L10 62 L34 62 L31 39 Z" fill="#f0cf7b" opacity=".85"/>
+      <path d="M13 39 L10 62 L34 62 L31 39 Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M22 39 V62 M17 39 L15.5 62 M27 39 L28.5 62" stroke="currentColor" stroke-width="1" opacity=".55"/>
+      <ellipse class="lantern-flame" cx="22" cy="52" rx="4.5" ry="7" fill="#fff7d6"/>
+      <rect x="9" y="62" width="26" height="3.5" rx="1.5" fill="currentColor"/>
+      <path d="M13 65.5 L22 76 L31 65.5 Z" fill="currentColor" opacity=".86"/>
+      <circle cx="22" cy="79" r="2.2" fill="currentColor"/>
+    </svg>`;
+  }
+
+  function buildCharacterSvg(mode) {
+    // Respectful, dignified minimal editorial silhouette of a worshipper in the masjid courtyard
+    if (mode === 'dua') {
+      return `<svg class="scene-char char-dua" viewBox="0 0 110 110" aria-hidden="true">
+        <path class="char-aura" d="M18 98 Q55 32 92 98 Z" fill="url(#zmCharGlow)" opacity=".45"/>
+        <ellipse cx="55" cy="96" rx="28" ry="5" fill="#000" opacity=".28"/>
+        <circle cx="55" cy="36" r="8.2" fill="currentColor"/>
+        <path d="M47 32 Q55 24 63 32 Z" fill="currentColor"/>
+        <path class="char-arm-left" d="M47 50 Q34 52 38 40" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+        <path class="char-arm-right" d="M63 50 Q76 52 72 40" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+        <path d="M42 94 L46 52 Q55 46 64 52 L68 94 Z" fill="currentColor"/>
+        <path d="M32 95 H78 L75 100 H35 Z" fill="currentColor" opacity=".62"/>
+      </svg>`;
+    }
+    if (mode === 'walker') {
+      return `<svg class="scene-char char-walker" viewBox="0 0 110 110" aria-hidden="true">
+        <ellipse cx="50" cy="97" rx="24" ry="4.5" fill="#000" opacity=".28"/>
+        <circle cx="46" cy="32" r="8" fill="currentColor"/>
+        <path d="M38 28 Q46 20 54 28 Z" fill="currentColor"/>
+        <path d="M36 92 L40 46 Q46 41 53 46 L58 92 Z" fill="currentColor"/>
+        <path d="M52 49 Q66 53 72 58" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+        <g class="char-lantern">
+          <line x1="72" y1="58" x2="72" y2="66" stroke="#f0cf7b" stroke-width="1.6"/>
+          <circle cx="72" cy="72" r="14" fill="#f0cf7b" opacity=".22" class="char-lantern-halo"/>
+          <rect x="67.5" y="66" width="9" height="11" rx="2" fill="#f0cf7b"/>
+          <ellipse cx="72" cy="71.5" rx="2.5" ry="3.8" fill="#fff9dd"/>
+        </g>
+      </svg>`;
+    }
+    return `<svg class="scene-char char-serene" viewBox="0 0 110 110" aria-hidden="true">
+      <ellipse cx="55" cy="97" rx="24" ry="4.5" fill="#000" opacity=".25"/>
+      <circle cx="55" cy="30" r="8" fill="currentColor"/>
+      <path d="M47 26 Q55 18 63 26 Z" fill="currentColor"/>
+      <path d="M43 93 L47 45 Q55 39 63 45 L67 93 Z" fill="currentColor"/>
+      <path d="M45 48 Q41 64 47 72" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+      <path d="M65 48 Q69 64 63 72" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+    </svg>`;
+  }
+
+  function characterModeForScene(sceneName) {
+    if (sceneName === 'fajr' || sceneName === 'isha') return 'walker';
+    if (sceneName === 'maghrib' || sceneName === 'asr') return 'dua';
+    return 'serene';
+  }
+
+  function buildSceneArt(moon, sceneName) {
+    const stars = Array.from({ length: 34 }, (_, i) =>
       `<i style="--x:${(i * 31 + 7) % 97}%;--y:${(i * 19 + 4) % 58}%;--delay:${((i * 13) % 70) / 10}s;--sz:${i % 4 === 0 ? 3 : 2}px"></i>`
     ).join('');
     const shooting = Array.from({ length: 3 }, (_, i) =>
-      `<span class="shooting-star s${i + 1}" style="--sd:${i * 4.5 + 1.2}s"></span>`
+      `<span class="shooting-star s${i + 1}" style="--sd:${i * 4.6 + 1.1}s"></span>`
     ).join('');
     const lanterns = Array.from({ length: 7 }, (_, i) =>
       `<span class="minaret-light" style="--lx:${12 + i * 12.6}%;--ly:${74 + (i % 3) * 4}%;--ld:${(i * 0.45).toFixed(2)}s"></span>`
     ).join('');
+    const fireflies = Array.from({ length: 12 }, (_, i) =>
+      `<span class="firefly" style="--fx:${8 + (i * 8.1) % 86}%;--fd:${(i * 0.72).toFixed(2)}s;--dur:${(5.5 + (i % 4) * 1.4).toFixed(1)}s"></span>`
+    ).join('');
+    const birds = Array.from({ length: 5 }, (_, i) =>
+      `<svg class="sky-bird b${i + 1}" viewBox="0 0 28 12" width="24" height="10" style="--bd:${(i * 1.6).toFixed(1)}s;--by:${14 + (i * 9) % 24}%"><path d="M1 7 Q7 1 14 6 Q21 1 27 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`
+    ).join('');
+    const charMode = characterModeForScene(sceneName);
 
     return `<div class="scene-art" aria-hidden="true">
       <div class="scene-aurora"></div>
+      <div class="scene-sunbeams"></div>
       <div class="scene-stars">${stars}</div>
       <div class="shooting-stars">${shooting}</div>
+      <div class="scene-birds">${birds}</div>
+      <div class="scene-fireflies">${fireflies}</div>
       <div class="scene-celestial ${moon ? 'moon' : 'sun'}">
         <span class="celestial-core"></span>
       </div>
@@ -80,14 +151,51 @@
       <div class="geometry"></div>
       <div class="horizon-glow"></div>
       <div class="mosque-lights">${lanterns}</div>
-      <svg class="mosque-silhouette" viewBox="0 0 1000 270" preserveAspectRatio="none"><path d="M0 270V230h140v-45h58v45h76V155h32v-40h9V88h6V59h8v29h6v27h9v40h38v-54h7V80h7V50h8V30h7v20h8v30h7v49h38v54h47v-37h18v-42h7V95h7V62h8v33h7v29h18v37h55v-45h9v-35h7V59h8v17h7v27h9v75h50v47h58v-56h28v-36h7v-30h8v30h7v36h31v56h48v-70h8v-40h8V92h8v24h8v40h8v74h70v40z"/></svg>
+      <div class="scene-character-wrap" id="zmSceneChar">${buildCharacterSvg(charMode)}</div>
+      <svg class="mosque-silhouette" viewBox="0 0 1000 270" preserveAspectRatio="none">
+        <defs><radialGradient id="zmCharGlow" cx="50%" cy="60%" r="60%"><stop offset="0%" stop-color="#f0cf7b" stop-opacity=".7"/><stop offset="100%" stop-color="#f0cf7b" stop-opacity="0"/></radialGradient></defs>
+        <path d="M0 270V230h140v-45h58v45h76V155h32v-40h9V88h6V59h8v29h6v27h9v40h38v-54h7V80h7V50h8V30h7v20h8v30h7v49h38v54h47v-37h18v-42h7V95h7V62h8v33h7v29h18v37h55v-45h9v-35h7V59h8v17h7v27h9v75h50v47h58v-56h28v-36h7v-30h8v30h7v36h31v56h48v-70h8v-40h8V92h8v24h8v40h8v74h70v40z"/>
+      </svg>
     </div>`;
   }
 
-  function bindPointerTilt(hero) {
+  function spawnSparkBurst(host, x, y, count = 14) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('span');
+      p.className = 'zm-spark';
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+      const dist = 26 + Math.random() * 58;
+      p.style.left = `${x}px`;
+      p.style.top = `${y}px`;
+      p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+      p.style.setProperty('--ty', `${Math.sin(angle) * dist - 14}px`);
+      p.style.background = i % 2 === 0 ? '#f0cf7b' : '#fff7d6';
+      host.append(p);
+      setTimeout(() => p.remove(), 820);
+    }
+  }
+
+  function bindInteractiveHero(hero) {
     if (!hero || hero.dataset.tiltBound === '1') return;
     hero.dataset.tiltBound = '1';
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Interactive Hanging Brass Fanous Lanterns
+    hero.querySelectorAll('.hanging-lantern').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        btn.classList.toggle('is-lit');
+        btn.classList.remove('is-swing-boost');
+        void btn.offsetWidth;
+        btn.classList.add('is-swing-boost');
+        navigator.vibrate?.(15);
+        const hr = hero.getBoundingClientRect();
+        const br = btn.getBoundingClientRect();
+        spawnSparkBurst(hero, br.left - hr.left + br.width / 2, br.top - hr.top + br.height * 0.58, 16);
+      });
+    });
+
     if (reduceMotion) return;
 
     let rafId = 0;
@@ -96,15 +204,16 @@
       hero.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
       hero.style.setProperty('--mx', `${px.toFixed(1)}%`);
       hero.style.setProperty('--my', `${py.toFixed(1)}%`);
-      hero.style.setProperty('--px', `${((px - 50) * 0.22).toFixed(1)}px`);
+      hero.style.setProperty('--px', `${((px - 50) * 0.24).toFixed(1)}px`);
       hero.style.setProperty('--py', `${((py - 50) * 0.16).toFixed(1)}px`);
     };
 
-    const handleMove = (clientX, clientY) => {
+    hero.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
       const rect = hero.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      const px = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
-      const py = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
+      const px = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+      const py = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
       const ry = ((px - 50) / 50) * 3.8;
       const rx = ((50 - py) / 50) * 2.8;
       cancelAnimationFrame(rafId);
@@ -112,11 +221,6 @@
         hero.classList.add('is-tilting');
         setSpot(rx, ry, px, py);
       });
-    };
-
-    hero.addEventListener('pointermove', e => {
-      if (e.pointerType === 'touch') return;
-      handleMove(e.clientX, e.clientY);
     });
     hero.addEventListener('pointerleave', () => {
       cancelAnimationFrame(rafId);
@@ -124,6 +228,7 @@
       setSpot(0, 0, 50, 35);
     });
     hero.addEventListener('click', e => {
+      if (e.target.closest('button')) return;
       const rect = hero.getBoundingClientRect();
       const rip = document.createElement('span');
       rip.className = 'zm-card-ripple';
@@ -151,9 +256,10 @@
     hero.style.setProperty('--sky3', sc[6]);
 
     const cel = hero.querySelector('.scene-celestial');
-    if (cel) {
-      cel.className = `scene-celestial ${isMoon ? 'moon' : 'sun'}`;
-    }
+    if (cel) cel.className = `scene-celestial ${isMoon ? 'moon' : 'sun'}`;
+
+    const charWrap = hero.querySelector('.scene-character-wrap');
+    if (charWrap) charWrap.innerHTML = buildCharacterSvg(characterModeForScene(scName));
 
     const live = hero.querySelector('.hero-live');
     if (live) {
@@ -200,13 +306,11 @@
       if (isPreview) {
         cdEl.textContent = '✦ Tap Reset for live timer';
       } else {
-        const targetMin = parseMinutes(model.next?.value);
-        const liveStr = formatLiveCountdown(targetMin);
+        const liveStr = formatLiveCountdown(parseMinutes(model.next?.value));
         cdEl.textContent = `◷  ${liveStr || 'No times published'}`;
       }
     }
 
-    // Re-trigger morph animation cleanly
     void hero.offsetWidth;
     setTimeout(() => hero.classList.remove('scene-morph'), 520);
   }
@@ -225,7 +329,9 @@
         const liveStr = formatLiveCountdown(targetMin);
         if (liveStr) {
           cdEl.textContent = `◷  ${liveStr}`;
-          cdEl.classList.toggle('is-imminent', targetMin !== null && ((targetMin * 60 - (new Date().getHours() * 3600 + new Date().getMinutes() * 60 + new Date().getSeconds()) + 86400) % 86400) <= 900);
+          const nowSec = new Date().getHours() * 3600 + new Date().getMinutes() * 60 + new Date().getSeconds();
+          const leftSec = targetMin !== null ? ((targetMin * 60 - nowSec + 86400) % 86400) : 9999;
+          cdEl.classList.toggle('is-imminent', leftSec <= 900);
         }
       });
     }, 1000);
@@ -260,7 +366,9 @@
     const pctNum = Math.round(progress * 100);
 
     panel.innerHTML = `<div class="prayer-hero scene-${sceneName} card-enter-anim" style="--accent:${scene[1]};--secondary:${scene[2]};--celestial:${scene[3]};--sky1:${scene[4]};--sky2:${scene[5]};--sky3:${scene[6]}">
-      ${buildSceneArt(moon)}
+      ${buildSceneArt(moon, sceneName)}
+      <button type="button" class="hanging-lantern left-lantern is-lit" aria-label="Tap lantern to swing and glow">${buildLanternSvg()}</button>
+      <button type="button" class="hanging-lantern right-lantern" aria-label="Tap lantern to light up">${buildLanternSvg()}</button>
       <div class="hero-spotlight" aria-hidden="true"></div>
       <div class="hero-shimmer" aria-hidden="true"></div>
       <div class="selected-heading">
@@ -300,7 +408,7 @@
           <button class="directions-primary" type="button">↗ Get directions</button>
           <button class="fix-timing-action" type="button" data-fix-timings="${esc(path)}">Fix timings</button>
         </span>
-        <span class="live-hint">TAP ANY PRAYER BELOW TO PREVIEW</span>
+        <span class="live-hint">TAP LANTERNS OR PRAYERS TO INTERACT</span>
       </div>
     </div>
     <div class="selected-prayers" role="group" aria-label="Preview prayer scenes">
@@ -308,9 +416,8 @@
     </div>`;
 
     const hero = panel.querySelector('.prayer-hero');
-    bindPointerTilt(hero);
+    bindInteractiveHero(hero);
 
-    // Interactive Prayer Tile Previewer
     const tiles = panel.querySelectorAll('.selected-prayer[data-preview-prayer]');
     tiles.forEach(tile => {
       tile.addEventListener('click', () => {
@@ -318,11 +425,10 @@
         const st = zikrPrayerCardState.get(panel);
         if (!st) return;
 
-        // Clicking active preview or live next prayer resets back to live mode
         if (st.previewName === chosen || (!st.previewName && chosen === next?.name)) {
           st.previewName = null;
           panel.dataset.previewing = '';
-          tiles.forEach(t => t.classList.toggle('is-preview', false));
+          tiles.forEach(t => t.classList.remove('is-preview'));
           applySceneToHero(hero, next?.name || 'Dhuhr', st.model, false);
           return;
         }

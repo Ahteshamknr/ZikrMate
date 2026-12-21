@@ -6,23 +6,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#071321">
-  <meta name="description" content="Complete Ramzan Hub with live Sehri and Iftar countdown, 30-day Roza & Quran Juz tracker, Ashra duas, Laylatul Qadr tasbih, Sadqa-e-Fitr calculator, and printable timetable.">
+  <meta name="description" content="Complete Ramzan Hub with illustrated companion, interactive lantern garland, live Sehri & Iftar countdown, 30-day Roza & Quran Juz tracker, Ashra duas, Laylatul Qadr tasbih, and Sadqa-e-Fitr calculator.">
   <title>Ramzan Hub — Sehri, Iftar &amp; 30-Day Tracker | ZikrMate</title>
   <link rel="canonical" href="https://zikrmate.com/ramadan.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ZikrMate">
   <meta property="og:title" content="Ramzan Hub — Sehri, Iftar &amp; 30-Day Tracker | ZikrMate">
-  <meta property="og:description" content="Live Sehri &amp; Iftar countdown, Ashra Duas, 30-day Roza/Taraweeh/Juz tracker, and Fitrah calculator.">
+  <meta property="og:description" content="Interactive Ramzan companion with live Sehri &amp; Iftar countdown, Ashra Duas, 30-day tracker, and Fitrah calculator.">
   <meta property="og:url" content="https://zikrmate.com/ramadan.html">
-  <meta property="og:image" content="https://zikrmate.com/assets/zikrmate-logo-512.jpg">
+  <meta property="og:image" content="https://zikrmate.com/images/ramadan-hero-scene.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/jpeg" href="assets/zikrmate-logo-192.jpg">
   <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="site-fonts.css">
+  <link rel="stylesheet" href="prayer-card.css?v=3">
   <link rel="stylesheet" href="site-navigation.css?v=mobile2">
   <link rel="stylesheet" href="site-polish.css?v=3">
   <link rel="stylesheet" href="site-mobile.css?v=2">
-  <link rel="stylesheet" href="ramadan.css?v=1">
+  <link rel="stylesheet" href="ramadan.css?v=2">
   <script defer src="site-navigation.js?v=3"></script>
 </head>
 <body>
@@ -50,17 +51,48 @@
 </nav></header>
 
 <main class="rm-main">
-  <section class="rm-hero">
-    <div class="rm-eyebrow">✦ <span id="rmStatusLine">Ramadan 1448 AH · Companion</span></div>
-    <h1>Prepare your heart for <em>Ramzan.</em></h1>
-    <p>Track your daily Rozas, Qur’an Juz, Taraweeh, live Sehri &amp; Iftar countdowns, Ashra duas, Laylatul Qadr remembrance, and Sadqa-e-Fitr in one serene place.</p>
-    <div class="rm-hero-actions">
-      <a class="rm-btn primary" href="#ramadanTrackerSection">Open 30-Day Tracker</a>
-      <a class="rm-btn gold" href="#ramadanDuaSection">Sehri, Iftar &amp; Ashra Duas</a>
-      <a class="rm-btn" href="masjid-timings.html">Sync Masjid Timings ↗</a>
-      <button class="rm-btn" id="rmShareBtn" type="button">↗ Share Hub</button>
+  <!-- Interactive Hanging Fanous Lantern Garland (Tap any lantern!) -->
+  <div class="rm-garland" id="rmGarland" aria-label="Interactive hanging lanterns — tap to light up"></div>
+
+  <!-- Illustrated Hero Banner -->
+  <section class="rm-hero" id="rmHeroBanner">
+    <img class="rm-hero-art" src="images/ramadan-hero-scene.jpg" alt="Father and young son holding a glowing brass lantern overlooking mosque domes under a crescent moon">
+    <div class="rm-hero-scrim" aria-hidden="true"></div>
+    <div class="rm-hero-embers" id="rmHeroEmbers" aria-hidden="true"></div>
+    <div class="rm-hero-content">
+      <div class="rm-eyebrow">✦ <span id="rmStatusLine">Ramadan 1448 AH · Companion</span></div>
+      <h1>Prepare your heart for <em>Ramzan.</em></h1>
+      <p>Tap the hanging lanterns, track your daily Rozas, Qur’an Juz &amp; Taraweeh, explore live prayer sky scenes, and keep Sehri, Iftar &amp; Ashra duas at your fingertips.</p>
+      <div class="rm-hero-actions">
+        <a class="rm-btn primary" href="#ramadanTrackerSection">Open 30-Day Tracker</a>
+        <a class="rm-btn gold" href="#ramadanDuaSection">Ashra &amp; Iftar Duas</a>
+        <a class="rm-btn" href="masjid-timings.html">Sync Masjid Timings ↗</a>
+        <button class="rm-btn" id="rmShareBtn" type="button">↗ Share Hub</button>
+      </div>
     </div>
   </section>
+
+  <!-- Illustrated Daily Companion Character Card -->
+  <section class="rm-companion-card" id="rmCompanionSection">
+    <div class="rm-companion-media">
+      <img src="images/ramadan-companion-character.jpg" alt="Muslim companion seated on a prayer mat raising hands in dua beside an open Qur'an" loading="lazy">
+      <div class="rm-companion-glow" aria-hidden="true"></div>
+    </div>
+    <div class="rm-companion-body">
+      <span class="rm-mood-badge" id="rmMoodBadge">Ramzan Companion</span>
+      <h2 id="rmMoodTitle">Peaceful remembrance, every hour.</h2>
+      <p id="rmMoodText">Complete a small Sunnah action below to brighten your day and keep your heart connected.</p>
+      <div class="rm-deeds-label">Tap to complete today’s Sunnah deeds</div>
+      <div class="rm-deeds-row" id="rmDeedsRow"></div>
+      <div class="rm-noor-bar-wrap">
+        <div class="rm-noor-meta"><span>Daily Noor Glow</span><span id="rmNoorText">0/5 Sunnah deeds (0%)</span></div>
+        <div class="rm-noor-track"><div class="rm-noor-fill" id="rmNoorFill"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shared Live Interactive Prayer Card (with lanterns, birds, shooting stars & worshipper scene) -->
+  <section id="ramadanPrayerCard" class="selected-panel" aria-live="polite"></section>
 
   <!-- Live Sehri & Iftar + Progress Rings -->
   <section class="rm-fast-grid">
@@ -226,6 +258,7 @@
 </main>
 
 <script src="hijri-date.js"></script>
-<script src="ramadan.js?v=1"></script>
+<script src="prayer-card.js?v=3"></script>
+<script src="ramadan.js?v=2"></script>
 </body>
 </html>
