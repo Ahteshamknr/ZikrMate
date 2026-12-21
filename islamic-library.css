@@ -1,0 +1,52 @@
+.library-main{padding-top:28px}
+.resource-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.resource-nav a{border:1px solid var(--line);border-radius:12px;padding:9px 17px;color:var(--muted);font-weight:650;font-size:14px;background:#0c2030}
+.resource-nav a[aria-current]{color:var(--teal);border-color:#40dcc360;background:#40dcc315}
+.resource-hero{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(24px,3.5vw,44px);border:1px solid #376278;border-radius:24px;background:linear-gradient(115deg,#102b3c,#143a4b 65%,#1c3c53);overflow:hidden}
+.resource-hero h1{font-size:clamp(36px,4.5vw,60px);margin:5px 0 8px}
+.resource-hero p{color:#c0d6df;max-width:640px;line-height:1.75}
+.resource-art{font-family:"Traditional Arabic","Noto Naskh Arabic",serif;display:grid;place-items:center;flex:0 0 clamp(74px,11vw,145px);aspect-ratio:1;border:1px solid #7ee8d663;border-radius:50%;background:radial-gradient(circle,#40dcc322,transparent 70%);font-size:clamp(32px,5vw,65px);line-height:1;color:#b1f3e6}
+.resource-content{margin-top:26px}
+.resource-filters{display:flex;align-items:end;flex-wrap:wrap;gap:14px}
+.resource-filters label,.zakat-form label{display:grid;gap:7px;color:var(--muted);font-size:14px;font-weight:600}
+.resource-filters .search-field{min-width:200px}
+.resource-filters input,.resource-filters select,.zakat-form input,.zakat-form select{width:100%;min-height:46px;padding:10px 13px;border:1px solid var(--line);border-radius:11px;background:#091827;color:var(--text);font:inherit}
+.resource-filters select{min-width:155px}
+.resource-switches{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.resource-switches button[aria-pressed=true]{color:var(--teal);border-color:#40dcc365;background:#40dcc315}
+.resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.resource-card{display:flex;align-items:start;gap:12px;padding:20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#10283a,#0b1b2b);min-width:0}
+.resource-open{background:none;border:0;text-align:start;padding:0;flex:1;min-width:0;display:grid;gap:8px}
+.resource-open h2{font-size:20px;line-height:1.4;letter-spacing:-.02em}
+.resource-open p{color:var(--muted);font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.resource-open:hover h2{color:var(--teal)}
+.resource-tag{display:inline-block;color:var(--teal);font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+.resource-card .bookmark-btn{width:40px;height:40px}
+.resource-arabic,.reader-arabic{font-family:"Traditional Arabic","Noto Naskh Arabic",serif;letter-spacing:normal;direction:rtl;line-height:2}
+.resource-arabic{font-size:23px;color:#b3eee1;max-height:3.9em;overflow:hidden}
+.reader-arabic{font-size:clamp(25px,3.5vw,36px);color:#b3eee1;margin:16px 0}
+.resource-reader-text{white-space:pre-wrap;line-height:1.9;overflow-wrap:anywhere;margin:12px 0;color:var(--text)}
+.resource-reader-text.urdu{direction:rtl;letter-spacing:normal;font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;line-height:2.4}
+.resource-section{border-top:1px solid var(--line);padding:18px 0}
+.resource-section h3{font-size:20px;margin-bottom:9px}
+.resource-section ul{padding-left:23px;margin:0;line-height:1.8}
+.resource-section li{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.guide-checklist{display:grid;gap:8px;margin:14px 0}
+.guide-checklist label{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.guide-checklist input{accent-color:var(--teal);width:18px;height:18px}
+.source-note{color:var(--muted);font-size:13px;margin-top:24px;line-height:1.65}
+.source-note a,.resource-reader-text a{color:var(--teal);text-decoration:underline}
+.zakat-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr);gap:22px;align-items:start;margin-top:24px}
+.zakat-form,.zakat-summary{border:1px solid var(--line);border-radius:20px;background:#0c2030;padding:clamp(18px,2.5vw,30px)}
+.zakat-form fieldset{border:0;border-top:1px solid var(--line);padding:18px 0;margin:0;min-width:0}
+.zakat-form fieldset:first-child{border-top:0;padding-top:0}
+.zakat-form legend{font-size:18px;font-weight:700;padding:0 8px 0 0}
+.zakat-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.zakat-fields small{font-weight:400;color:var(--muted)}
+.zakat-summary{position:sticky;top:16px}
+.zakat-summary h2{font-size:22px}.zakat-amount{font-size:clamp(28px,3.4vw,44px);font-weight:750;color:var(--teal);overflow-wrap:anywhere;margin:10px 0}
+.zakat-summary dl{margin:16px 0}.zakat-summary dl div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:10px 0}
+.zakat-summary dt{color:var(--muted)}.zakat-summary dd{margin:0;text-align:right;font-weight:650;overflow-wrap:anywhere}
+.zakat-summary .track{width:100%;margin:10px 0}
+.zakat-note{color:var(--muted);font-size:14px;line-height:1.7;margin-top:14px}
+@media(max-width:760px){.resource-grid,.zakat-layout{grid-template-columns:1fr}.zakat-summary{position:static}.zakat-fields{grid-template-columns:1fr}.resource-card{padding:16px}.resource-nav a{padding:7px 11px}.resource-art{flex-basis:62px}.resource-filters label{flex:1}.resource-filters select{min-width:0}}

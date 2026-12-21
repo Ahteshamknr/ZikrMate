@@ -1,0 +1,14 @@
+{
+  "name": "ZikrMate — A companion for remembrance",
+  "short_name": "ZikrMate",
+  "description": "Daily dhikr, prayer schedules, Qur'an reading, and recitations in one calm companion.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#071321",
+  "theme_color": "#071321",
+  "icons": [
+    {"src": "assets/zikrmate-logo-192.jpg", "sizes": "192x192", "type": "image/jpeg", "purpose": "any"},
+    {"src": "assets/zikrmate-logo-512.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any maskable"}
+  ]
+}

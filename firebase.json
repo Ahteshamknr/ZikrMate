@@ -1,16 +1,26 @@
 {
   "hosting": {
     "public": ".",
+    "cleanUrls": true,
     "ignore": [
       "firebase.json",
       ".firebaserc",
       ".firebase/**",
       ".git/**",
       "CNAME",
+      "temp-validate.js",
+      "firebase-debug*.log",
       "**/.*",
       "**/node_modules/**"
     ],
     "headers": [
+      {
+        "source": "site-notifications-sw.js",
+        "headers": [
+          { "key": "Cache-Control", "value": "no-cache" },
+          { "key": "Service-Worker-Allowed", "value": "/" }
+        ]
+      },
       {
         "source": "**",
         "headers": [
@@ -20,9 +30,15 @@
         ]
       },
       {
-        "source": "**/*.@(mp3|png|jpg|jpeg|webp|ico|svg|woff2)",
+        "source": "**/*.@(mp3|png|jpg|jpeg|webp|ico|svg|woff2|webmanifest)",
         "headers": [
           { "key": "Cache-Control", "value": "public, max-age=604800" }
+        ]
+      },
+      {
+        "source": "**/*.@(css|js)",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
         ]
       },
       {

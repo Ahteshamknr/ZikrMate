@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071321">
+  <title>Page Not Found — ZikrMate</title>
+  <link rel="icon" type="image/jpeg" href="/assets/zikrmate-logo-192.jpg">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      background: radial-gradient(ellipse at 50% 25%, rgba(50, 211, 204, 0.14), transparent 55%), #071321;
+      color: #eef6ff; font-family: Inter, system-ui, -apple-system, sans-serif;
+    }
+    .card {
+      width: min(520px, 100%); padding: 34px 28px; text-align: center;
+      border-radius: 20px; border: 1px solid rgba(120, 190, 230, 0.22);
+      background: linear-gradient(145deg, rgba(16, 43, 67, 0.9), rgba(8, 24, 40, 0.96));
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+    }
+    .code { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #32d3cc; font-weight: 700; }
+    h1 { margin: 10px 0 8px; font-size: 32px; font-weight: 600; }
+    p { margin: 0 0 22px; color: rgba(225, 238, 250, 0.72); font-size: 14px; line-height: 1.65; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    a {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 42px;
+      padding: 0 16px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600;
+    }
+    .primary { background: #32d3cc; color: #061b28; }
+    .secondary { border: 1px solid rgba(130, 194, 230, 0.32); color: #eef6ff; background: rgba(255,255,255,0.03); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="code">404 · ZikrMate</div>
+    <h1>Page not found</h1>
+    <p>The page you requested may have moved. Jump back to your daily remembrance tools below.</p>
+    <div class="actions">
+      <a class="primary" href="/index.html">Home</a>
+      <a class="secondary" href="/quran.html">Read Qur’an</a>
+      <a class="secondary" href="/masjid-timings.html">Masjid Finder</a>
+      <a class="secondary" href="/tasbih.html">Tasbih</a>
+    </div>
+  </main>
+</body>
+</html>

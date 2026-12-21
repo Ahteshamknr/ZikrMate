@@ -1,15 +1,22 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-   <url>
-      <loc>https://zikrmate.com/</loc>
-   </url>
-   <url>
-      <loc>https://zikrmate.com/zikrmate_counter.html</loc>
-   </url>
-   <url>
-      <loc>https://zikrmate.com/privacy_policy.html</loc>
-   </url>
-   <url>
-      <loc>https://zikrmate.com/data_deletion.html</loc>
-   </url>
+  <url><loc>https://zikrmate.com/</loc></url>
+  <url><loc>https://zikrmate.com/quran.html</loc></url>
+  <url><loc>https://zikrmate.com/masjid-timings.html</loc></url>
+  <url><loc>https://zikrmate.com/tasbih.html</loc></url>
+  <url><loc>https://zikrmate.com/deeniyat.html</loc></url>
+  <url><loc>https://zikrmate.com/qibla.html</loc></url>
+  <url><loc>https://zikrmate.com/rakats.html</loc></url>
+  <url><loc>https://zikrmate.com/naats.html</loc></url>
+  <url><loc>https://zikrmate.com/duas.html</loc></url>
+  <url><loc>https://zikrmate.com/hadith.html</loc></url>
+  <url><loc>https://zikrmate.com/guides.html</loc></url>
+  <url><loc>https://zikrmate.com/names.html</loc></url>
+  <url><loc>https://zikrmate.com/zakat.html</loc></url>
+  <url><loc>https://zikrmate.com/hijri-calendar.html</loc></url>
+  <url><loc>https://zikrmate.com/islamic-library.html</loc></url>
+  <url><loc>https://zikrmate.com/live.html</loc></url>
+  <url><loc>https://zikrmate.com/settings.html</loc></url>
+  <url><loc>https://zikrmate.com/privacy_policy.html</loc></url>
+  <url><loc>https://zikrmate.com/data_deletion.html</loc></url>
 </urlset>

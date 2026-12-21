@@ -1,0 +1,726 @@
+[
+  {
+    "id": "wudu",
+    "title": "Wudu (Wazu) Guide",
+    "subtitle": "Purification before prayer",
+    "category": "Purification",
+    "checklist": [
+      "Niyyah",
+      "Bismillah",
+      "Hands & Mouth",
+      "Nose & Face",
+      "Arms & Head",
+      "Feet",
+      "Dua after Wudu"
+    ],
+    "sections": [
+      {
+        "title": "Introduction",
+        "items": [
+          "Wudu is the minor purification required for Salah and other acts of worship. This guide follows mainstream Sunni learning and is educational."
+        ]
+      },
+      {
+        "title": "Importance in Islam",
+        "items": [
+          "Allah commands believers to wash before prayer in Quran 5:6.",
+          "The Prophet said prayer is not accepted without purification: Sahih Muslim 224."
+        ]
+      },
+      {
+        "title": "Conditions before Wudu",
+        "items": [
+          "Use pure water.",
+          "Remove barriers that stop water reaching the skin, such as paint or nail polish.",
+          "Be Muslim, sane, and intending purification for worship."
+        ]
+      },
+      {
+        "title": "Niyyah (Niyat)",
+        "items": [
+          "Niyat karein dil se ke main wuzu kar raha hoon.",
+          "Niyat dil ka irada hai, zabaan se kehna zaroori nahi.",
+          "Bismillah Padhein: بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nRoman Hindi: Bismillahir Rahmanir Rahim\nMeaning: Allah ke naam se shuru, jo bada meharban nihayat raham wala hai."
+        ]
+      },
+      {
+        "title": "Step-by-step instructions (Tareeqa)",
+        "items": [
+          "1. Haath Dhona: Dono haathon ko kalaiyo (wrists) tak 3 baar dhoyein.",
+          "2. Kulli Karna: 3 baar kulli (rinse mouth) karein.",
+          "3. Naak me Paani Daalna: Naak me 3 baar paani dalein aur baayein (left) haath se saaf karein.",
+          "4. Chehra Dhona: Peshaani (forehead) ke baal ugne ki jagah se thhodi (chin) ke neeche tak aur ek kaan ki lau se doosre kaan tak pura chehra 3 baar dhoyein.",
+          "5. Haath dhona (Kohniyo tak): Pehle daayein (right) phir baayein (left) haath ko kohniyo (elbows) samet 3 baar dhoyein.",
+          "6. Masah Karna: Ek baar geele haathon se pure sar ka masah karein, kaano ke andar aur peeche ungliyan ghumayein.",
+          "7. Paon Dhona: Pehle daayein phir baayein paon ko takhno (ankles) samet 3 baar dhoyein, ungliyo ke beech khilaal karein."
+        ]
+      },
+      {
+        "title": "Dua After Wudu (Wazu ke baad ki Duayein)",
+        "items": [
+          "Dua 1 (Kalima-e-Shahadat):\nArabic: أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ\nRoman Hindi: Ash-hadu alla ilaha illallahu wahdahu la sharika lahu wa ash-hadu anna Muhammadan abduhu wa rasuluhu\nMeaning: Main gawahi deta hoon ke Allah ke siwa koi mabood nahi, woh akela hai, uska koi shareek nahi, aur main gawahi deta hoon ke Muhammad (S.A.W) Uske bande aur Rasool hain.",
+          "Dua 2:\nArabic: اللّٰهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ\nRoman Hindi: Allahummaj 'alni minat-tawwabina waj'alni minal-mutatah-hirin\nMeaning: Aey Allah! Mujhe tauba karne walon mein se bana de aur mujhe paak rehne walon mein se bana de."
+        ]
+      },
+      {
+        "title": "Things that break Wudu",
+        "items": [
+          "Anything exiting from the front or back passage.",
+          "Deep sleep that removes awareness.",
+          "Loss of consciousness.",
+          "Touching private parts directly is treated as breaking Wudu by many scholars."
+        ]
+      },
+      {
+        "title": "Common mistakes",
+        "items": [
+          "Missing heels or elbows.",
+          "Rushing so water does not reach the skin.",
+          "Wasting water while the Prophet warned against excess."
+        ]
+      },
+      {
+        "title": "FAQs",
+        "items": [
+          "Can I wipe over socks? Yes, within its conditions according to established Sunni fiqh.",
+          "Do I repeat Wudu for every prayer? Only if Wudu has broken, though renewing Wudu is virtuous.",
+          "Does doubt break Wudu? Certainty is not removed by doubt; see Sahih Muslim 362."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "salah",
+    "title": "Salah (Namaz) Guide",
+    "subtitle": "A complete prayer learning path",
+    "category": "Prayer",
+    "checklist": [
+      "Niyyah",
+      "Takbeer",
+      "Sana & Fatihah",
+      "Ruku",
+      "Sajdah",
+      "Tashahhud",
+      "Dua-e-Qunoot",
+      "Salam"
+    ],
+    "sections": [
+      {
+        "title": "Introduction",
+        "items": [
+          "Salah is the daily obligatory prayer for every Muslim. This guide covers the correct recitations and physical postures."
+        ]
+      },
+      {
+        "title": "Conditions of Salah",
+        "items": [
+          "Wudu, clean body, clothes, and place.",
+          "Prayer time has entered.",
+          "Covering the awrah.",
+          "Facing the Qiblah.",
+          "Intention in the heart."
+        ]
+      },
+      {
+        "title": "Farz, Sunnat, Nafl aur Witr (Farq aur Tareeqa)",
+        "items": [
+          "1. Farz (Fard) Namaz:\n- Yeh bilkul obligatory namaz hai.\n- Hanafi tareeqe ke mutabiq, Farz namaz ki 3rd aur 4th rakat mein Surah Al-Fatihah ke baad doosri Surah nahi padhi jaati. Sirf pehli do rakats mein milayi jaati hai.",
+          "2. Sunnat (Sunnah) Namaz:\n- Sunnat namaz ki saari rakats mein Surah Al-Fatihah ke baad doosri Surah (e.g. Surah Ikhlas ya Kausar) milana zaroori hai.",
+          "3. Nafl Namaz:\n- Nafl voluntary namaz hoti hai. Iska tareeqa bhi Sunnat ki tarah hai, saari rakats mein Surah Al-Fatihah ke baad Surah padhi jaati hai.",
+          "4. Witr Namaz (3 Rakat - Hanafi):\n- Pehli do rakat normal tareeqe se (Al-Fatihah + Surah) padhein, aur dusri rakat par Tashahhud padh kar khade ho jayein.\n- Teesri rakat mein Surah Al-Fatihah aur doosri Surah padhein. Phir Ruku mein jaane se pehle 'Allahu Akbar' keh kar dono haath kaano tak uthakar dobara baandhein, aur **Dua-e-Qunoot** padhein. Uske baad Ruku, Sajdah aur baaki namaz poori karein."
+        ]
+      },
+      {
+        "title": "Step-by-Step Recitations in Arabic & Roman Hindi",
+        "items": [
+          "1. Niyyah (Niyat):\n- Niyat dil se karein: 'Main niyat karta hoon [Namaz ka naam, e.g. 4 Rakat Farz Zohr] ki, vaaste Allah ke, rukh mera Kaaba shareef ki taraf.'",
+          "2. Takbeer-e-Tahreema:\n- Dono haath kaano tak uthakar kahein: اللّٰهُ أَكْبَر (Allahu Akbar)\n- Meaning: Allah sabse bada hai.",
+          "3. Sana (Sana Recitation):\n- Arabic: سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَىٰ جَدُّكَ وَلَا إِلٰهَ غَيْرُكَ\n- Roman Hindi: Subhanaka Allahumma wa bi-hamdika wa tabarakasmuka wa ta'ala jadduka wa la ilaha ghairuk\n- Meaning: Paak hai Tu aey Allah aur Teri hi tareef hai, aur barkat wala hai Tera naam, aur buland hai Teri shaan, aur nahi hai koi mabood Tere siwa.",
+          "4. Ta'awwuz & Tasmiyah:\n- Roman Hindi: A'uzu billahi minash-shaitanir-rajim. Bismillahir Rahmanir Rahim.",
+          "5. Surah Al-Fatihah:\n- Arabic: الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ\n- Roman Hindi: Alhamdulillahi Rabbil 'Alamin. Ar-Rahmanir-Rahim. Maliki Yawmid-Din. Iyyaka Na'budu wa Iyyaka Nasta'in. Ihdinas-Siratal-Mustaqim. Siratal-lazina an'amta 'alayhim, ghairil-maghdubi 'alayhim walad-dallin. (Ameen)\n- Meaning: Sab tareefein Allah ke liye hain jo tamaam jahano ka Rab hai...",
+          "6. Ruku Tasbih:\n- Arabic: سُبْحَانَ رَبِّيَ الْعَظِيمِ\n- Roman Hindi: Subhana Rabbiyal Azeem (3 times)\n- Meaning: Paak hai mera Rab jo bada azmat wala hai.",
+          "7. Qawmah (Ruku se uthna):\n- Rising (Tasmee'): سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ (Sami'allahu liman hamidah)\n- Standing (Tahmeed): رَبَّنَا لَكَ الْحَمْدُ (Rabbana lakal hamd)",
+          "8. Sajdah Tasbih:\n- Arabic: سُبْحَانَ رَبِّيَ الْأَعْلَىٰ\n- Roman Hindi: Subhana Rabbiyal A'la (3 times)\n- Meaning: Paak hai mera Rab jo sabse buland hai.",
+          "9. Jalsah (Dono Sajdah ke beech):\n- Arabic: اللّٰهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَارْزُقْنِي\n- Roman Hindi: Allahummaghfir li warhamni wahdini warzuqni\n- Meaning: Aey Allah! Mujhe maaf kar de, mujh par raham kar, mujhe hidayat de aur mujhe rizq ata farma."
+        ]
+      },
+      {
+        "title": "Sitting Recitations (Tashahhud, Durood & Masura)",
+        "items": [
+          "1. Tashahhud (Attahiyyaat):\n- Arabic: التَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ السَّلَامُ عَلَيْنَا وَعَلَىٰ عِبَادِ اللّٰهِ الصَّالِحِينَ أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ\n- Roman Hindi: At-Tahiyyatu lillahi was-Salawatu wat-Tayyibatu. Assalamu 'alayka ayyuhan-Nabiyyu wa rahmatullahi wa barakatuhu. Assalamu 'alayna wa 'ala 'ibadillahis-salihin. Ash-hadu alla ilaha illallahu wa ash-hadu anna Muhammadan 'abduhu wa rasuluhu.\n- Meaning: Tamaam ibadaat e qauli, fa'li aur maali Allah ke liye hain...",
+          "2. Durood-e-Ibrahim:\n- Arabic: اللّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ ۝ اللّٰهُمَّ بَارِكْ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ\n- Roman Hindi: Allahumma salli 'ala Muhammadin wa 'ala aali Muhammadin kama sallayta 'ala Ibrahima wa 'ala aali Ibrahima innaka Hamidum Majid. Allahumma barik 'ala Muhammadin wa 'ala aali Muhammadin kama barakta 'ala Ibrahima wa 'ala aali Ibrahima innaka Hamidum Majid.",
+          "3. Dua-e-Masura:\n- Arabic: اللّٰهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ\n- Roman Hindi: Allahumma inni zalamtu nafsi zulman kasiran wa la yaghfiruz-zunuba illa anta faghfir li maghfiratan min 'indika warhamni innaka antal-Ghafurur-Rahim."
+        ]
+      },
+      {
+        "title": "Dua-e-Qunoot (For Witr Prayer)",
+        "items": [
+          "Recite in the 3rd Rakat of Witr Namaz:\n- Arabic: اللّٰهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْنِي عَلَيْكَ الْخَيْرَ وَنَشْكُرُكَ وَلَا نَكْفُرُكَ وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ ۝ اللّٰهُمَّ إِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّي وَنَسْجُدُ وَإِلَيْكَ نَسْعَىٰ وَنَحْفِدُ وَنَرْجُو رَحْمَتَكَ وَنَخْشَىٰ عَذَابَكَ إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ\n- Roman Hindi: Allahumma inna nasta'inuka wa nastaghfiruka wa nu'minu bika wa natawakkalu 'alayka wa nusni 'alaykal-khaira wa nashkuruka wa la nakfuruka wa nakhla'u wa natruku may-yafjuruk. Allahumma iyyaka na'budu wa laka nusalli wa nasjudu wa ilayka nas'a wa nahfidu wa narju rahmataka wa nakhsha 'azabaka inna 'azabaka bil-kuffari mulhiq.\n- Meaning: Aey Allah! Hum Tujhse madad chahte hain, Tujhse maafi mangte hain..."
+        ]
+      },
+      {
+        "title": "Common mistakes",
+        "items": [
+          "Moving too quickly without calmness.",
+          "Missing core conditions like Wudu or Qiblah.",
+          "Not reciting Surah Al-Fatihah properly."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "umrah",
+    "title": "Umrah Guide",
+    "subtitle": "Ihram, Tawaf, Sa'i, Halq/Taqsir",
+    "category": "Pilgrimage",
+    "checklist": [
+      "Ihram",
+      "Miqat",
+      "Talbiyah",
+      "Tawaf",
+      "Sa'i",
+      "Halq/Taqsir"
+    ],
+    "sections": [
+      {
+        "title": "Introduction",
+        "items": [
+          "Umrah is a blessed minor pilgrimage that can be performed at any time of the year."
+        ]
+      },
+      {
+        "title": "Importance in Islam",
+        "items": [
+          "Complete Hajj and Umrah for Allah: Quran 2:196.",
+          "Umrah to Umrah expiates sins between them: Sahih al-Bukhari 1773; Sahih Muslim 1349."
+        ]
+      },
+      {
+        "title": "Ihram & Talbiyah (Niyat aur Tasbih)",
+        "items": [
+          "1. Niyyah for Umrah:\nArabic: اللّٰهُمَّ إِنِّي أُرِيدُ الْعُمْرَةَ فَيَسِّرْهَا لِي وَتَقَبَّلْهَا مِنِّي\nRoman Hindi: Allahumma inni uridul-'umrata fayassirha li wa taqabbalha minni\nMeaning: Aey Allah! Main Umrah ka irada karta hoon, isko mere liye aasaan farma aur isko meri taraf se qubool farma.",
+          "2. Talbiyah:\nArabic: لَبَّيْكَ اللّٰهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ\nRoman Hindi: Labbayka Allahumma Labbayk, Labbayka la sharika laka Labbayk, Innal-hamda wan-ni'mata laka wal-mulk, la sharika lak.\nMeaning: Main haazir hoon, aey Allah main haazir hoon. Tera koi shareek nahi..."
+        ]
+      },
+      {
+        "title": "Tawaf (Kaaba ke 7 Chakkar)",
+        "items": [
+          "1. Hajar-e-Aswad (Black Stone) ke paas shuru karein aur kahein: بِسْمِ اللّٰهِ وَاللّٰهُ أَكْبَر (Bismillahi wallahu Akbar).",
+          "2. Kaaba ke gird 7 chakkar poore karein, Kaaba aapke baayein (left) taraf hona chahiye.",
+          "3. Rukn-e-Yamani aur Hajar-e-Aswad ke beech yeh Dua padhein:\nArabic: رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ\nRoman Hindi: Rabbana atina fid-dunya hasanah wa fil-akhirati hasanah waqina 'azaban-nar."
+        ]
+      },
+      {
+        "title": "Sa'i (Safa aur Marwah ki Daud)",
+        "items": [
+          "1. Safa pahadi par chadh kar shuru karein aur kahein:\nArabic: إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللّٰهِ\nRoman Hindi: Innas-Safa wal-Marwata min sha'a'irillah.\n2. Say: أَبْدَأُ بِمَا بَدَأَ اللّٰهُ بِهِ (Abda'u bima bada'allahu bih).\n3. Safa se Marwah aur Marwah se Safa tak 7 baar daud lagayein (Safa se Marwah jana 1 round hai)."
+        ]
+      },
+      {
+        "title": "Halq/Taqsir (Baal Katwana)",
+        "items": [
+          "Umrah poora karne ke liye mard apna sar mundwayein (Halq) ya baal chhotey karwayein (Taqsir). Auratein baal ke aakhir se ek pore (finger joint) barabar baal kaatein."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hajj",
+    "title": "Hajj Guide",
+    "subtitle": "Day-by-day essentials",
+    "category": "Pilgrimage",
+    "checklist": [
+      "Ihram",
+      "Mina",
+      "Arafah",
+      "Muzdalifah",
+      "Jamarat",
+      "Tawaf Ifadah"
+    ],
+    "sections": [
+      {
+        "title": "Introduction",
+        "items": [
+          "Hajj is one of the five pillars of Islam, compulsory once in a lifetime for those able."
+        ]
+      },
+      {
+        "title": "Importance in Islam",
+        "items": [
+          "Pilgrimage is due to Allah: Quran 3:97.",
+          "Accepted Hajj has no reward except Paradise: Sahih al-Bukhari 1773."
+        ]
+      },
+      {
+        "title": "Niyyah (Niyat) for Hajj",
+        "items": [
+          "Arabic: اللّٰهُمَّ إِنِّي أُرِيدُ الْحَجَّ فَيَسِّرْهُ لِي وَتَقَبَّلْهُ مِنِّي\nRoman Hindi: Allahumma inni uridul-hajja fayassirhu li wa taqabbalha minni\nMeaning: Aey Allah! Main Hajj ka irada karta hoon, isko mere liye aasaan farma aur isko meri taraf se qubool farma."
+        ]
+      },
+      {
+        "title": "Day-by-Day Steps (Tareeqa)",
+        "items": [
+          "1. 8 Dhul Hijjah (Mina): Ihram bandhein, Hajj ki niyat karein aur Mina jayein. Wahan Zohr, Asr, Maghrib, Isha aur Fajr namaz ada karein.",
+          "2. 9 Dhul Hijjah (Arafah & Muzdalifah):\n- Suraj nikalne ke baad Arafah jayein. Wuquf (the core of Hajj) karein aur Arafah ki Dua padhein:\nArabic: لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ\nRoman Hindi: La ilaha illallahu wahdahu la sharika lahu, lahul-mulku wa lahul-hamdu, wa huwa 'ala kulli shay'in qadir.\n- Sunset ke baad Muzdalifah jayein, Maghrib aur Isha combined padhein, raat guzarein aur kankariyan jama karein.",
+          "3. 10 Dhul Hijjah (Yawm-un-Nahr):\n- Mina jakar bade Shaitan (Jamarat al-Aqabah) ko 7 kankariyan maarein.\n- Qurbani karein aur sar ke baal mundwayein ya chhotey karein (Halq/Taqsir).\n- Makkah jakar Hajj ka Tawaf (Tawaf-e-Ziyarah) aur Sa'i karein.",
+          "4. 11-13 Dhul Hijjah: Mina mein stay karein aur teeno shaitano ko kankariyan maarein.",
+          "5. Farewell Tawaf: Makkah se rukhsat hone se pehle Tawaf-e-Wida karein."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ghusl",
+    "title": "Ghusl Guide",
+    "subtitle": "Major purification",
+    "category": "Purification",
+    "checklist": [
+      "Niyyah",
+      "Bismillah",
+      "Muh & Naak",
+      "Pure Jism",
+      "Sunnat Tareeqa"
+    ],
+    "sections": [
+      {
+        "title": "Introduction",
+        "items": [
+          "Ghusl is full-body purification required after major ritual impurity (Janabat, Menstruation, etc.)."
+        ]
+      },
+      {
+        "title": "Ghusl ke Faraiz (3 Farz actions - Mandatory)",
+        "items": [
+          "Ghusl farz hone ke baad yeh 3 kaam zaroori hain, inke bina ghusl nahi hota:\n1. Muh bhar kar kulli karna (Gargle): 3 baar kulli karein ke paani gale tak pahunche (agar roza na ho).\n2. Naak me paani daalna: Naak me 3 baar narm haddi tak paani daalna aur baayein haath se saaf karna.\n3. Pure jism par paani bahana: Pure jism par is tarah paani bahana ke baal barabar jagah bhi sookhi na rahe."
+        ]
+      },
+      {
+        "title": "Ghusl ka Sunnat Tareeqa",
+        "items": [
+          "1. Dil se ghusl ki niyat karein: 'Nawaytul-ghusla li-raf'il-janabah' (Maine napaaki door karne ke liye ghusl ki niyat ki).",
+          "2. Bismillah Padhein:\nArabic: بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nRoman Hindi: Bismillahir Rahmanir Rahim\nMeaning: Allah ke naam se shuru, jo bada meharban nihayat raham wala hai.",
+          "3. Dono haathon ko wrists tak dhoyein.",
+          "4. Istinja karein (private parts ko dhoyein).",
+          "5. Jism par jahan kahin napaaki lagi ho, use saaf karein.",
+          "6. Mukammal Wuzu karein (jaise namaz ke liye kiya jata hai).",
+          "7. Sar par 3 baar paani dalein.",
+          "8. Daayein kandhe par 3 baar aur phir baayein kandhe par 3 baar paani dalein.",
+          "9. Pure jism par paani bahayein aur achhe se malein."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "janazah",
+    "title": "Janazah Guide",
+    "subtitle": "Death, prayer, and burial basics",
+    "category": "Community",
+    "checklist": [
+      "Takbeer 1",
+      "Takbeer 2",
+      "Takbeer 3",
+      "Takbeer 4",
+      "Salam"
+    ],
+    "sections": [
+      {
+        "title": "Introduction",
+        "items": [
+          "Namaz-e-Janazah is Fard Kifayah (communal obligation) prayed standing, without Ruku and Sajdah."
+        ]
+      },
+      {
+        "title": "Namaz-e-Janazah ka Tareeqa",
+        "items": [
+          "1. Pehli Takbeer: Imam ke peeche khade hokar niyat karein, 'Allahu Akbar' keh kar haath baandh lein aur Sana padhein:\nArabic: سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَىٰ جَدُّكَ وَجَلَّ ثَنَاؤُكَ وَلَا إِلٰهَ غَيْرُكَ\nRoman Hindi: Subhanaka Allahumma wa bi-hamdika wa tabarakasmuka wa ta'ala jadduka wa jalla sana'uka wa la ilaha ghairuk.\n2. Doosri Takbeer: Imam ke 'Allahu Akbar' kehne par haath uthaye bina Durood-e-Ibrahim padhein.",
+          "3. Teesri Takbeer: Imam ke 'Allahu Akbar' kehne par Deceased ke liye Dua padhein (Duas niche di gayi hain).",
+          "4. Chauthi Takbeer: Imam ke 'Allahu Akbar' kehne par bina haath uthaye Salam pherin: Assalamu alaykum wa rahmatullah (daayein aur baayein)."
+        ]
+      },
+      {
+        "title": "Janazah Duayein (Arabic & Roman Hindi)",
+        "items": [
+          "Adult (Baaligh Mard/Aurat) ki Dua:\nArabic: اللّٰهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا وَشَاهِدِنَا وَغَائِبِنَا وَصَغِيرِنَا وَكَبِيرِنَا وَذَكَرِنَا وَأُنْثَانَا اللّٰهُمَّ مَنْ أَحْيَيْتَهُ مِنَّا فَأَحْيِهِ عَلَى الْإِسْلَامِ وَمَنْ تَوَفَّيْتَهُ مِنَّا فَتَوَفَّهُ عَلَى الْإِيمَانِ\nRoman Hindi: Allahummaghfir lihayyina wa mayyitina wa shahidina wa gha'ibina wa saghirina wa kabirina wa zakarina wa unsana. Allahumma man ahyaytahu minna fa-ahyihi 'alal-Islam, wa man tawaffaytahu minna fatawaffahu 'alal-Iman.\nMeaning: Aey Allah! Humare zindo ko, mauto ko, hazir ko, ghaib ko, chhoto ko, bado ko, mardon ko aur auraton ko maaf farma...",
+          "Boy Child (Na-baaligh ladke ki Dua):\nArabic: اللّٰهُمَّ اجْعَلْهُ لَنَا فَرَطًا وَاجْعَلْهُ لَنَا أَجْرًا وَذُخْرًا وَاجْعَلْهُ لَنَا شَافِعًا وَمُشَفَّعًا\nRoman Hindi: Allahummaj-'alhu lana faratan waj-'alhu lana ajran wa zukhran waj-'alhu lana shafi'an wa mushaffa'a.",
+          "Girl Child (Na-baaligh ladki ki Dua):\nArabic: اللّٰهُمَّ اجْعَلْهَا لَنَا فَرَطًا وَاجْعَلْهَا لَنَا أَجْرًا وَذُخْرًا وَاجْعَلْهَا لَنَا شَافِعَةً وَمُشَفَّعَةً\nRoman Hindi: Allahummaj-'alha lana faratan waj-'alha lana ajran wa zukhran waj-'alha lana shafi'an wa mushaffa'ah."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dua-etiquettes",
+    "title": "Dua Etiquettes",
+    "subtitle": "How to ask Allah with adab",
+    "category": "Dua",
+    "checklist": [
+      "Praise Allah",
+      "Salawat",
+      "Ask sincerely",
+      "Be certain",
+      "Avoid haram"
+    ],
+    "sections": [
+      {
+        "title": "Introduction",
+        "items": [
+          "Dua is worship and a direct expression of need before Allah.",
+          "This is educational content following mainstream Sunni scholarship. Ask qualified scholars for personal rulings."
+        ]
+      },
+      {
+        "title": "Importance in Islam",
+        "items": [
+          "Call upon Me; I will respond to you: Quran 40:60.",
+          "Dua is worship: Jami' al-Tirmidhi 2969."
+        ]
+      },
+      {
+        "title": "Step-by-step instructions",
+        "items": [
+          "1. Allah ki Hamd-o-Sana karein:\nArabic: اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ\nRoman Hindi: Alhamdulillahi Rabbil 'Alamin\nMeaning: Sab tareefein Allah ke liye hain jo tamaam jahano ka Rab hai.",
+          "2. Durood Shareef padhein:\nArabic: اَللّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ\nRoman Hindi: Allahumma salli 'ala Muhammad\nMeaning: Aey Allah, Muhammad (S.A.W) par rahamat bhej.",
+          "3. Haath uthakar aur Qiblah rukh hokar pure dil se dua karein.",
+          "4. Yaqeen rakhein ke Allah dua qubool farmaega.",
+          "5. Aakhir mein 'Ameen' kahein aur haath chehre par pherin."
+        ]
+      },
+      {
+        "title": "Qur’an references",
+        "items": [
+          "Quran 2:186, 7:55, 40:60."
+        ]
+      },
+      {
+        "title": "Hadith references",
+        "items": [
+          "Sahih Muslim 2735: Allah responds unless one is impatient."
+        ]
+      },
+      {
+        "title": "Common mistakes",
+        "items": [
+          "Making dua while consuming haram.",
+          "Being impatient and saying Allah did not answer.",
+          "Asking for sin or harm."
+        ]
+      },
+      {
+        "title": "Sunnah practices",
+        "items": [
+          "Practice gradually and consistently.",
+          "Prioritize sincerity, mercy, cleanliness, and avoiding harm."
+        ]
+      },
+      {
+        "title": "FAQs",
+        "items": [
+          "Is this a fatwa? No, it is a learning summary.",
+          "What if local scholars differ? Follow reliable scholarship and your trusted teachers.",
+          "Are weak narrations included? This guide avoids intentionally including weak or fabricated narrations."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daily-sunnahs",
+    "title": "Daily Sunnahs",
+    "subtitle": "Prophetic habits through the day",
+    "category": "Lifestyle",
+    "checklist": [
+      "Wake",
+      "Eat",
+      "Drink",
+      "Dress",
+      "Home",
+      "Masjid",
+      "Travel",
+      "Sleep"
+    ],
+    "sections": [
+      {
+        "title": "Introduction",
+        "items": [
+          "Daily Sunnahs turn ordinary routines into worship when done with sincere intention.",
+          "This is educational content following mainstream Sunni scholarship. Ask qualified scholars for personal rulings."
+        ]
+      },
+      {
+        "title": "Importance in Islam",
+        "items": [
+          "Following the Messenger is a path to Allah's love: Quran 3:31.",
+          "The best guidance is the guidance of Muhammad: Sahih Muslim 867."
+        ]
+      },
+      {
+        "title": "Step-by-step instructions",
+        "items": [
+          "1. Waking Up (So kar Uthne ki Dua):\nArabic: اَلْحَمْدُ لِلّٰهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ\nRoman Hindi: Alhamdu lillahil-lazi ahyana ba'da ma amatana wa ilayhin-nushur\nMeaning: Us Allah ka shukr jisne hume sone ke baad zinda kiya aur usi ki taraf lautna hai.",
+          "2. Sleeping (Sone ki Dua):\nArabic: بِاسْمِكَ اللّٰهُمَّ أَمُوتُ وَأَحْيَا\nRoman Hindi: Bismika Allahumma amutu wa ahya\nMeaning: Aey Allah! Tere naam ke saath main marta hoon aur jeeta hoon.",
+          "3. Before Eating (Khane se pehle ki Dua):\nArabic: بِسْمِ اللّٰهِ وَعَلَىٰ بَرَكَةِ اللّٰهِ\nRoman Hindi: Bismillah wa 'ala barakatillah\nMeaning: Allah ke naam se aur Allah ki barkat par.",
+          "4. After Eating (Khana khane ke baad ki Dua):\nArabic: اَلْحَمْدُ لِلّٰهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ\nRoman Hindi: Alhamdu lillahil-lazi at'amana wa saqana wa ja'alna muslimin\nMeaning: Sab tareefein Allah ke liye hain jisne humein khilaya, pilaya, aur musalmaan banaya.",
+          "5. Entering Home (Ghar me daakhil hote waqt):\nArabic: بِسْمِ اللّٰهِ وَلَجْنَا وَبِسْمِ اللّٰهِ خَرَجْنَا وَعَلَىٰ رَبِّنَا تَوَكَّلْنَا\nRoman Hindi: Bismillahi walajna wa bismillahi kharajna wa 'ala Rabbina tawakkalna.",
+          "6. Leaving Home (Ghar se nikalte waqt):\nArabic: بِسْمِ اللّٰهِ تَوَكَّلْتُ عَلَىٰ اللّٰهِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ\nRoman Hindi: Bismillahi tawakkaltu 'alallahi wa la hawla wa la quwwata illa billah.",
+          "7. Entering Masjid (Masjid me daakhil hote waqt):\nArabic: اَللّٰهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ\nRoman Hindi: Allahummaftah li abwaba rahmatik\nMeaning: Aey Allah! Mere liye apni rahmat ke darwaze khol de.",
+          "8. Leaving Masjid (Masjid se nikalte waqt):\nArabic: اَللّٰهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ\nRoman Hindi: Allahumma inni as'aluka min fadlik\nMeaning: Aey Allah! Main Tujhse Tere fazl ka sawaal karta hoon."
+        ]
+      },
+      {
+        "title": "Qur’an references",
+        "items": [
+          "Quran 3:31, 33:21."
+        ]
+      },
+      {
+        "title": "Hadith references",
+        "items": [
+          "Sahih al-Bukhari 5376, 6312; Sahih Muslim 54, 867, 1342, 2018, 2022."
+        ]
+      },
+      {
+        "title": "Common mistakes",
+        "items": [
+          "Treating Sunnahs as burdens.",
+          "Quoting unauthentic daily duas.",
+          "Ignoring manners while focusing only on wording."
+        ]
+      },
+      {
+        "title": "Sunnah practices",
+        "items": [
+          "Practice gradually and consistently.",
+          "Prioritize sincerity, mercy, cleanliness, and avoiding harm."
+        ]
+      },
+      {
+        "title": "FAQs",
+        "items": [
+          "Is this a fatwa? No, it is a learning summary.",
+          "What if local scholars differ? Follow reliable scholarship and your trusted teachers.",
+          "Are weak narrations included? This guide avoids intentionally including weak or fabricated narrations."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ramadan",
+    "title": "Ramadan Guide",
+    "subtitle": "Fasting, worship, and Laylatul Qadr",
+    "category": "Ramadan",
+    "checklist": [
+      "Niyyah",
+      "Suhoor",
+      "Fast",
+      "Iftar",
+      "Taraweeh",
+      "Laylatul Qadr"
+    ],
+    "sections": [
+      {
+        "title": "Introduction",
+        "items": [
+          "Ramadan is the month of fasting, Quran, repentance, generosity, and night prayer.",
+          "This is educational content following mainstream Sunni scholarship. Ask qualified scholars for personal rulings."
+        ]
+      },
+      {
+        "title": "Importance in Islam",
+        "items": [
+          "Fasting Ramadan is prescribed: Quran 2:183.",
+          "Whoever fasts Ramadan with faith and hope is forgiven: Sahih al-Bukhari 38."
+        ]
+      },
+      {
+        "title": "Step-by-step instructions",
+        "items": [
+          "1. Sehri Dua (Roze ki Niyat):\nArabic: وَبِصَوْمِ غَدٍ نَّوَيْتُ مِنْ شَهْرِ رَمَضَانَ\nRoman Hindi: Wa bisawmi ghadin nawaytu min shahri ramadan\nMeaning: Aur maine kal ke Ramadan ke roze ki niyat ki.",
+          "2. Din bhar khane peene aur gunaho se bachein.",
+          "3. Iftar Dua (Roza kholne ki Dua):\nArabic: اللّٰهُمَّ إِنِّي لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَعَلَىٰ رِزْقِكَ أَفْطَرْتُ\nRoman Hindi: Allahumma inni laka sumtu wa bika amantu wa 'alayka tawakkaltu wa 'ala rizqika aftartu\nMeaning: Aey Allah! Maine Tere hi liye roza rakha, aur Tujh par imaan laya, aur Tujh par bharosa kiya, aur Tere hi diye hue rizq se roza khola.",
+          "4. Laylatul Qadr Dua (Shab-e-Qadr ki Dua):\nArabic: اللّٰهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي\nRoman Hindi: Allahumma innaka 'afuwwun tuhibbul-'afwa fa'fu 'anni\nMeaning: Aey Allah! Beshak Tu maaf karne wala hai, aur maafi ko pasand karta hai, pas mujhe maaf farma."
+        ]
+      },
+      {
+        "title": "Qur’an references",
+        "items": [
+          "Quran 2:183-185, 97:1-5."
+        ]
+      },
+      {
+        "title": "Hadith references",
+        "items": [
+          "Sahih al-Bukhari 38, 1923, 1957, 2017; Sahih Muslim 760, 984, 1095, 1098, 1169."
+        ]
+      },
+      {
+        "title": "Common mistakes",
+        "items": [
+          "Fasting from food while not guarding the tongue.",
+          "Skipping suhoor without reason.",
+          "Delaying iftar unnecessarily."
+        ]
+      },
+      {
+        "title": "Sunnah practices",
+        "items": [
+          "Practice gradually and consistently.",
+          "Prioritize sincerity, mercy, cleanliness, and avoiding harm."
+        ]
+      },
+      {
+        "title": "FAQs",
+        "items": [
+          "Is this a fatwa? No, it is a learning summary.",
+          "What if local scholars differ? Follow reliable scholarship and your trusted teachers.",
+          "Are weak narrations included? This guide avoids intentionally including weak or fabricated narrations."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "masjid-etiquettes",
+    "title": "Masjid Etiquettes",
+    "subtitle": "Adab for Allah's houses",
+    "category": "Community",
+    "checklist": [
+      "Cleanliness",
+      "Right foot",
+      "Quiet",
+      "Rows",
+      "No harm",
+      "Respect"
+    ],
+    "sections": [
+      {
+        "title": "Introduction",
+        "items": [
+          "Masjids are houses of worship, remembrance, Quran, learning, and community mercy.",
+          "This is educational content following mainstream Sunni scholarship. Ask qualified scholars for personal rulings."
+        ]
+      },
+      {
+        "title": "Importance in Islam",
+        "items": [
+          "Masjids belong to Allah: Quran 72:18.",
+          "Allah permitted His houses to be raised and His name remembered: Quran 24:36."
+        ]
+      },
+      {
+        "title": "Step-by-step instructions",
+        "items": [
+          "1. Cleanliness & Wudu: Clean kapde pehankar aur wuzu kar ke masjid aayein.",
+          "2. Entering (Masjid me daakhil hone ki Dua):\nArabic: اَللّٰهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ\nRoman Hindi: Allahummaftah li abwaba rahmatik\nMeaning: Aey Allah! Mere liye apni rahmat ke darwaze khol de.",
+          "3. Tahiyyatul Masjid: Masjid me baithne se pehle 2 Rakat Tahiyyatul Masjid namaz padhein.",
+          "4. Silence: Masjid me awaaz unchi na karein aur quiet rahein.",
+          "5. Leaving (Masjid se nikalne ki Dua):\nArabic: اَللّٰهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ\nRoman Hindi: Allahumma inni as'aluka min fadlik\nMeaning: Aey Allah! Main Tujhse Tere fazl ka sawaal karta hoon."
+        ]
+      },
+      {
+        "title": "Qur’an references",
+        "items": [
+          "Quran 7:31, 24:36, 72:18."
+        ]
+      },
+      {
+        "title": "Hadith references",
+        "items": [
+          "Sahih al-Bukhari 444, 636, 723; Sahih Muslim 433, 602, 714."
+        ]
+      },
+      {
+        "title": "Common mistakes",
+        "items": [
+          "Blocking doors or pathways.",
+          "Leaving trash.",
+          "Using phones loudly."
+        ]
+      },
+      {
+        "title": "Sunnah practices",
+        "items": [
+          "Practice gradually and consistently.",
+          "Prioritize sincerity, mercy, cleanliness, and avoiding harm."
+        ]
+      },
+      {
+        "title": "FAQs",
+        "items": [
+          "Is this a fatwa? No, it is a learning summary.",
+          "What if local scholars differ? Follow reliable scholarship and your trusted teachers.",
+          "Are weak narrations included? This guide avoids intentionally including weak or fabricated narrations."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "new-muslim",
+    "title": "New Muslim Guide",
+    "subtitle": "A gentle first learning path",
+    "category": "Foundations",
+    "checklist": [
+      "Shahadah",
+      "Prayer",
+      "Wudu",
+      "Quran",
+      "Community",
+      "Patience"
+    ],
+    "sections": [
+      {
+        "title": "Introduction",
+        "items": [
+          "Islam is learned step by step. Begin with belief, prayer, purification, and good companionship.",
+          "This is educational content following mainstream Sunni scholarship. Ask qualified scholars for personal rulings."
+        ]
+      },
+      {
+        "title": "Importance in Islam",
+        "items": [
+          "Allah does not burden a soul beyond its capacity: Quran 2:286.",
+          "The most beloved deeds to Allah are consistent deeds, even if small: Sahih al-Bukhari 6464."
+        ]
+      },
+      {
+        "title": "Step-by-step instructions",
+        "items": [
+          "1. Shahadah Recitation (Kalima):\nArabic: أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ\nRoman Hindi: Ash-hadu alla ilaha illallahu wa ash-hadu anna Muhammadan abduhu wa rasuluhu\nMeaning: Main gawahi deta hoon ke Allah ke siwa koi mabood nahi, aur main gawahi deta hoon ke Muhammad (S.A.W) Uske bande aur Rasool hain.",
+          "2. Wuzu aur Namaz ko aahista-aahista (step-by-step) seekhein.",
+          "3. Sabse pehle Surah Al-Fatihah yaad karein jo namaz ka farz hissa hai.",
+          "4. Achi Sunni community aur trusted masjid se judein.",
+          "5. Sabr rakhein, Islam ko ek baar me poora seekhna zaroori nahi hai, dheere-dheere seekhein."
+        ]
+      },
+      {
+        "title": "Qur’an references",
+        "items": [
+          "Quran 2:286, 16:97."
+        ]
+      },
+      {
+        "title": "Hadith references",
+        "items": []
+      },
+      {
+        "title": "Common mistakes",
+        "items": [
+          "Trying to learn everything in one week.",
+          "Taking religion only from random clips.",
+          "Being isolated."
+        ]
+      },
+      {
+        "title": "Sunnah practices",
+        "items": [
+          "Practice gradually and consistently.",
+          "Prioritize sincerity, mercy, cleanliness, and avoiding harm."
+        ]
+      },
+      {
+        "title": "FAQs",
+        "items": [
+          "Is this a fatwa? No, it is a learning summary.",
+          "What if local scholars differ? Follow reliable scholarship and your trusted teachers.",
+          "Are weak narrations included? This guide avoids intentionally including weak or fabricated narrations."
+        ]
+      }
+    ]
+  }
+]
