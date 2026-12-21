@@ -1,17 +1,19 @@
 importScripts('https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js');
 importScripts('https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging-compat.js');
 
-const SHELL_CACHE = 'zikrmate-shell-v1';
+const SHELL_CACHE = 'zikrmate-shell-v2';
 const SHELL_URLS = [
   '/',
   '/index.html',
   '/quran.html',
   '/tasbih.html',
+  '/ramadan.html',
   '/masjid-timings.html',
   '/duas.html',
   '/site.webmanifest',
   '/site-navigation.css',
   '/site-navigation.js',
+  '/site-polish.css',
   '/home-dashboard.css',
   '/home-dashboard.js',
   '/prayer-card.css',

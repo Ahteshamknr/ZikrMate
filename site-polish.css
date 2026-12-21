@@ -47,4 +47,16 @@ html[data-theme=light] .circle-modes,html[data-theme=light] .circle-member,html[
 .download-section .download-store{background:#60d9c9;color:#092a32;box-shadow:none}.download-section .button-secondary{background:#ffffff08;color:#e3f1fa;border-color:#456478}.download-section .download-actions{gap:9px}
 html[data-theme=light] .download-section{background:#e7f0f6}html[data-theme=light] .download-section .download-inner{background:#f8fbfd;border-color:#b8d0de;box-shadow:0 12px 28px #17364c18}html[data-theme=light] .download-section .download-inner p,html[data-theme=light] .download-section .button-secondary{color:#35536a}html[data-theme=light] .download-section .eyebrow{color:#087e78}html[data-theme=light] .download-section .button-secondary{border-color:#aac5d5;background:#edf5f9}
 @media(max-width:600px){.download-section .download-actions{width:100%}.download-section .download-store{flex:1}.chart-content{grid-template-columns:1fr}.circle-hero{flex-wrap:wrap}}
-@media(prefers-reduced-motion:reduce){.sn-links a,.sn-toggle,.sn-icon{transition:none!important}}
+/* Site-wide interactive polish: scroll progress bar, card pointer glow, tactile hover & smooth reveal */
+.zm-scroll-bar{position:fixed;top:0;left:0;right:0;height:2.5px;z-index:1200;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,#40dcc3,#38bdf8,#f0cf7b);box-shadow:0 0 10px rgba(64,220,195,.6);pointer-events:none}
+.feature-card,.home-tile,.home-stat,.resource-card,.team-card,.chart-row,.rm-card,.rm-dua-card,.card,.nearby-card,.surah-row,.juz-row{position:relative;overflow:hidden;transition:transform .24s cubic-bezier(.22,1,.36,1),border-color .24s ease,box-shadow .24s ease}
+.feature-card::after,.home-tile::after,.resource-card::after,.team-card::after,.rm-dua-card::after,.nearby-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(240px circle at var(--gx,50%) var(--gy,50%),rgba(64,220,195,.14),transparent 64%);transition:opacity .28s ease}
+.feature-card:hover::after,.home-tile:hover::after,.resource-card:hover::after,.team-card:hover::after,.rm-dua-card:hover::after,.nearby-card:hover::after{opacity:1}
+.home-tile:hover,.home-stat:hover,.resource-card:hover,.chart-row:hover,.nearby-card:hover{transform:translateY(-3px);border-color:rgba(64,220,195,.42)}
+button:active,.rm-btn:active,.button-primary:active,.button-secondary:active{transform:scale(.97)}
+.event-banner{cursor:pointer;transition:background .25s ease,border-color .25s ease}
+.event-banner:hover{border-bottom-color:rgba(64,220,195,.45)}
+.event-banner-cta{display:inline-flex;align-items:center;gap:5px;margin-top:4px;color:#40dcc3;font-size:11px;font-weight:600;text-decoration:none}
+.zm-reveal-target{opacity:.01;transform:translateY(14px);transition:opacity .48s ease var(--zm-delay,0ms),transform .48s cubic-bezier(.22,1,.36,1) var(--zm-delay,0ms)}
+.zm-reveal-target.zm-revealed{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.sn-links a,.sn-toggle,.sn-icon{transition:none!important}.zm-scroll-bar{display:none}.zm-reveal-target{opacity:1;transform:none;transition:none}}
