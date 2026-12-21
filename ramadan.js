@@ -5,7 +5,23 @@
   const TIME_KEY = 'zikrmateRamadanTimes_v1';
   const DEED_KEY = 'zikrmateRamadanDeeds_v1';
   const LANTERN_KEY = 'zikrmateRamadanLanterns_v1';
+  const TASBIH_KEY = 'zikrmateRamadanTasbih_v1';
+  const EID_KEY = 'zikrmateRamadanEid_v1';
   const $ = id => document.getElementById(id);
+
+  const TASBIH_STAGES = [
+    { ar: 'سُبْحَانَ اللَّهِ', en: 'SubhanAllah', target: 33 },
+    { ar: 'الْحَمْدُ لِلَّهِ', en: 'Alhamdulillah', target: 33 },
+    { ar: 'اللَّهُ أَكْبَرُ', en: 'Allahu Akbar', target: 34 }
+  ];
+
+  const EID_PREP_ITEMS = [
+    ['fitrahPaid', 'Sadqa-e-Fitr Given'],
+    ['zakatDone', 'Zakat Calculated'],
+    ['elders', 'Call Elders / Family'],
+    ['giftShared', 'Gift / Charity Shared'],
+    ['takbeerat', 'Takbeerat Ready']
+  ];
 
   const ASHRA_DUAS = [
     {
@@ -68,6 +84,8 @@
   let times = loadJson(TIME_KEY, { sehri: '05:10', iftar: '18:22' });
   let deeds = loadJson(DEED_KEY, {});
   let litLanterns = loadJson(LANTERN_KEY, [true, false, true, false, true]);
+  let tasbihState = loadJson(TASBIH_KEY, { stage: 0, count: 0, cycles: 0 });
+  let eidPrep = loadJson(EID_KEY, {});
   let selectedDay = 1;
   let activeAshra = 0;
   let qadrCount = Number(localStorage.getItem('zikrmateQadrCount') || 0);
@@ -203,6 +221,7 @@
           burstStars(r.left + r.width / 2, r.top + r.height / 2, 16);
         }
         renderDailyDeeds();
+        drawStoryCard($('rmStoryPreview'), 0.5);
       };
       wrap.append(btn);
     });
@@ -423,6 +442,7 @@
         selectedDay = d;
         renderDaysGrid();
         renderChecklist();
+        drawStoryCard($('rmStoryPreview'), 0.5);
       };
       grid.append(btn);
     }
@@ -455,6 +475,7 @@
         }
         renderDaysGrid();
         updateRings();
+        drawStoryCard($('rmStoryPreview'), 0.5);
       };
       const span = document.createElement('span');
       span.textContent = lbl;
@@ -528,11 +549,11 @@
 
   if ($('rmSehriInput')) {
     $('rmSehriInput').value = times.sehri;
-    $('rmSehriInput').onchange = e => { times.sehri = e.target.value; saveJson(TIME_KEY, times); updateLiveFastClock(); updateCompanionMood(); renderTimetable(); renderEmbeddedPrayerCard(); };
+    $('rmSehriInput').onchange = e => { times.sehri = e.target.value; saveJson(TIME_KEY, times); updateLiveFastClock(); updateCompanionMood(); renderTimetable(); renderEmbeddedPrayerCard(); drawStoryCard($('rmStoryPreview'), 0.5); };
   }
   if ($('rmIftarInput')) {
     $('rmIftarInput').value = times.iftar;
-    $('rmIftarInput').onchange = e => { times.iftar = e.target.value; saveJson(TIME_KEY, times); updateLiveFastClock(); updateCompanionMood(); renderTimetable(); renderEmbeddedPrayerCard(); };
+    $('rmIftarInput').onchange = e => { times.iftar = e.target.value; saveJson(TIME_KEY, times); updateLiveFastClock(); updateCompanionMood(); renderTimetable(); renderEmbeddedPrayerCard(); drawStoryCard($('rmStoryPreview'), 0.5); };
   }
 
   document.querySelectorAll('[data-ashra]').forEach(btn => {
@@ -591,6 +612,337 @@
 
   $('rmPrintBtn')?.addEventListener('click', () => window.print());
 
+  // Quick Tasbih-e-Fatimi Widget
+  const TASBIH_CIRC = 2 * Math.PI * 60;
+  function getTasbihTotal() {
+    let total = 0;
+    for (let i = 0; i < tasbihState.stage; i++) total += TASBIH_STAGES[i].target;
+    return Math.min(100, total + tasbihState.count);
+  }
+  function renderTasbih() {
+    const st = TASBIH_STAGES[tasbihState.stage] || TASBIH_STAGES[0];
+    document.querySelectorAll('[data-tstage]').forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.tstage) === tasbihState.stage);
+    });
+    if ($('rmTasbihAr')) $('rmTasbihAr').textContent = st.ar;
+    if ($('rmTasbihEn')) $('rmTasbihEn').textContent = st.en;
+    if ($('rmTasbihNum')) $('rmTasbihNum').innerHTML = `${tasbihState.count}<span>/${st.target}</span>`;
+    if ($('rmTasbihTotal')) $('rmTasbihTotal').textContent = String(getTasbihTotal());
+    if ($('rmTasbihCycles')) $('rmTasbihCycles').textContent = `${tasbihState.cycles} cycle${tasbihState.cycles === 1 ? '' : 's'}`;
+    if ($('rmTasbihRing')) {
+      const ratio = Math.min(1, tasbihState.count / st.target);
+      $('rmTasbihRing').style.strokeDashoffset = String(TASBIH_CIRC * (1 - ratio));
+    }
+  }
+  document.querySelectorAll('[data-tstage]').forEach(btn => {
+    btn.onclick = () => {
+      tasbihState.stage = Number(btn.dataset.tstage) || 0;
+      tasbihState.count = 0;
+      saveJson(TASBIH_KEY, tasbihState);
+      renderTasbih();
+    };
+  });
+  $('rmTasbihTap')?.addEventListener('click', () => {
+    const orb = $('rmTasbihTap');
+    const st = TASBIH_STAGES[tasbihState.stage] || TASBIH_STAGES[0];
+    tasbihState.count++;
+    navigator.vibrate?.(14);
+    orb.classList.remove('is-tap');
+    void orb.offsetWidth;
+    orb.classList.add('is-tap');
+    setTimeout(() => orb.classList.remove('is-tap'), 130);
+
+    if (tasbihState.count >= st.target) {
+      const r = orb.getBoundingClientRect();
+      burstStars(r.left + r.width / 2, r.top + r.height / 2, tasbihState.stage === 2 ? 28 : 18);
+      navigator.vibrate?.([22, 40, 28]);
+      if (tasbihState.stage < 2) {
+        tasbihState.stage++;
+        tasbihState.count = 0;
+      } else {
+        tasbihState.cycles++;
+        tasbihState.stage = 0;
+        tasbihState.count = 0;
+      }
+    }
+    saveJson(TASBIH_KEY, tasbihState);
+    renderTasbih();
+  });
+  $('rmTasbihReset')?.addEventListener('click', () => {
+    tasbihState.stage = 0;
+    tasbihState.count = 0;
+    saveJson(TASBIH_KEY, tasbihState);
+    renderTasbih();
+  });
+
+  // Eid-ul-Fitr Countdown & Prep Checklist
+  function updateEidSection() {
+    let eidDate = new Date(startRamadanDate.getFullYear(), startRamadanDate.getMonth(), startRamadanDate.getDate() + 30);
+    if (window.ZikrHijriDate) {
+      const today = new Date();
+      for (let i = 0; i <= 400; i++) {
+        const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+        const h = window.ZikrHijriDate.convert(d);
+        if (h.month === 10 && h.day === 1) {
+          eidDate = d;
+          if ($('rmEidBadge')) $('rmEidBadge').textContent = `Eid-ul-Fitr · 1 Shawwal ${h.year} AH`;
+          if ($('rmEidCountdown')) $('rmEidCountdown').textContent = i === 0 ? '✦ Eid Mubarak!' : `${i} day${i === 1 ? '' : 's'} left`;
+          if ($('rmEidTitle')) {
+            $('rmEidTitle').textContent = i === 0
+              ? 'Taqabbalallahu minna wa minkum.'
+              : `Eid-ul-Fitr expected ${d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}`;
+          }
+          break;
+        }
+      }
+    } else if ($('rmEidCountdown')) {
+      const days = Math.max(0, Math.ceil((eidDate - new Date()) / 86400000));
+      $('rmEidCountdown').textContent = `${days} day${days === 1 ? '' : 's'} left`;
+    }
+    renderEidChecklist();
+  }
+  function renderEidChecklist() {
+    const wrap = $('rmEidChecklist');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    EID_PREP_ITEMS.forEach(([key, lbl]) => {
+      const isDone = !!eidPrep[key];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rm-deed-chip' + (isDone ? ' done' : '');
+      btn.textContent = (isDone ? '✦ ' : '+ ') + lbl;
+      btn.onclick = () => {
+        eidPrep[key] = !eidPrep[key];
+        saveJson(EID_KEY, eidPrep);
+        navigator.vibrate?.(14);
+        if (eidPrep[key]) {
+          const r = btn.getBoundingClientRect();
+          burstStars(r.left + r.width / 2, r.top + r.height / 2, 16);
+        }
+        renderEidChecklist();
+      };
+      wrap.append(btn);
+    });
+  }
+
+  // Shareable Daily Ramzan Story Card (1080x1920 PNG Canvas)
+  let storyBgImg = null;
+  function loadStoryBg(cb) {
+    if (storyBgImg && storyBgImg.complete) return cb(storyBgImg);
+    const img = new Image();
+    img.onload = () => { storyBgImg = img; cb(img); };
+    img.onerror = () => cb(null);
+    img.src = 'images/prayer-bg-maghrib.jpg';
+  }
+  function wrapCanvasText(ctx, text, x, y, maxW, lineH) {
+    const words = String(text || '').split(/\s+/);
+    let line = '';
+    let cy = y;
+    for (let i = 0; i < words.length; i++) {
+      const test = line ? `${line} ${words[i]}` : words[i];
+      if (ctx.measureText(test).width > maxW && line) {
+        ctx.fillText(line, x, cy);
+        line = words[i];
+        cy += lineH;
+      } else {
+        line = test;
+      }
+    }
+    if (line) ctx.fillText(line, x, cy);
+    return cy;
+  }
+  function drawStoryCard(canvas, scale = 1, onDone = null) {
+    if (!canvas) { onDone?.(); return; }
+    loadStoryBg(bg => {
+      const ctx = canvas.getContext('2d');
+      const W = 1080, H = 1920;
+      ctx.save();
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+
+      // Rich twilight gradient + masjid artwork backdrop
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, '#071321');
+      grad.addColorStop(0.45, '#13244a');
+      grad.addColorStop(1, '#091020');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      if (bg) {
+        ctx.save();
+        ctx.globalAlpha = 0.34;
+        const ir = bg.width / bg.height;
+        const dw = H * ir;
+        ctx.drawImage(bg, (W - dw) / 2 - 220, 0, dw, H);
+        ctx.restore();
+        const scrim = ctx.createLinearGradient(0, 0, 0, H);
+        scrim.addColorStop(0, 'rgba(7,19,33,.82)');
+        scrim.addColorStop(0.55, 'rgba(11,22,44,.70)');
+        scrim.addColorStop(1, 'rgba(5,12,24,.94)');
+        ctx.fillStyle = scrim;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      // Elegant gold arch border
+      ctx.strokeStyle = 'rgba(240,207,123,.48)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(56, 60, W - 112, H - 120, 44);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(64,213,206,.24)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(74, 78, W - 148, H - 156, 36);
+      ctx.stroke();
+
+      // Crescent emblem + brand header
+      ctx.fillStyle = '#f0cf7b';
+      ctx.beginPath();
+      ctx.arc(W / 2, 195, 42, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#0b182c';
+      ctx.beginPath();
+      ctx.arc(W / 2 + 16, 185, 36, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#40d5ce';
+      ctx.font = '700 32px Inter, "Segoe UI", sans-serif';
+      ctx.fillText('ZIKRMATE · RAMZAN HUB', W / 2, 290);
+
+      // Day & Ashra title
+      const ashraObj = ASHRA_DUAS[activeAshra] || ASHRA_DUAS[0];
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 94px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(`Ramzan Day ${selectedDay}`, W / 2, 412);
+
+      ctx.fillStyle = '#f0cf7b';
+      ctx.font = '600 34px Inter, "Segoe UI", sans-serif';
+      ctx.fillText(ashraObj.label, W / 2, 474);
+
+      // Sehri & Iftar glass cards
+      const boxY = 560, boxH = 220, boxW = 420;
+      const drawTimeBox = (x, label, timeStr, color) => {
+        ctx.fillStyle = 'rgba(13,32,52,.78)';
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(x, boxY, boxW, boxH, 30);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = color;
+        ctx.font = '700 28px Inter, "Segoe UI", sans-serif';
+        ctx.fillText(label, x + boxW / 2, boxY + 78);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 58px Inter, "Segoe UI", sans-serif';
+        ctx.fillText(timeStr, x + boxW / 2, boxY + 158);
+      };
+      drawTimeBox(102, 'SEHRI ENDS', format12h(times.sehri), '#40d5ce');
+      drawTimeBox(W - 102 - boxW, 'IFTAR TIME', format12h(times.iftar), '#f0cf7b');
+
+      // Tracker progress stats row
+      let rozaCnt = 0, juzCnt = 0, tarCnt = 0;
+      for (let d = 1; d <= 30; d++) {
+        const rec = tracker[d] || {};
+        if (rec.roza) rozaCnt++;
+        if (rec.juz) juzCnt++;
+        if (rec.taraweeh) tarCnt++;
+      }
+      const statY = 855;
+      const stats = [
+        ['ROZAS', `${rozaCnt}/30`, '#40d5ce'],
+        ['JUZ READ', `${juzCnt}/30`, '#f0cf7b'],
+        ['TARAWEEH', `${tarCnt}/30`, '#a78bfa']
+      ];
+      stats.forEach(([lbl, val, col], idx) => {
+        const sx = 102 + idx * 302;
+        ctx.fillStyle = 'rgba(255,255,255,.06)';
+        ctx.strokeStyle = 'rgba(143,200,229,.22)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(sx, statY, 272, 180, 26);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = col;
+        ctx.font = '800 58px Inter, "Segoe UI", sans-serif';
+        ctx.fillText(val, sx + 136, statY + 94);
+        ctx.fillStyle = 'rgba(235,245,255,.78)';
+        ctx.font = '700 24px Inter, "Segoe UI", sans-serif';
+        ctx.fillText(lbl, sx + 136, statY + 142);
+      });
+
+      // Active Ashra Dua section
+      ctx.fillStyle = 'rgba(240,207,123,.09)';
+      ctx.strokeStyle = 'rgba(240,207,123,.4)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(102, 1110, W - 204, 410, 34);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#f0cf7b';
+      ctx.font = '700 26px Inter, "Segoe UI", sans-serif';
+      ctx.fillText(`✦  ${ashraObj.tag.toUpperCase()}`, W / 2, 1178);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '600 54px "Noto Naskh Arabic", "Noto Sans Arabic", serif';
+      wrapCanvasText(ctx, ashraObj.arabic, W / 2, 1272, W - 290, 82);
+
+      ctx.fillStyle = '#c8e4f4';
+      ctx.font = 'italic 30px Inter, "Segoe UI", sans-serif';
+      wrapCanvasText(ctx, ashraObj.meaning, W / 2, 1412, W - 280, 44);
+
+      // Sunnah deeds summary
+      const doneDeeds = DAILY_DEEDS.filter(([k]) => deeds[k]).length;
+      ctx.fillStyle = '#40d5ce';
+      ctx.font = '700 32px Inter, "Segoe UI", sans-serif';
+      ctx.fillText(`Daily Sunnah Noor: ${doneDeeds}/${DAILY_DEEDS.length} completed`, W / 2, 1620);
+
+      // Subtle footer branding
+      ctx.fillStyle = 'rgba(255,255,255,.58)';
+      ctx.font = '500 28px Inter, "Segoe UI", sans-serif';
+      ctx.fillText('Track your Ramzan · zikrmate.com/ramadan', W / 2, 1742);
+
+      ctx.restore();
+      onDone?.();
+    });
+  }
+
+  function exportStoryCanvas(shareMode = false) {
+    const off = document.createElement('canvas');
+    off.width = 1080;
+    off.height = 1920;
+    drawStoryCard(off, 1, () => {
+      off.toBlob(async blob => {
+        if (!blob) return;
+        const filename = `zikrmate-ramzan-day-${selectedDay}.png`;
+        if (shareMode && navigator.canShare) {
+          const file = new File([blob], filename, { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) {
+            try { await navigator.share({ title: `ZikrMate Ramzan Day ${selectedDay}`, files: [file] }); return; } catch {}
+          }
+        }
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        const btn = $('rmStoryCardBtn');
+        if (btn) {
+          const old = btn.textContent;
+          btn.textContent = '✓ Story PNG Saved!';
+          setTimeout(() => { btn.textContent = old; }, 2000);
+        }
+      }, 'image/png');
+    });
+  }
+  $('rmStoryCardBtn')?.addEventListener('click', () => exportStoryCanvas(false));
+  $('rmStoryShareBtn')?.addEventListener('click', () => exportStoryCanvas(true));
+
+  // Refresh story card preview whenever Ashra/times/day change
+  const _origRenderAshra = renderAshraDua;
+  renderAshraDua = function () { _origRenderAshra(); drawStoryCard($('rmStoryPreview'), 0.5); };
+
   buildLanternGarland();
   initHeroAtmosphere();
   updateCompanionMood();
@@ -600,9 +952,12 @@
   renderDaysGrid();
   renderChecklist();
   updateRings();
+  renderTasbih();
+  updateEidSection();
   renderTimetable();
   updateFitrah();
   updateLiveFastClock();
+  drawStoryCard($('rmStoryPreview'), 0.5);
   setInterval(updateLiveFastClock, 1000);
   setInterval(updateCompanionMood, 60000);
 })();

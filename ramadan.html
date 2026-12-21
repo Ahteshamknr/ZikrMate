@@ -19,11 +19,11 @@
   <link rel="icon" type="image/jpeg" href="assets/zikrmate-logo-192.jpg">
   <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="site-fonts.css">
-  <link rel="stylesheet" href="prayer-card.css?v=3">
+  <link rel="stylesheet" href="prayer-card.css?v=4">
   <link rel="stylesheet" href="site-navigation.css?v=mobile2">
   <link rel="stylesheet" href="site-polish.css?v=3">
   <link rel="stylesheet" href="site-mobile.css?v=2">
-  <link rel="stylesheet" href="ramadan.css?v=2">
+  <link rel="stylesheet" href="ramadan.css?v=3">
   <script defer src="site-navigation.js?v=3"></script>
 </head>
 <body>
@@ -244,6 +244,66 @@
     </div>
   </section>
 
+  <!-- Quick Tasbih-e-Fatimi & Shareable Daily Ramzan Story Card -->
+  <section class="rm-extras-grid" id="ramadanExtrasSection">
+    <div class="rm-card rm-tasbih-card">
+      <div class="rm-card-head-row">
+        <div>
+          <h2 class="rm-card-title">Tasbih-e-Fatimi</h2>
+          <p class="rm-card-sub" style="margin-bottom:0">Tap anywhere on the ring to count 33× SubhanAllah, 33× Alhamdulillah &amp; 34× Allahu Akbar.</p>
+        </div>
+        <span class="rm-cycle-badge" id="rmTasbihCycles">0 cycles</span>
+      </div>
+      <div class="rm-tasbih-tabs" role="tablist" aria-label="Tasbih phrases">
+        <button type="button" class="rm-chip active" data-tstage="0">SubhanAllah · 33</button>
+        <button type="button" class="rm-chip" data-tstage="1">Alhamdulillah · 33</button>
+        <button type="button" class="rm-chip" data-tstage="2">Allahu Akbar · 34</button>
+      </div>
+      <div class="rm-tasbih-stage">
+        <button type="button" class="rm-tasbih-orb" id="rmTasbihTap" aria-label="Tap to count Tasbih-e-Fatimi">
+          <svg viewBox="0 0 140 140" aria-hidden="true">
+            <circle class="rm-ring-bg" cx="70" cy="70" r="60"/>
+            <circle class="rm-ring-fg gold" id="rmTasbihRing" cx="70" cy="70" r="60" stroke-dasharray="376.99" stroke-dashoffset="376.99"/>
+          </svg>
+          <div class="rm-tasbih-center">
+            <span class="rm-tasbih-ar" id="rmTasbihAr">سُبْحَانَ اللَّهِ</span>
+            <strong class="rm-tasbih-num" id="rmTasbihNum">0<span>/33</span></strong>
+            <small id="rmTasbihEn">SubhanAllah</small>
+          </div>
+        </button>
+      </div>
+      <div class="rm-tasbih-footer">
+        <span class="rm-tasbih-total">Session Total: <b id="rmTasbihTotal">0</b>/100</span>
+        <button type="button" class="rm-btn" id="rmTasbihReset" style="min-height:36px;font-size:12px">Reset</button>
+      </div>
+    </div>
+
+    <div class="rm-card rm-story-card">
+      <h2 class="rm-card-title">Daily Ramzan Story Card</h2>
+      <p class="rm-card-sub">Export a vertical <b>1080×1920</b> WhatsApp / Instagram Story card with your Sehri &amp; Iftar times, Roza progress, and active Ashra Dua.</p>
+      <div class="rm-story-preview-wrap">
+        <canvas id="rmStoryPreview" width="540" height="960" aria-label="Live preview of your daily Ramzan Story card"></canvas>
+      </div>
+      <div class="rm-story-actions">
+        <button type="button" class="rm-btn primary" id="rmStoryCardBtn">↓ Download Story PNG</button>
+        <button type="button" class="rm-btn gold" id="rmStoryShareBtn">↗ Share Card</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Eid-ul-Fitr Countdown & Last-10 Charity Prep -->
+  <section class="rm-card rm-eid-strip" id="ramadanEidSection">
+    <div class="rm-eid-head">
+      <div>
+        <span class="rm-mood-badge" id="rmEidBadge">Eid-ul-Fitr · 1 Shawwal</span>
+        <h2 class="rm-eid-title" id="rmEidTitle">Counting down to Eid-ul-Fitr</h2>
+        <p class="rm-card-sub" style="margin:0">Keep your charity &amp; gratitude checklist ready before Eid prayer.</p>
+      </div>
+      <div class="rm-eid-pill" id="rmEidCountdown">-- days left</div>
+    </div>
+    <div class="rm-deeds-row" id="rmEidChecklist"></div>
+  </section>
+
   <!-- Printable 30-Day Timetable -->
   <section class="rm-card">
     <h2 class="rm-card-title">30-Day Ramzan Timetable <button type="button" class="rm-btn primary rm-no-print" id="rmPrintBtn">⎙ Print / Save PDF</button></h2>
@@ -258,7 +318,7 @@
 </main>
 
 <script src="hijri-date.js"></script>
-<script src="prayer-card.js?v=3"></script>
-<script src="ramadan.js?v=2"></script>
+<script src="prayer-card.js?v=4"></script>
+<script src="ramadan.js?v=3"></script>
 </body>
 </html>

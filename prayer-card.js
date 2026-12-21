@@ -1,4 +1,4 @@
-// Shared interactive & animated selected masjid card for Home, Finder, and Ramzan Hub.
+// Shared interactive & animated Masjid Prayer Card for Home, Finder, and Ramzan Hub.
 (() => {
   'use strict';
 
@@ -12,6 +12,15 @@
     Asr: ['asr', '#0d9488', '#2dd4bf', '#ffe59e', '#091523', '#1e3f61', '#275475'],
     Maghrib: ['maghrib', '#db2777', '#f472b6', '#ffaaa6', '#100518', '#3c1352', '#64223c'],
     Isha: ['isha', '#4f46e5', '#818cf8', '#d8e2fe', '#020409', '#091122', '#0e1831']
+  };
+
+  const PRAYER_BG_IMAGE = {
+    fajr: 'images/prayer-bg-fajr.jpg',
+    sunrise: 'images/prayer-bg-maghrib.jpg',
+    dhuhr: 'images/prayer-bg-day.jpg',
+    asr: 'images/prayer-bg-day.jpg',
+    maghrib: 'images/prayer-bg-maghrib.jpg',
+    isha: 'images/prayer-bg-isha.jpg'
   };
 
   const PRAYER_ARABIC = {
@@ -32,8 +41,42 @@
     Isha: 'End your day in worship and gratitude'
   };
 
+  const DHIKR_PHRASES = [
+    ['سُبْحَانَ اللَّهِ', 'SubhanAllah'],
+    ['الْحَمْدُ لِلَّهِ', 'Alhamdulillah'],
+    ['اللَّهُ أَكْبَرُ', 'Allahu Akbar'],
+    ['أَسْتَغْفِرُ اللَّهَ', 'Astaghfirullah'],
+    ['لَا إِلٰهَ إِلَّا اللَّهُ', 'La ilaha illallah']
+  ];
+
   const clean = v => String(v || '').replaceAll('_', ' ').trim();
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // Subtle opt-in Web Audio chime (muted by default)
+  let chimeEnabled = localStorage.getItem('zikrmateCardChime') === 'true';
+  let audioCtx = null;
+  function playGentleChime(freq = 528) {
+    if (!chimeEnabled) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.5, audioCtx.currentTime + 0.14);
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.48);
+    } catch {}
+  }
+
+  let dhikrIdx = Number(localStorage.getItem('zikrmateCardDhikrIdx') || 0) % DHIKR_PHRASES.length;
+  let dhikrCount = Number(localStorage.getItem('zikrmateCardDhikrCount') || 0);
 
   function parseMinutes(val) {
     const m = String(val || '').trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
@@ -73,36 +116,35 @@
   }
 
   function buildCharacterSvg(mode) {
-    // Respectful, dignified minimal editorial silhouette of a worshipper in the masjid courtyard
     if (mode === 'dua') {
       return `<svg class="scene-char char-dua" viewBox="0 0 110 110" aria-hidden="true">
         <path class="char-aura" d="M18 98 Q55 32 92 98 Z" fill="url(#zmCharGlow)" opacity=".45"/>
-        <ellipse cx="55" cy="96" rx="28" ry="5" fill="#000" opacity=".28"/>
+        <ellipse cx="55" cy="96" rx="28" ry="5" fill="#000" opacity=".32"/>
         <circle cx="55" cy="36" r="8.2" fill="currentColor"/>
         <path d="M47 32 Q55 24 63 32 Z" fill="currentColor"/>
         <path class="char-arm-left" d="M47 50 Q34 52 38 40" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" fill="none"/>
         <path class="char-arm-right" d="M63 50 Q76 52 72 40" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" fill="none"/>
         <path d="M42 94 L46 52 Q55 46 64 52 L68 94 Z" fill="currentColor"/>
-        <path d="M32 95 H78 L75 100 H35 Z" fill="currentColor" opacity=".62"/>
+        <path d="M32 95 H78 L75 100 H35 Z" fill="currentColor" opacity=".68"/>
       </svg>`;
     }
     if (mode === 'walker') {
       return `<svg class="scene-char char-walker" viewBox="0 0 110 110" aria-hidden="true">
-        <ellipse cx="50" cy="97" rx="24" ry="4.5" fill="#000" opacity=".28"/>
+        <ellipse cx="50" cy="97" rx="24" ry="4.5" fill="#000" opacity=".3"/>
         <circle cx="46" cy="32" r="8" fill="currentColor"/>
         <path d="M38 28 Q46 20 54 28 Z" fill="currentColor"/>
         <path d="M36 92 L40 46 Q46 41 53 46 L58 92 Z" fill="currentColor"/>
         <path d="M52 49 Q66 53 72 58" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" fill="none"/>
         <g class="char-lantern">
           <line x1="72" y1="58" x2="72" y2="66" stroke="#f0cf7b" stroke-width="1.6"/>
-          <circle cx="72" cy="72" r="14" fill="#f0cf7b" opacity=".22" class="char-lantern-halo"/>
+          <circle cx="72" cy="72" r="14" fill="#f0cf7b" opacity=".25" class="char-lantern-halo"/>
           <rect x="67.5" y="66" width="9" height="11" rx="2" fill="#f0cf7b"/>
           <ellipse cx="72" cy="71.5" rx="2.5" ry="3.8" fill="#fff9dd"/>
         </g>
       </svg>`;
     }
     return `<svg class="scene-char char-serene" viewBox="0 0 110 110" aria-hidden="true">
-      <ellipse cx="55" cy="97" rx="24" ry="4.5" fill="#000" opacity=".25"/>
+      <ellipse cx="55" cy="97" rx="24" ry="4.5" fill="#000" opacity=".28"/>
       <circle cx="55" cy="30" r="8" fill="currentColor"/>
       <path d="M47 26 Q55 18 63 26 Z" fill="currentColor"/>
       <path d="M43 93 L47 45 Q55 39 63 45 L67 93 Z" fill="currentColor"/>
@@ -117,15 +159,22 @@
     return 'serene';
   }
 
-  function buildSceneArt(moon, sceneName) {
-    const stars = Array.from({ length: 34 }, (_, i) =>
-      `<i style="--x:${(i * 31 + 7) % 97}%;--y:${(i * 19 + 4) % 58}%;--delay:${((i * 13) % 70) / 10}s;--sz:${i % 4 === 0 ? 3 : 2}px"></i>`
+  function skyArcOrbPos(progress) {
+    const p = Math.max(0.04, Math.min(0.96, progress));
+    const angle = Math.PI * (1 - p);
+    return {
+      cx: (120 - Math.cos(angle) * 102).toFixed(1),
+      cy: (50 - Math.sin(angle) * 40).toFixed(1)
+    };
+  }
+
+  function buildSceneArt(moon, sceneName, progress) {
+    const bgUrl = PRAYER_BG_IMAGE[sceneName] || PRAYER_BG_IMAGE.isha;
+    const stars = Array.from({ length: 28 }, (_, i) =>
+      `<i style="--x:${(i * 31 + 7) % 97}%;--y:${(i * 19 + 4) % 52}%;--delay:${((i * 13) % 70) / 10}s;--sz:${i % 4 === 0 ? 3 : 2}px"></i>`
     ).join('');
     const shooting = Array.from({ length: 3 }, (_, i) =>
       `<span class="shooting-star s${i + 1}" style="--sd:${i * 4.6 + 1.1}s"></span>`
-    ).join('');
-    const lanterns = Array.from({ length: 7 }, (_, i) =>
-      `<span class="minaret-light" style="--lx:${12 + i * 12.6}%;--ly:${74 + (i % 3) * 4}%;--ld:${(i * 0.45).toFixed(2)}s"></span>`
     ).join('');
     const fireflies = Array.from({ length: 12 }, (_, i) =>
       `<span class="firefly" style="--fx:${8 + (i * 8.1) % 86}%;--fd:${(i * 0.72).toFixed(2)}s;--dur:${(5.5 + (i % 4) * 1.4).toFixed(1)}s"></span>`
@@ -136,26 +185,16 @@
     const charMode = characterModeForScene(sceneName);
 
     return `<div class="scene-art" aria-hidden="true">
+      <img class="scene-masjid-bg" src="${bgUrl}" alt="">
+      <div class="scene-bg-scrim"></div>
       <div class="scene-aurora"></div>
       <div class="scene-sunbeams"></div>
       <div class="scene-stars">${stars}</div>
       <div class="shooting-stars">${shooting}</div>
       <div class="scene-birds">${birds}</div>
       <div class="scene-fireflies">${fireflies}</div>
-      <div class="scene-celestial ${moon ? 'moon' : 'sun'}">
-        <span class="celestial-core"></span>
-      </div>
-      <div class="scene-cloud cloud-a"></div>
-      <div class="scene-cloud cloud-b"></div>
-      <div class="scene-cloud cloud-c"></div>
-      <div class="geometry"></div>
-      <div class="horizon-glow"></div>
-      <div class="mosque-lights">${lanterns}</div>
-      <div class="scene-character-wrap" id="zmSceneChar">${buildCharacterSvg(charMode)}</div>
-      <svg class="mosque-silhouette" viewBox="0 0 1000 270" preserveAspectRatio="none">
-        <defs><radialGradient id="zmCharGlow" cx="50%" cy="60%" r="60%"><stop offset="0%" stop-color="#f0cf7b" stop-opacity=".7"/><stop offset="100%" stop-color="#f0cf7b" stop-opacity="0"/></radialGradient></defs>
-        <path d="M0 270V230h140v-45h58v45h76V155h32v-40h9V88h6V59h8v29h6v27h9v40h38v-54h7V80h7V50h8V30h7v20h8v30h7v49h38v54h47v-37h18v-42h7V95h7V62h8v33h7v29h18v37h55v-45h9v-35h7V59h8v17h7v27h9v75h50v47h58v-56h28v-36h7v-30h8v30h7v36h31v56h48v-70h8v-40h8V92h8v24h8v40h8v74h70v40z"/>
-      </svg>
+      <div class="scene-character-wrap">${buildCharacterSvg(charMode)}</div>
+      <svg width="0" height="0" style="position:absolute"><defs><radialGradient id="zmCharGlow" cx="50%" cy="60%" r="60%"><stop offset="0%" stop-color="#f0cf7b" stop-opacity=".7"/><stop offset="100%" stop-color="#f0cf7b" stop-opacity="0"/></radialGradient></defs></svg>
     </div>`;
   }
 
@@ -181,7 +220,6 @@
     hero.dataset.tiltBound = '1';
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Interactive Hanging Brass Fanous Lanterns
     hero.querySelectorAll('.hanging-lantern').forEach(btn => {
       btn.addEventListener('click', e => {
         e.stopPropagation();
@@ -190,11 +228,44 @@
         void btn.offsetWidth;
         btn.classList.add('is-swing-boost');
         navigator.vibrate?.(15);
+        playGentleChime(btn.classList.contains('is-lit') ? 587 : 392);
         const hr = hero.getBoundingClientRect();
         const br = btn.getBoundingClientRect();
         spawnSparkBurst(hero, br.left - hr.left + br.width / 2, br.top - hr.top + br.height * 0.58, 16);
       });
     });
+
+    const chimeBtn = hero.querySelector('.chime-toggle');
+    if (chimeBtn) {
+      chimeBtn.onclick = e => {
+        e.stopPropagation();
+        chimeEnabled = !chimeEnabled;
+        localStorage.setItem('zikrmateCardChime', String(chimeEnabled));
+        chimeBtn.textContent = chimeEnabled ? '♪ Tone On' : '♪ Tone';
+        chimeBtn.classList.toggle('is-on', chimeEnabled);
+        if (chimeEnabled) playGentleChime(528);
+      };
+    }
+
+    const dhikrBtn = hero.querySelector('.card-dhikr-pill');
+    if (dhikrBtn) {
+      dhikrBtn.onclick = e => {
+        e.stopPropagation();
+        dhikrCount++;
+        if (dhikrCount % 33 === 0) {
+          dhikrIdx = (dhikrIdx + 1) % DHIKR_PHRASES.length;
+        }
+        localStorage.setItem('zikrmateCardDhikrIdx', String(dhikrIdx));
+        localStorage.setItem('zikrmateCardDhikrCount', String(dhikrCount));
+        const [ar, en] = DHIKR_PHRASES[dhikrIdx];
+        dhikrBtn.innerHTML = `<span class="dhikr-ar">${ar}</span><span>${en} · <b>${dhikrCount}</b></span>`;
+        navigator.vibrate?.(12);
+        playGentleChime(659);
+        const hr = hero.getBoundingClientRect();
+        const dr = dhikrBtn.getBoundingClientRect();
+        spawnSparkBurst(hero, dr.left - hr.left + dr.width / 2, dr.top - hr.top + dr.height / 2, dhikrCount % 33 === 0 ? 22 : 8);
+      };
+    }
 
     if (reduceMotion) return;
 
@@ -214,8 +285,8 @@
       if (!rect.width || !rect.height) return;
       const px = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
       const py = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
-      const ry = ((px - 50) / 50) * 3.8;
-      const rx = ((50 - py) / 50) * 2.8;
+      const ry = ((px - 50) / 50) * 3.6;
+      const rx = ((50 - py) / 50) * 2.6;
       cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
         hero.classList.add('is-tilting');
@@ -239,10 +310,27 @@
     });
   }
 
+  const PREVIEW_ARC_PROGRESS = {
+    fajr: 0.14,
+    sunrise: 0.26,
+    dhuhr: 0.50,
+    asr: 0.68,
+    maghrib: 0.84,
+    isha: 0.94
+  };
+
+  let bgPreloaded = false;
+  function preloadPrayerBgs() {
+    if (bgPreloaded) return;
+    bgPreloaded = true;
+    const load = () => Object.values(PRAYER_BG_IMAGE).forEach(src => { const img = new Image(); img.src = src; });
+    if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 1500 });
+    else setTimeout(load, 400);
+  }
+
   function applySceneToHero(hero, name, model, isPreview) {
     const sc = PRAYER_SCENES[name] || model.scene;
     const scName = sc[0];
-    const isMoon = scName === 'fajr' || scName === 'isha';
     const entry = model.entries.find(e => e[0] === name);
     const val = entry ? entry[1] : (model.next?.value || '');
     const azan = entry ? entry[2] : (model.next?.azan || '');
@@ -255,8 +343,24 @@
     hero.style.setProperty('--sky2', sc[5]);
     hero.style.setProperty('--sky3', sc[6]);
 
-    const cel = hero.querySelector('.scene-celestial');
-    if (cel) cel.className = `scene-celestial ${isMoon ? 'moon' : 'sun'}`;
+    // Update sky path arc orb to reflect previewed prayer or live progress
+    const arcOrb = skyArcOrbPos(isPreview ? (PREVIEW_ARC_PROGRESS[scName] ?? model.progress) : model.progress);
+    hero.querySelectorAll('.hero-arc-badge svg circle').forEach(c => {
+      c.setAttribute('cx', arcOrb.cx);
+      c.setAttribute('cy', arcOrb.cy);
+    });
+
+    // Smoothly swap real masjid sky background illustration
+    const bgImg = hero.querySelector('.scene-masjid-bg');
+    const nextBg = PRAYER_BG_IMAGE[scName] || PRAYER_BG_IMAGE.isha;
+    if (bgImg && bgImg.getAttribute('src') !== nextBg) {
+      bgImg.style.opacity = '0.25';
+      setTimeout(() => {
+        bgImg.src = nextBg;
+        bgImg.onload = () => { bgImg.style.opacity = '1'; };
+        setTimeout(() => { bgImg.style.opacity = '1'; }, 180);
+      }, 140);
+    }
 
     const charWrap = hero.querySelector('.scene-character-wrap');
     if (charWrap) charWrap.innerHTML = buildCharacterSvg(characterModeForScene(scName));
@@ -364,9 +468,11 @@
     const cleanName = m.name || 'Masjid';
     const locStr = [clean(m.areaId), clean(m.cityId), clean(m.stateId)].filter(Boolean).join(', ');
     const pctNum = Math.round(progress * 100);
+    const orb = skyArcOrbPos(progress);
+    const [dAr, dEn] = DHIKR_PHRASES[dhikrIdx];
 
     panel.innerHTML = `<div class="prayer-hero scene-${sceneName} card-enter-anim" style="--accent:${scene[1]};--secondary:${scene[2]};--celestial:${scene[3]};--sky1:${scene[4]};--sky2:${scene[5]};--sky3:${scene[6]}">
-      ${buildSceneArt(moon, sceneName)}
+      ${buildSceneArt(moon, sceneName, progress)}
       <button type="button" class="hanging-lantern left-lantern is-lit" aria-label="Tap lantern to swing and glow">${buildLanternSvg()}</button>
       <button type="button" class="hanging-lantern right-lantern" aria-label="Tap lantern to light up">${buildLanternSvg()}</button>
       <div class="hero-spotlight" aria-hidden="true"></div>
@@ -378,17 +484,28 @@
           <div class="location">⌖ ${esc(locStr)}</div>
         </div>
         <div class="hero-controls">
+          <button class="chime-toggle ${chimeEnabled ? 'is-on' : ''}" type="button" title="Toggle soft chime when tapping lanterns or dhikr">${chimeEnabled ? '♪ Tone On' : '♪ Tone'}</button>
           <button class="clock-toggle" type="button">${use24 ? '24-hour' : '12-hour'}</button>
           <button class="change-selection" type="button">Change masjid</button>
         </div>
       </div>
-      <div class="hero-live"><i></i>NEXT PRAYER${next ? ` · ${esc(next.name).toUpperCase()}` : ''}</div>
+      <div class="hero-live-row">
+        <div class="hero-live"><i></i>NEXT PRAYER${next ? ` · ${esc(next.name).toUpperCase()}` : ''}</div>
+        <button type="button" class="card-dhikr-pill" title="Tap to count Dhikr"><span class="dhikr-ar">${dAr}</span><span>${dEn} · <b>${dhikrCount}</b></span></button>
+      </div>
       <div class="hero-prayer">
         <div>
           <div class="hero-greeting">${esc(greeting[next?.name || 'Dhuhr'])}</div>
           <div class="hero-prayer-name">${next ? esc(next.name) : 'Timings pending'}</div>
         </div>
-        <div class="hero-arabic">${prayerArabic[next?.name || 'Dhuhr']}</div>
+        <div class="hero-arc-badge" aria-hidden="true">
+          <svg viewBox="0 0 240 60" width="136" height="36">
+            <path d="M 18 50 A 102 40 0 0 1 222 50" fill="none" stroke="rgba(255,255,255,.26)" stroke-width="2" stroke-dasharray="4 4"/>
+            <circle cx="${orb.cx}" cy="${orb.cy}" r="6" fill="var(--celestial)"/>
+            <circle cx="${orb.cx}" cy="${orb.cy}" r="11" fill="var(--celestial)" opacity=".26"/>
+          </svg>
+          <div class="hero-arabic">${prayerArabic[next?.name || 'Dhuhr']}</div>
+        </div>
       </div>
       <div class="hero-times">
         <div class="jamaat-time">${next ? display(next.value) : '--'}</div>
@@ -408,7 +525,7 @@
           <button class="directions-primary" type="button">↗ Get directions</button>
           <button class="fix-timing-action" type="button" data-fix-timings="${esc(path)}">Fix timings</button>
         </span>
-        <span class="live-hint">TAP LANTERNS OR PRAYERS TO INTERACT</span>
+        <span class="live-hint">TAP LANTERNS · DHIKR · OR ANY PRAYER</span>
       </div>
     </div>
     <div class="selected-prayers" role="group" aria-label="Preview prayer scenes">
@@ -433,6 +550,7 @@
           return;
         }
 
+        playGentleChime(440);
         st.previewName = chosen;
         panel.dataset.previewing = '1';
         tiles.forEach(t => t.classList.toggle('is-preview', t === tile));
@@ -452,6 +570,7 @@
     });
 
     zikrPrayerCardVersions.set(panel, version);
+    preloadPrayerBgs();
     startGlobalTicker();
   };
 })();

@@ -68,6 +68,48 @@
 :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .hero-spotlight {
   position: absolute; inset: 0; z-index: 0; pointer-events: none;
 }
+/* Real Custom Masjid Background Artwork + Readability Scrim */
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .scene-masjid-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center;
+  transform: scale(1.06) translate3d(calc(var(--px) * -0.35), calc(var(--py) * -0.25), 0);
+  transition: opacity .5s ease, transform .25s ease-out;
+  z-index: 0; pointer-events: none;
+}
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .scene-bg-scrim {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(6,12,24,.90) 0%, rgba(6,12,24,.68) 44%, rgba(6,12,24,.28) 76%, rgba(6,12,24,.18) 100%),
+    linear-gradient(180deg, rgba(6,12,24,.38) 0%, transparent 40%, rgba(6,12,24,.62) 100%);
+}
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .hero-live-row {
+  position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px; margin-top: 16px;
+}
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .hero-live-row .hero-live { margin-top: 0; }
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .card-dhikr-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
+  border-radius: 99px; border: 1px solid rgba(240,207,123,.42);
+  background: rgba(6,14,26,.55); backdrop-filter: blur(8px);
+  color: #f8fafc; font: 600 10.5px/1 Inter, "Segoe UI", sans-serif; cursor: pointer;
+  transition: transform .16s ease, border-color .2s, background .2s;
+}
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .card-dhikr-pill:hover {
+  transform: translateY(-1px); border-color: #f0cf7b; background: rgba(240,207,123,.18);
+}
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .card-dhikr-pill:active { transform: scale(.94); }
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .card-dhikr-pill .dhikr-ar {
+  font: 600 14px/1 "Noto Sans Arabic", "Noto Naskh Arabic", sans-serif; color: #f0cf7b;
+}
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .hero-controls .chime-toggle {
+  min-width: auto; padding: 0 11px; color: rgba(235,244,255,.82);
+}
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .hero-controls .chime-toggle.is-on {
+  color: #f0cf7b; border-color: rgba(240,207,123,.55); background: rgba(240,207,123,.16);
+}
+:where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .hero-arc-badge {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 2px;
+}
+
 :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .scene-art {
   overflow: hidden;
   background: radial-gradient(ellipse at 54% 36%, color-mix(in srgb, var(--accent), transparent 72%), transparent 54%);
@@ -148,12 +190,13 @@
 
 /* Dignified Courtyard Worshipper Character Silhouette */
 :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .scene-character-wrap {
-  position: absolute; right: 13%; bottom: 10%; z-index: 2; width: 108px; height: 108px;
-  color: color-mix(in srgb, var(--sky1), #000 38%);
-  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--secondary), transparent 62%));
+  position: absolute; right: 26%; bottom: 10%; z-index: 2; width: 88px; height: 88px;
+  color: color-mix(in srgb, var(--sky1), #000 42%);
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--celestial), transparent 58%));
   transform: translate3d(calc(var(--px) * 0.45), 0, 0);
   transition: transform .22s ease-out;
   animation: zm-char-breathe 4.4s ease-in-out infinite alternate;
+  opacity: .84;
 }
 :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .scene-char { width: 100%; height: 100%; }
 :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .char-dua .char-arm-left {
@@ -362,7 +405,11 @@
   :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .hanging-lantern { transform: scale(.74); }
   :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .hanging-lantern.left-lantern { left: 4%; }
   :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .hanging-lantern.right-lantern { right: 4%; }
-  :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .scene-character-wrap { width: 78px; height: 78px; right: 6%; bottom: 16%; opacity: .62; }
+  :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .scene-character-wrap { width: 64px; height: 64px; right: 8%; bottom: 15%; opacity: .55; }
+  :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .hero-arc-badge svg { width: 102px; height: 28px; }
+  :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .card-dhikr-pill { font-size: 10px; padding: 5px 10px; }
+  :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .card-dhikr-pill .dhikr-ar { font-size: 12.5px; }
+  :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .hero-controls { flex-wrap: wrap; }
   :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .scene-celestial { width: 42px; height: 42px; right: 18%; top: 12%; opacity: .7; }
   :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .hero-prayer-name { font-size: 40px; }
   :where(#selectedMasjid,#homeMasjidCard,#ramadanPrayerCard) .hero-arabic { font-size: 25px; }
